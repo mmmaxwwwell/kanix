@@ -386,3 +386,9 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **Angle normalization**: The markdown uses signed angles (`-45`, `-90`) but Belt `angleDeg` fields must be in `[0, 360)`. The regeneration protocol now documents this normalization rule explicitly.
 - **Module ID counter includes group expansion**: A "pick one of" group with 3 candidates consumes 3 sequential module IDs. The counter increments across all expanded candidates, not just the number of module lines in the markdown.
+
+## T364 / T090 — Visual regression smoke test
+
+- **JS-disabled mode for stable VR screenshots**: `EditorIsland` hides `.belt-layout-panel` after hydration via `display: none`. Disabling JavaScript (`javaScriptEnabled: false` on `browser.newContext()`) keeps the static SSG content visible and eliminates all hydration timing variance, producing perfectly stable screenshots.
+- **Element screenshots unstable for tall pages**: Playwright's `toHaveScreenshot` on a tall `main` element times out on the "waiting for element to be stable" check (pro page). Viewport-level `page.toHaveScreenshot()` is faster and stable because the viewport size is fixed.
+- **h1 hidden below fixed nav**: The loadout pages have a `position: fixed` nav bar. The `h1` is in the DOM but not "visible" in Playwright's sense because it's behind the nav at viewport top. Use `state: "attached"` instead of `state: "visible"` for the readiness wait.

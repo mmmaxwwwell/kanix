@@ -361,7 +361,7 @@ Each task implements the workflow exactly as scripted in workflows.md. Task desc
 - [x] **T089** [P] Update [loadouts.md](../../loadouts.md) "Instructions for Claude" section to emit Belt + Module records per the new schema (instead of LoadoutModule).
   - Done when: a Claude agent reading loadouts.md can regenerate `loadouts.ts` to the new shape without losing fidelity.
 
-- [ ] **T090** Visual-regression smoke test: load every preset before + after editor work; compare screenshots; flag pixel diffs >5%.
+- [x] **T090** Visual-regression smoke test: load every preset before + after editor work; compare screenshots; flag pixel diffs >5%.
   - Done when: smoke test passes (or any diffs explained in PR description).
 
 - [ ] **T091** Final pre-PR run of every CI gate; fix any non-passing.

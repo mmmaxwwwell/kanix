@@ -1,0 +1,29 @@
+{
+  "task_id": "T364",
+  "status": "complete",
+  "summary": "Added Playwright visual regression smoke test for all 4 preset belt pages (walker, hiker, trainer, pro) with 5% pixel diff threshold and baseline screenshots",
+  "commands_run": [
+    {"command": "cd site && npm run build", "exit_code": 0},
+    {"command": "npx playwright test --grep T090 --update-snapshots --project chromium", "exit_code": 0},
+    {"command": "npx playwright test --grep T090 --project chromium", "exit_code": 0}
+  ],
+  "files_created": [
+    "site/tests/e2e/vr-presets.spec.ts",
+    "site/tests/e2e/vr-presets.spec.ts-snapshots/preset-walker-ssg-chromium-linux.png",
+    "site/tests/e2e/vr-presets.spec.ts-snapshots/preset-hiker-ssg-chromium-linux.png",
+    "site/tests/e2e/vr-presets.spec.ts-snapshots/preset-trainer-ssg-chromium-linux.png",
+    "site/tests/e2e/vr-presets.spec.ts-snapshots/preset-pro-ssg-chromium-linux.png",
+    "specs/belt-editor/claims/completion-T364.json"
+  ],
+  "files_modified": [
+    "specs/belt-editor/tasks.md",
+    "specs/belt-editor/learnings.md"
+  ],
+  "screenshots": [
+    "site/tests/e2e/vr-presets.spec.ts-snapshots/preset-walker-ssg-chromium-linux.png",
+    "site/tests/e2e/vr-presets.spec.ts-snapshots/preset-hiker-ssg-chromium-linux.png",
+    "site/tests/e2e/vr-presets.spec.ts-snapshots/preset-trainer-ssg-chromium-linux.png",
+    "site/tests/e2e/vr-presets.spec.ts-snapshots/preset-pro-ssg-chromium-linux.png"
+  ],
+  "mcp_interactions": 2
+}
