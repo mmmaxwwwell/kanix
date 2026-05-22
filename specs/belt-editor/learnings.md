@@ -370,3 +370,9 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - **tsc --noEmit requires Preact JSX config**: The Astro strict tsconfig sets `jsx: "preserve"` which causes 595 TS7026 errors in `.tsx` files. Adding `"jsx": "react-jsx", "jsxImportSource": "preact"` to `tsconfig.json` fixes it. Also need `typescript`, `@types/node`, and `@types/three` as devDependencies.
 - **Exclude test dirs from tsc**: Test and Playwright files need Node types and special module resolution (Vitest query strings); excluding `test/`, `tests/`, and `playwright.config.ts` from tsc is necessary since those files are type-checked by their own runners.
 - **No ESLint/Prettier configured in site/**: The plan references "existing eslint/prettier" but none exists. The `lint` script is a no-op placeholder; typecheck covers static analysis.
+
+## VR-fix #3 — Flutter "SDK incompatibility" was actually stale .pub-cache
+
+- **Root cause**: The validation agent ran `flutter test` without first running `flutter pub get`. The `.pub-cache/hosted/pub.dev/` packages were either missing or stale, causing "No such file or directory" errors on `test_api`, `stream_channel`, `stack_trace`, `flutter_riverpod`, `matcher`, etc. The validator misdiagnosed these as "Flutter SDK 3.41.6 incompatibility" and "Riverpod API mismatch."
+- **Fix**: Run `flutter pub get` in both `admin/` and `customer/` before `flutter test`. After that, admin passes 103 tests and customer passes 97 tests with zero failures.
+- **Lesson for validators**: Always run `flutter pub get` (or check that `pubspec.lock` matches `.pub-cache`) before concluding there's an SDK incompatibility. Stale dependency caches produce misleading "type not found" / "constructor missing" / "file not found" errors that look like API breaks but are really missing packages.
