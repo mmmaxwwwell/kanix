@@ -5,6 +5,7 @@ import type { Action } from '../../lib/editor/actions';
 import { hardwareList, type HardwareRow } from '../../lib/editor/hardware-list';
 import ModuleLibraryPanel from './ModuleLibraryPanel';
 import AnglePrompt from './AnglePrompt';
+import GroupPrompt from './GroupPrompt';
 
 export interface BeltEditorProps {
   belt: Belt;
@@ -62,6 +63,8 @@ function BeltEditorInner({ belt, modules, dispatch, attachmentRegistry }: BeltEd
   const dropError = useSignal<string | null>(null);
   /** Index of the slot whose angle is being edited (FR-403). */
   const editingSlotIndex = useSignal<number>(-1);
+  /** Module IDs pending group creation (FR-451). */
+  const pendingGroupModuleIds = useSignal<string[] | null>(null);
 
   const angularOrder = sortedSlotIndices(belt.slots);
 
@@ -197,10 +200,39 @@ function BeltEditorInner({ belt, modules, dispatch, attachmentRegistry }: BeltEd
     pendingDrop.value = null;
   }
 
+  /** FR-451: Handle "Group as alternatives" from the library panel. */
+  function handleGroupSelected(moduleIds: string[]) {
+    if (moduleIds.length < 2) return;
+    pendingGroupModuleIds.value = moduleIds;
+  }
+
+  /** FR-450: Confirm group creation with label + angle. */
+  function handleGroupConfirm(label: string, angleDeg: number) {
+    if (!pendingGroupModuleIds.value) return;
+    dispatch({
+      type: 'placeSlot',
+      slot: {
+        kind: 'group',
+        label,
+        candidateModuleIds: pendingGroupModuleIds.value,
+        angleDeg,
+      },
+    });
+    pendingGroupModuleIds.value = null;
+  }
+
+  function handleGroupCancel() {
+    pendingGroupModuleIds.value = null;
+  }
+
   return (
     <div class="belt-editor">
       <aside class="belt-editor__library">
-        <ModuleLibraryPanel modules={modules} beltWidth={belt.width} />
+        <ModuleLibraryPanel
+          modules={modules}
+          beltWidth={belt.width}
+          onGroupSelected={handleGroupSelected}
+        />
       </aside>
       <div class="belt-editor__canvas" ref={setDropRef}>
         {dropError.value && (
@@ -317,13 +349,17 @@ function BeltEditorInner({ belt, modules, dispatch, attachmentRegistry }: BeltEd
           {belt.slots.map((slot, i) => {
             const pos = angleToXY(slot.angleDeg);
             const name = slotLabel(slot, modules);
-            const label = `${name} at ${slot.angleDeg}°`;
+            const isGroup = slot.kind === 'group';
+            const candidateCount = isGroup ? slot.candidateModuleIds.length : 0;
+            const label = isGroup
+              ? `${name} at ${slot.angleDeg}° (pick 1 of ${candidateCount})`
+              : `${name} at ${slot.angleDeg}°`;
             const isFocused = focusedSlotIndex.value === i;
 
             return (
               <div
                 key={`slot-${i}`}
-                class={`belt-slot${isFocused ? ' belt-slot--focused' : ''}`}
+                class={`belt-slot${isFocused ? ' belt-slot--focused' : ''}${isGroup ? ' belt-slot--group' : ''}`}
                 data-slot-index={i}
                 data-angle={slot.angleDeg}
                 style={{
@@ -354,13 +390,18 @@ function BeltEditorInner({ belt, modules, dispatch, attachmentRegistry }: BeltEd
                       cx="10"
                       cy="10"
                       r={SLOT_R * 3}
-                      fill="#f59e0b"
+                      fill={isGroup ? '#8b5cf6' : '#f59e0b'}
                       opacity={isFocused ? 1 : 0.8}
                     />
                   </svg>
                   <span class="belt-slot-label" aria-hidden="true">
                     {name}
                   </span>
+                  {isGroup && (
+                    <span class="belt-slot__group-badge" aria-hidden="true">
+                      pick 1 of {candidateCount}
+                    </span>
+                  )}
                 </button>
                 {isFocused && (
                   <div class="belt-slot__actions">
@@ -405,6 +446,15 @@ function BeltEditorInner({ belt, modules, dispatch, attachmentRegistry }: BeltEd
           initialAngle={belt.slots[editingSlotIndex.value]?.angleDeg ?? 0}
           onConfirm={handleAngleEditConfirm}
           onCancel={handleAngleEditCancel}
+        />
+      )}
+      {pendingGroupModuleIds.value && (
+        <GroupPrompt
+          candidateNames={pendingGroupModuleIds.value.map(
+            (id) => modules.find((m) => m.id === id)?.name ?? 'Unknown'
+          )}
+          onConfirm={handleGroupConfirm}
+          onCancel={handleGroupCancel}
         />
       )}
     </div>

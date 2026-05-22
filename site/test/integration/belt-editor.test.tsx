@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import { render } from 'preact';
 import { act } from 'preact/test-utils';
-import type { Belt, Module, SingleSlot, HoleSpec } from '../../src/lib/editor/types';
+import type { Belt, Module, SingleSlot, GroupSlot, HoleSpec, Slot } from '../../src/lib/editor/types';
 import type { Action } from '../../src/lib/editor/actions';
 
 /**
@@ -356,7 +356,7 @@ describe('BeltEditor', () => {
 
       const btn = getSlotButton(45);
       expect(btn).toBeTruthy();
-      expect(btn!.getAttribute('aria-label')).toBe('E-Collar Holster at 45°');
+      expect(btn!.getAttribute('aria-label')).toBe('E-Collar Holster at 45° (pick 1 of 2)');
     });
   });
 
@@ -760,6 +760,198 @@ describe('BeltEditor', () => {
       const removeBtn = container.querySelector('[data-angle="0"] .belt-slot__remove');
       expect(removeBtn).toBeTruthy();
       expect(removeBtn!.getAttribute('aria-label')).toBe('Remove Leash Holder');
+    });
+  });
+
+  describe('group slot "pick 1 of N" badge (FR-452)', () => {
+    it('renders a "pick 1 of N" badge on a group slot', () => {
+      const belt = makeBelt([]);
+      belt.slots = [
+        {
+          kind: 'group',
+          label: 'E-Collar Holster',
+          candidateModuleIds: ['mod-a', 'mod-b'],
+          angleDeg: 45,
+        } as Slot,
+      ];
+      renderBeltEditor({ belt });
+
+      const badge = container.querySelector('.belt-slot__group-badge');
+      expect(badge).toBeTruthy();
+      expect(badge!.textContent).toBe('pick 1 of 2');
+    });
+
+    it('group slot has aria-label including "pick 1 of N"', () => {
+      const belt = makeBelt([]);
+      belt.slots = [
+        {
+          kind: 'group',
+          label: 'Holster Options',
+          candidateModuleIds: ['mod-a', 'mod-b', 'mod-c'],
+          angleDeg: 120,
+        } as Slot,
+      ];
+      renderBeltEditor({ belt });
+
+      const btn = getSlotButton(120);
+      expect(btn).toBeTruthy();
+      expect(btn!.getAttribute('aria-label')).toBe('Holster Options at 120° (pick 1 of 3)');
+    });
+
+    it('group slot wrapper has belt-slot--group class', () => {
+      const belt = makeBelt([]);
+      belt.slots = [
+        {
+          kind: 'group',
+          label: 'Alt Mount',
+          candidateModuleIds: ['mod-a', 'mod-b'],
+          angleDeg: 90,
+        } as Slot,
+      ];
+      renderBeltEditor({ belt });
+
+      const wrapper = container.querySelector('[data-angle="90"]');
+      expect(wrapper).toBeTruthy();
+      expect(wrapper!.classList.contains('belt-slot--group')).toBe(true);
+    });
+
+    it('single slots do NOT have a group badge', () => {
+      renderBeltEditor();
+      const badges = container.querySelectorAll('.belt-slot__group-badge');
+      expect(badges).toHaveLength(0);
+    });
+  });
+
+  describe('multi-select and "Group as alternatives" (FR-451)', () => {
+    it('shows "Group as alternatives" button when 2+ modules are selected', () => {
+      renderBeltEditor({ belt: makeBelt([]) });
+
+      // Select two modules by clicking their checkboxes
+      const checkboxes = container.querySelectorAll('.module-library-item__select');
+      expect(checkboxes.length).toBeGreaterThanOrEqual(2);
+
+      act(() => {
+        (checkboxes[0] as HTMLElement).click();
+      });
+      // Not yet visible (only 1 selected)
+      expect(container.querySelector('.module-library-panel__group-action')).toBeNull();
+
+      act(() => {
+        (checkboxes[1] as HTMLElement).click();
+      });
+      // Now 2 selected — button should appear
+      const groupBtn = container.querySelector('.module-library-panel__group-action');
+      expect(groupBtn).toBeTruthy();
+      expect(groupBtn!.textContent).toContain('Group as alternatives');
+      expect(groupBtn!.textContent).toContain('2');
+    });
+
+    it('clicking "Group as alternatives" opens group prompt', () => {
+      const dispatch = vi.fn();
+      renderBeltEditor({ belt: makeBelt([]), dispatch });
+
+      // Select two modules
+      const checkboxes = container.querySelectorAll('.module-library-item__select');
+      act(() => {
+        (checkboxes[0] as HTMLElement).click();
+        (checkboxes[1] as HTMLElement).click();
+      });
+
+      // Click "Group as alternatives"
+      const groupBtn = container.querySelector('.module-library-panel__group-action') as HTMLElement;
+      act(() => {
+        groupBtn.click();
+      });
+
+      // Group prompt should appear
+      const prompt = container.querySelector('.group-prompt');
+      expect(prompt).toBeTruthy();
+
+      // Should list candidate module names
+      const candidates = prompt!.querySelectorAll('.group-prompt__candidates li');
+      expect(candidates).toHaveLength(2);
+    });
+
+    it('confirming group prompt dispatches placeSlot with GroupSlot', () => {
+      const dispatch = vi.fn();
+      renderBeltEditor({ belt: makeBelt([]), dispatch });
+
+      // Select mod-a and mod-b
+      const checkboxes = container.querySelectorAll('.module-library-item__select');
+      act(() => {
+        (checkboxes[0] as HTMLElement).click();
+        (checkboxes[1] as HTMLElement).click();
+      });
+
+      // Open group prompt
+      const groupBtn = container.querySelector('.module-library-panel__group-action') as HTMLElement;
+      act(() => {
+        groupBtn.click();
+      });
+
+      // Fill in label
+      const labelInput = container.querySelector('#group-label-input') as HTMLInputElement;
+      act(() => {
+        labelInput.value = 'My Group';
+        labelInput.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+
+      // Select angle 90° via snap button
+      const snapButtons = container.querySelectorAll('.group-prompt__snap');
+      const snap90 = Array.from(snapButtons).find((b) => b.textContent === '90°');
+      act(() => {
+        (snap90 as HTMLElement).click();
+      });
+
+      // Confirm
+      const confirmBtn = container.querySelector('.group-prompt__confirm') as HTMLElement;
+      act(() => {
+        confirmBtn.click();
+      });
+
+      expect(dispatch).toHaveBeenCalledWith(
+        expect.objectContaining({
+          type: 'placeSlot',
+          slot: expect.objectContaining({
+            kind: 'group',
+            label: 'My Group',
+            angleDeg: 90,
+            candidateModuleIds: expect.arrayContaining(['mod-a', 'mod-b']),
+          }),
+        }),
+      );
+
+      // Prompt should be gone
+      expect(container.querySelector('.group-prompt')).toBeNull();
+    });
+
+    it('cancelling group prompt does not dispatch', () => {
+      const dispatch = vi.fn();
+      renderBeltEditor({ belt: makeBelt([]), dispatch });
+
+      // Select two modules
+      const checkboxes = container.querySelectorAll('.module-library-item__select');
+      act(() => {
+        (checkboxes[0] as HTMLElement).click();
+        (checkboxes[1] as HTMLElement).click();
+      });
+
+      // Open group prompt
+      const groupBtn = container.querySelector('.module-library-panel__group-action') as HTMLElement;
+      act(() => {
+        groupBtn.click();
+      });
+
+      expect(container.querySelector('.group-prompt')).toBeTruthy();
+
+      // Cancel
+      const cancelBtn = container.querySelector('.group-prompt__cancel') as HTMLElement;
+      act(() => {
+        cancelBtn.click();
+      });
+
+      expect(dispatch).not.toHaveBeenCalled();
+      expect(container.querySelector('.group-prompt')).toBeNull();
     });
   });
 

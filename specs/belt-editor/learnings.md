@@ -165,3 +165,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **DOM structure change**: Slots went from `<button class="belt-slot">` to `<div class="belt-slot"><button class="belt-slot__main">` to accommodate action buttons (edit-angle, remove) alongside the main slot button. Tests must query `.belt-slot__main` for role/aria-label and `.belt-slot` for data-angle/data-slot-index.
 - **`hardwareList()` needs `attachmentRegistry`**: The live hardware total reuses the existing `hardwareList()` function from `hardware-list.ts`. It needs an attachment registry Map — passed as an optional prop. With no registry, it still counts mount holes and belt-mount holes correctly (just no attachment alignment data).
+
+## T039 — "Pick One Of" group creation (FR-450, FR-451, FR-452, FR-455)
+
+- **GroupSlot data model + actions already existed**: `types.ts` already had `GroupSlot`, and `actions.ts` already had `createGroup`/`dissolveGroup` with full `apply`/`invert` logic. The hardware-list worst-case (FR-455/FR-703) was also already implemented in `processSlot`. This task only needed the UI layer: multi-select in library, GroupPrompt dialog, and badge rendering.
+- **`placeSlot` works for groups too**: Rather than using the `createGroup` action (which merges existing SingleSlots), the "select from library → group" flow dispatches `placeSlot` with a `GroupSlot` directly. `createGroup` is for merging already-placed slots; `placeSlot` is for placing new ones.

@@ -1,0 +1,23 @@
+{
+  "task_id": "T171",
+  "status": "complete",
+  "summary": "Implement Pick One Of group creation: multi-select in ModuleLibraryPanel, GroupPrompt dialog for label+angle, pick 1 of N badge on group slots, integration tests for all FR-450/451/452/455 features",
+  "commands_run": [
+    {"command": "npx vitest run --reporter=verbose test/integration/belt-editor.test.tsx", "exit_code": 0},
+    {"command": "npx vitest run", "exit_code": 0},
+    {"command": "npm run build", "exit_code": 0}
+  ],
+  "files_created": [
+    "site/src/components/editor/GroupPrompt.tsx",
+    "specs/belt-editor/claims/completion-T171.json"
+  ],
+  "files_modified": [
+    "site/src/components/editor/BeltEditor.tsx",
+    "site/src/components/editor/ModuleLibraryPanel.tsx",
+    "site/test/integration/belt-editor.test.tsx",
+    "specs/belt-editor/tasks.md",
+    "specs/belt-editor/learnings.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 3
+}

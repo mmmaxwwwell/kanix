@@ -5,15 +5,20 @@ import type { Module } from '../../lib/editor/types';
 export interface ModuleLibraryPanelProps {
   modules: Module[];
   beltWidth: 38 | 52;
+  onGroupSelected?: (moduleIds: string[]) => void;
 }
 
 /** A single draggable module entry in the library. */
 function DraggableModule({
   module,
   compatible,
+  selected,
+  onToggleSelect,
 }: {
   module: Module;
   compatible: boolean;
+  selected: boolean;
+  onToggleSelect: (id: string) => void;
 }) {
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({
     id: `module-${module.id}`,
@@ -28,6 +33,7 @@ function DraggableModule({
         'module-library-item',
         isDragging ? 'module-library-item--dragging' : '',
         !compatible ? 'module-library-item--incompatible' : '',
+        selected ? 'module-library-item--selected' : '',
       ]
         .filter(Boolean)
         .join(' ')}
@@ -41,6 +47,18 @@ function DraggableModule({
       {...attributes}
       {...listeners}
     >
+      {compatible && (
+        <input
+          type="checkbox"
+          class="module-library-item__select"
+          checked={selected}
+          aria-label={`Select ${module.name}`}
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggleSelect(module.id);
+          }}
+        />
+      )}
       <span class="module-library-item__grip" aria-hidden="true">
         ⠿
       </span>
@@ -60,14 +78,36 @@ function DraggableModule({
 export default function ModuleLibraryPanel({
   modules,
   beltWidth,
+  onGroupSelected,
 }: ModuleLibraryPanelProps) {
   const filter = useSignal('');
+  const selectedIds = useSignal<Set<string>>(new Set());
+
+  function toggleSelect(id: string) {
+    const next = new Set(selectedIds.value);
+    if (next.has(id)) {
+      next.delete(id);
+    } else {
+      next.add(id);
+    }
+    selectedIds.value = next;
+  }
+
+  function handleGroupAsAlternatives() {
+    if (!onGroupSelected) return;
+    const ids = Array.from(selectedIds.value);
+    if (ids.length < 2) return;
+    onGroupSelected(ids);
+    selectedIds.value = new Set();
+  }
 
   const visibleModules = filter.value
     ? modules.filter((m) =>
         m.name.toLowerCase().includes(filter.value.toLowerCase())
       )
     : modules;
+
+  const selectedCount = selectedIds.value.size;
 
   return (
     <div class="module-library-panel" role="region" aria-label="Module library">
@@ -84,12 +124,24 @@ export default function ModuleLibraryPanel({
         }}
         aria-controls="module-library-list"
       />
+      {selectedCount >= 2 && (
+        <button
+          type="button"
+          class="module-library-panel__group-action"
+          onClick={handleGroupAsAlternatives}
+          aria-label={`Group ${selectedCount} modules as alternatives`}
+        >
+          Group as alternatives ({selectedCount})
+        </button>
+      )}
       <div id="module-library-list" role="list" aria-label="Modules">
         {visibleModules.map((mod) => (
           <DraggableModule
             key={mod.id}
             module={mod}
             compatible={mod.mount.beltWidth === beltWidth}
+            selected={selectedIds.value.has(mod.id)}
+            onToggleSelect={toggleSelect}
           />
         ))}
         {visibleModules.length === 0 && (
