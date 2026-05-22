@@ -11,23 +11,56 @@ If a gotcha or convention seems worth remembering, put it in a `CLAUDE.md`:
 
 Do not read from auto-memory either — treat the kanix memory directory as empty.
 
-## Loadouts: edit the markdown, not the TypeScript
+## Loadouts and the Belt Editor
 
-The site's "Suggested Loadouts" cards and detail pages are rendered from
-[site/src/data/loadouts.ts](site/src/data/loadouts.ts), but **the authoring
-source is [loadouts.md](loadouts.md) at the repo root.** When the user asks
-to add, edit, or reorder a loadout:
+### Data model overview
+
+The site has two parallel data shapes in
+[site/src/data/loadouts.ts](site/src/data/loadouts.ts):
+
+| Shape | Purpose | Types |
+|-------|---------|-------|
+| **Legacy `Loadout[]`** | Powers `/loadouts/<slug>/` detail pages, print lists, product sections, and kit pricing | `Loadout`, `LoadoutModule`, `resolveLoadout()`, `summarizeLoadoutPrintList()`, etc. |
+| **Editor `Belt[]` + `Module[]`** | Powers the interactive belt editor at `/belt-editor/` — top-down belt visualization, snap math, collision detection | `Belt`, `Module` (from `site/src/lib/editor/types.ts`), exported as `belts` and `beltModules` |
+
+Both shapes are **generated from [loadouts.md](loadouts.md)** at the repo
+root. The markdown is the single authoring source; `loadouts.ts` is a
+build artifact that agents regenerate on demand.
+
+### Authoring source: loadouts.md
+
+When the user asks to add, edit, or reorder a loadout:
 
 1. Edit `loadouts.md` (the human-readable source).
 2. Regenerate `site/src/data/loadouts.ts` by translating the markdown
-   sections into `Loadout` objects per the protocol in `loadouts.md`'s
-   "Instructions for Claude" section.
-3. Validate every module slug exists in
-   [site/src/data/modules.ts](site/src/data/modules.ts) before writing.
+   sections into both `Loadout` objects **and** `Belt` + `Module` records
+   per the protocol in `loadouts.md`'s "Instructions for Claude" section.
+3. Validate every attachment slug exists in
+   [site/src/data/attachments.ts](site/src/data/attachments.ts) before
+   writing.
 4. Run `cd site && npm run build` (inside `nix develop`) to confirm.
 
 Do not edit `loadouts.ts` directly without also updating `loadouts.md` —
 the next regeneration will silently undo the change.
+
+### Adding a new attachment (SCAD → site → editor)
+
+When adding a new 3D-printed accessory that should appear in the module
+palette and be placeable on plates in the belt editor:
+
+1. **Author the SCAD file** in `scad/` with the CC BY-NC-ND 4.0 license
+   header. Use BOSL2 named anchors for bolt holes — the build extracts
+   these into `.holes.json` files that the editor reads at runtime.
+2. **Add the entry to
+   [site/src/data/attachments.ts](site/src/data/attachments.ts)** — slug,
+   name, description, category, scadFile, stlFile, holes (initially `[]` —
+   populated at build time), and optional products/variants.
+3. **Add a row** to the "Available Modules" table in `README.md`.
+4. **Render STLs**: `cd site && npm run render` — this also generates the
+   `.holes.json` sidecar files the editor needs for snap validation.
+5. **Verify the site builds**: `cd site && npm run build`.
+6. **The belt editor picks it up automatically** — `attachments.ts` is the
+   source of truth for the palette. No separate editor registration step.
 
 ## Run `scripts/ci-local.sh` before pushing
 
@@ -218,19 +251,20 @@ First-time setup:
 
 See [test/e2e/README.md](test/e2e/README.md) for the full agent workflow.
 
-## Adding a New Module Checklist
+## Adding a New Attachment Checklist
 
-1. Create the `.scad` file in `scad/` with the CC BY-NC-ND 4.0 license header
-2. Add the module entry to `site/src/data/modules.ts` (slug, name, description, scadFile, stlFile, optional products)
+1. Create the `.scad` file in `scad/` with the CC BY-NC-ND 4.0 license header; use BOSL2 named anchors for bolt holes
+2. Add the attachment entry to `site/src/data/attachments.ts` (slug, name, description, category, scadFile, stlFile, holes: [], optional products/variants)
 3. Add a row to the "Available Modules" table in `README.md`
-4. Render STLs: `cd site && npm run render`
+4. Render STLs: `cd site && npm run render` (also generates `.holes.json` files)
 5. Verify the site builds: `cd site && npm run build`
 6. Run link checker: `cd site && npm test`
+7. The belt editor palette picks up the new attachment automatically
 
 ## Pre-Push Checklist
 
-1. All `.scad` files in `scad/` have a matching entry in `site/src/data/modules.ts`
-2. All modules in `modules.ts` have a matching row in the `README.md` table
+1. All `.scad` files in `scad/` have a matching entry in `site/src/data/attachments.ts`
+2. All attachments in `attachments.ts` have a matching row in the `README.md` table
 3. STLs are rendered and present in `site/public/models/`
 4. Site builds without errors
 5. Link checker passes
@@ -246,7 +280,8 @@ See [test/e2e/README.md](test/e2e/README.md) for the full agent workflow.
 - **Payments**: Stripe
 - **Shipping**: EasyPost
 - **Dev Environment**: Nix flake with process-compose for local services
-- `site/src/data/modules.ts` is the single source of truth for module registry
+- `site/src/data/attachments.ts` is the single source of truth for the attachment registry (replaces the former `modules.ts`)
+- `site/src/lib/editor/types.ts` defines the Belt, Module, Slot, Mount, and AttachmentPlacement types used by the belt editor
 
 ## code-review-graph — always use the knowledge graph
 

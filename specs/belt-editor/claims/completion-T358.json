@@ -1,0 +1,10 @@
+{
+  "task_id": "T358",
+  "status": "complete",
+  "summary": "Updated CLAUDE.md: replaced 'Loadouts: edit the markdown' section with new 'Loadouts and the Belt Editor' section documenting both legacy Loadout[] and editor Belt[]+Module[] shapes, added 'Adding a new attachment' workflow, updated all references from modules.ts to attachments.ts",
+  "commands_run": [],
+  "files_created": [],
+  "files_modified": ["CLAUDE.md", "specs/belt-editor/tasks.md"],
+  "screenshots": [],
+  "mcp_interactions": 1
+}

@@ -376,3 +376,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - **Root cause**: The validation agent ran `flutter test` without first running `flutter pub get`. The `.pub-cache/hosted/pub.dev/` packages were either missing or stale, causing "No such file or directory" errors on `test_api`, `stream_channel`, `stack_trace`, `flutter_riverpod`, `matcher`, etc. The validator misdiagnosed these as "Flutter SDK 3.41.6 incompatibility" and "Riverpod API mismatch."
 - **Fix**: Run `flutter pub get` in both `admin/` and `customer/` before `flutter test`. After that, admin passes 103 tests and customer passes 97 tests with zero failures.
 - **Lesson for validators**: Always run `flutter pub get` (or check that `pubspec.lock` matches `.pub-cache`) before concluding there's an SDK incompatibility. Stale dependency caches produce misleading "type not found" / "constructor missing" / "file not found" errors that look like API breaks but are really missing packages.
+
+## T358 / T088 — CLAUDE.md update for belt editor
+
+- **`modules.ts` → `attachments.ts` rename**: The old `site/src/data/modules.ts` no longer exists. `loadouts.ts` imports from `attachments.ts` with backward-compatible aliases (`const modules = attachments`). CLAUDE.md had stale references to `modules.ts` in four places (loadouts section, adding-new-module checklist, pre-push checklist, tech stack).
+- **Dual schema in `loadouts.ts`**: The file now exports both legacy `Loadout[]` (for detail pages/products/pricing) and editor `Belt[]` + `Module[]` (for `/belt-editor/`). Both are generated from `loadouts.md`; the "Instructions for Claude" section in `loadouts.md` is the regeneration protocol.

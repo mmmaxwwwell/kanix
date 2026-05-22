@@ -355,7 +355,7 @@ Each task implements the workflow exactly as scripted in workflows.md. Task desc
 - [x] **T087** Update [README.md](../../README.md) with belt-editor features and link to `/belt-editor/`.
   - Done when: README has a new "Interactive Belt Editor" section; links to the gallery work.
 
-- [ ] **T088** Update [CLAUDE.md](../../CLAUDE.md) with editor-relevant agent guidance (e.g. "When adding a new attachment: 1) author SCAD with BOSL2 anchors, 2) add entry to attachments.ts, 3) run npm run render, 4) editor picks it up automatically"). Replace the "Loadouts: edit the markdown, not the TypeScript" section with the new authoring instructions (loadouts.md still the source; new schema documented).
+- [x] **T088** Update [CLAUDE.md](../../CLAUDE.md) with editor-relevant agent guidance (e.g. "When adding a new attachment: 1) author SCAD with BOSL2 anchors, 2) add entry to attachments.ts, 3) run npm run render, 4) editor picks it up automatically"). Replace the "Loadouts: edit the markdown, not the TypeScript" section with the new authoring instructions (loadouts.md still the source; new schema documented).
   - Done when: CLAUDE.md reflects the new model; the existing "Loadouts: edit the markdown" section is updated for the new shape.
 
 - [ ] **T089** [P] Update [loadouts.md](../../loadouts.md) "Instructions for Claude" section to emit Belt + Module records per the new schema (instead of LoadoutModule).
