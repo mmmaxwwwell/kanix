@@ -139,6 +139,11 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - **Preact signals + jsdom testing**: `useSignal` updates don't trigger synchronous DOM re-renders in test. Wrap all `render()` calls and event dispatches in `act()` from `preact/test-utils`. For input events, use `Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(el, value)` before dispatching the `input` event so Preact's `onInput` handler reads the correct value.
 - **vitest.config.ts JSX**: Added `@preact/preset-vite` plugin and extended include patterns to `*.test.{ts,tsx}` so TSX test files compile with Preact's JSX runtime.
 
+## T031 — PlateEditor.tsx (dnd-kit droppable grid)
+
+- **dnd-kit in jsdom tests**: `useDroppable` and `useDndMonitor` depend on `getBoundingClientRect` (returns zeros in jsdom), so drag simulation via keyboard/pointer sensors won't work. Mock `useDroppable` and `useDndMonitor` in tests to capture registered droppables and event handlers, then invoke handlers directly with mock event data.
+- **ARIA grid with CSS Grid**: Use `display: contents` on `role="row"` divs so cells participate directly in the parent CSS Grid while preserving the ARIA row→gridcell hierarchy.
+
 ## VR-fix #2 — flutter_tester permissions + ContributorDashboardScreen
 
 - **Nix Flutter 3.41.6 packaging defect**: `flutter_tester` (and `font-subset`) in the Nix store have 444 permissions (no execute bit). `flutter test` fails with "lacked sufficient permissions to execute flutter_tester". Fix: override `pkgs.flutter` with `overrideAttrs` adding a `postFixup` that `chmod +x` the engine binaries. Takes effect on next `nix develop`.
