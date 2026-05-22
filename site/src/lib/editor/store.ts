@@ -344,6 +344,27 @@ export class EditorStore {
     return true;
   }
 
+  /**
+   * Clear all user data from localStorage (FR-803).
+   * Removes both modules and belts keys, resets in-memory state.
+   * This is a destructive operation — callers should confirm first.
+   */
+  clearAll(): void {
+    this.cancelAutosave();
+    this.modulesKV.remove();
+    this.beltsKV.remove();
+    this.userModules.value = [];
+    this.userBelts.value = [];
+    this.state.value = {
+      modules: [],
+      belt: { slug: '', name: 'New Belt', width: 38, slots: [] },
+    };
+    this.undoStack = [];
+    this.redoStack = [];
+    this.dirty.value = false;
+    this.notifyUndoRedo();
+  }
+
   /** Clean up timers. Call when the store is no longer needed. */
   dispose(): void {
     this.cancelAutosave();

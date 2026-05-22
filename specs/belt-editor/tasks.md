@@ -189,7 +189,7 @@ Pure TypeScript: snap math, hardware list, print list, BOM, action algebra, pers
 - [x] **T043** Wire keyboard shortcuts for undo/redo per FR-801. Global handler at the editor root: Ctrl-Z / Cmd-Z → undo; Ctrl-Shift-Z / Cmd-Shift-Z → redo. On-screen buttons mirror.
   - Done when: integration test: dispatch 3 actions, press Ctrl-Z 3 times, assert state matches initial; redo restores final state.
 
-- [ ] **T044** Surface destructive-operation confirmations per FR-803. Reset to Original / Save / Import / Delete / Clear localStorage each prompt; none push to undo stack.
+- [x] **T044** Surface destructive-operation confirmations per FR-803. Reset to Original / Save / Import / Delete / Clear localStorage each prompt; none push to undo stack.
   - Done when: integration test: each destructive action shows confirm dialog; cancel preserves state; confirm commits.
 
 **Phase 7 checkpoint**: Edits persist; undo/redo works. US-8 and SC-010 fully covered.

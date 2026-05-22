@@ -184,3 +184,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **EditorStore already had full undo/redo**: `undo()`, `redo()`, `canUndo`, `canRedo` signals were all in place from prior tasks. T043 only needed the keyboard handler hook and on-screen buttons.
 - **tabIndex={-1} required**: The editor root div needs `tabIndex={-1}` to be focusable and receive keyboard events without appearing in the tab order.
+
+## T044 — Destructive operation confirmations (FR-803)
+
+- **Confirmation is a UI concern, not a store concern**: The store methods (`resetPreset`, `save`, `deleteUserBelt`, `deleteUserModule`, `clearAll`) execute unconditionally. Confirmation is handled by a separate `createConfirmState()` signal-based manager that wraps the execute callback — keeps the store testable without mocking dialogs.
+- **`clearAll()` must also clear undo/redo stacks**: Unlike `save()` which preserves stacks, clearing all localStorage should reset the editor to a blank state including undo history, since there's nothing meaningful to undo back to.

@@ -1,0 +1,21 @@
+{
+  "task_id": "T192",
+  "status": "complete",
+  "summary": "Implemented destructive-operation confirmations (FR-803): added clearAll() to EditorStore, created ConfirmDialog component and createConfirmState signal manager, wrote 21 integration tests covering Reset/Save/Import/Delete/ClearAll with confirm/cancel paths and undo-stack verification",
+  "commands_run": [
+    {"command": "npm run test:integration -- --reporter=verbose", "exit_code": 0},
+    {"command": "npm run build", "exit_code": 0}
+  ],
+  "files_created": [
+    "site/src/components/editor/ConfirmDialog.tsx",
+    "site/src/lib/editor/confirm.ts",
+    "site/test/integration/confirm.test.ts"
+  ],
+  "files_modified": [
+    "site/src/lib/editor/store.ts",
+    "specs/belt-editor/tasks.md",
+    "specs/belt-editor/learnings.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 4
+}
