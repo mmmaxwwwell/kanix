@@ -227,7 +227,7 @@ Lazy-loaded chunk. Editor remains usable without it.
 - [x] **T051** Implement `site/src/lib/collision/worker.ts` — the Web Worker entry [FR-280, FR-284, FR-285]. Imports Three.js + three-mesh-bvh + STLLoader from the existing three.js install. Accepts `{ type: 'check', id, pairs }` messages per IC-003; for each pair, fetches the STLs (with in-worker cache), builds `MeshBVH` once per geometry, applies transforms, runs intersectsGeometry, returns `{ type: 'result', id, collisions, indeterminate }` with bbox per FR-284. Async per FR-285; 5s timeout per pair → indeterminate.
   - Done when: SC-014 test passes — a SCAD-overlapping pair reports collision; a non-overlapping pair reports none.
 
-- [ ] **T052** Install `three-mesh-bvh` (`npm install three-mesh-bvh`). Verify it tree-shakes into the worker chunk only (not the core editor chunk).
+- [x] **T052** Install `three-mesh-bvh` (`npm install three-mesh-bvh`). Verify it tree-shakes into the worker chunk only (not the core editor chunk).
   - Done when: `npm run build && npm run size-check`: core editor chunk does NOT contain three-mesh-bvh symbols (verify via Vite's chunks report); worker chunk does.
 
 - [ ] **T053** Implement `site/src/lib/collision/lazy-loader.ts` per FR-281. Wraps `new Worker(new URL('./worker.ts', import.meta.url))` in a lazy promise; exposes `validateCollisions(belt): Promise<Result>`.

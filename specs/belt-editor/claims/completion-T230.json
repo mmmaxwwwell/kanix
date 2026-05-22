@@ -1,0 +1,21 @@
+{
+  "task_id": "T230",
+  "status": "complete",
+  "summary": "Configured Vite manualChunks for editor-core chunk and worker naming; verified three-mesh-bvh (already installed by T051) tree-shakes out of editor-core; build + size-check pass",
+  "commands_run": [
+    {"command": "cd site && npm run build", "exit_code": 0},
+    {"command": "cd site && npm run size-check", "exit_code": 0},
+    {"command": "grep -c 'MeshBVH|three-mesh-bvh|boundsTree' dist/_astro/editor-core.*.js", "exit_code": 0}
+  ],
+  "files_created": [
+    "specs/belt-editor/claims/completion-T230.json"
+  ],
+  "files_modified": [
+    "site/astro.config.mjs",
+    "site/.size-limit.json",
+    "specs/belt-editor/tasks.md",
+    "specs/belt-editor/learnings.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 2
+}

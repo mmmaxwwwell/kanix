@@ -17,5 +17,26 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            // Group core editor lib into a single named chunk so size-limit
+            // can track it independently of the collision worker.
+            if (id.includes('/lib/editor/')) {
+              return 'editor-core';
+            }
+          },
+        },
+      },
+    },
+    worker: {
+      rollupOptions: {
+        output: {
+          // Name collision worker chunk so size-limit can track it.
+          entryFileNames: 'collision-lib.[hash].js',
+        },
+      },
+    },
   },
 });

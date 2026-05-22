@@ -214,3 +214,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **three-mesh-bvh `intersectsGeometry(otherGeo, matrix)` takes a matrix from other-geo's local space to this-BVH's local space**: i.e. `inverseA * matB`. Not a world-to-world transform. The geometry must also have `boundsTree` assigned.
 - **`STLLoader.parse(ArrayBuffer)` works in Workers**: No DOM needed. Use `fetch()` → `response.arrayBuffer()` → `loader.parse(buffer)` for the worker context (no XHR/FileLoader).
+
+## T052 — Tree-shaking three-mesh-bvh into worker chunk
+
+- **Vite `manualChunks` in `astro.config.mjs`** is needed to create named chunks (e.g. `editor-core`) for size-limit tracking. Without it, Astro/Vite uses hash-only names that don't match size-limit globs.
+- **Worker chunks aren't built until referenced**: The collision worker only appears in the build output when T053's lazy-loader references it via `new Worker(new URL(...))`. The `collision-lib` size-limit entry should be added then.
