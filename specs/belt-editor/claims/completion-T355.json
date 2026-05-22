@@ -1,0 +1,10 @@
+{
+  "task_id": "T355",
+  "status": "complete",
+  "summary": "Added 'Interactive Belt Editor' section to README.md with feature list and link to /belt-editor/",
+  "commands_run": [],
+  "files_created": [],
+  "files_modified": ["README.md", "specs/belt-editor/tasks.md"],
+  "screenshots": [],
+  "mcp_interactions": 1
+}

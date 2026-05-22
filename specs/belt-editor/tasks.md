@@ -352,7 +352,7 @@ Each task implements the workflow exactly as scripted in workflows.md. Task desc
 
 ## Phase 12: Polish, docs, and release prep
 
-- [ ] **T087** Update [README.md](../../README.md) with belt-editor features and link to `/belt-editor/`.
+- [x] **T087** Update [README.md](../../README.md) with belt-editor features and link to `/belt-editor/`.
   - Done when: README has a new "Interactive Belt Editor" section; links to the gallery work.
 
 - [ ] **T088** Update [CLAUDE.md](../../CLAUDE.md) with editor-relevant agent guidance (e.g. "When adding a new attachment: 1) author SCAD with BOSL2 anchors, 2) add entry to attachments.ts, 3) run npm run render, 4) editor picks it up automatically"). Replace the "Loadouts: edit the markdown, not the TypeScript" section with the new authoring instructions (loadouts.md still the source; new schema documented).

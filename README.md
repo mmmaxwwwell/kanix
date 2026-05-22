@@ -33,6 +33,21 @@ Whether you're a professional trainer, a dog walker, or an everyday owner, Kanix
 | **E-Collar Holder (Mini Educator)** *(coming soon)* | Holder for Mini Educator ET-300 e-collar receiver | [Mini Educator ET-300](https://www.amazon.com/dp/B01CRLQBXO), [Educator ET-400](https://www.amazon.com/dp/B01M6CV2EI) |
 | **Pet Corrector Holster** *(coming soon)* | Quick-draw holster for Pet Corrector compressed air spray | [Pet Corrector](https://www.amazon.com/Company-Animals-Pet-Corrector/dp/B0051GO5WM), [PSSSTTT Spray](https://www.amazon.com/PSSSTTT-Spray-Dogs-3-5-99g/dp/B0CGY2XQYB) |
 
+## Interactive Belt Editor
+
+The [Belt Editor](https://mmmaxwwwell.github.io/kanix/belt-editor/) lets you design custom belt configurations directly in the browser — no account or install required.
+
+- **Browse presets** — start from curated loadouts (Trainer, Dog Walker, etc.) and customize from there
+- **Build modules** — drag attachments onto a plate or belt clip grid; the editor enforces bolt-hole snap alignment so every module is printable
+- **Design belts** — place modules around a belt at any angle; see a live hardware list (bolts, plates, clips) update as you go
+- **Undo / redo** — full history with Ctrl+Z / Ctrl+Y
+- **Save locally** — configurations persist in browser localStorage
+- **Export & share** — download your design as a JSON file or copy a shareable URL
+- **Import** — load a previously exported file or shared URL, choosing which modules and belts to keep
+- **Keyboard accessible** — all editor actions are reachable via keyboard (arrow keys, Tab, Enter, Delete)
+
+The editor runs entirely client-side. Static preset pages remain fully rendered for SEO and no-JS visitors.
+
 ## What You Need
 
 - A duty belt:
