@@ -1,0 +1,14 @@
+{
+  "task_id": "T79",
+  "status": "complete",
+  "summary": "Created site/scripts/regen-loadouts.mjs that parses loadouts.md, migrates each Loadout to Belt + Module[] per FR-902, and appends belts/beltModules exports to loadouts.ts",
+  "commands_run": [
+    {"command": "node site/scripts/regen-loadouts.mjs", "exit_code": 0},
+    {"command": "cd site && npx tsc --noEmit", "exit_code": 0},
+    {"command": "cd site && npm run build", "exit_code": 0}
+  ],
+  "files_created": ["site/scripts/regen-loadouts.mjs", "specs/belt-editor/claims/completion-T79.json"],
+  "files_modified": ["site/src/data/loadouts.ts", "specs/belt-editor/tasks.md"],
+  "screenshots": [],
+  "mcp_interactions": 1
+}

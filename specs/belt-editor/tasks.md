@@ -76,7 +76,7 @@ Migrate `modules.ts` → `attachments.ts` and `loadouts.ts` → emits Belt recor
 - [x] **T014** [P] Create `site/src/data/belt-clips.ts` registry per FR-105, FR-154. One entry per editor-supported belt-clip grid: `3x2_38`, `4x2_38`, `3x3_52`, `4x3_52`. Same inlining pattern as T013.
   - Done when: `belt-clips.ts` exports `beltClips: BeltClip[]` with 4 entries; `npm run build` succeeds.
 
-- [ ] **T015** Implement legacy Loadout → Belt migrator per FR-900, FR-902. Create `site/scripts/regen-loadouts.mjs` that reads `loadouts.md` (the authoring source) and the existing `loadouts.ts`, and emits a new `loadouts.ts` that exports `belts: Belt[]`. Apply the field mapping in FR-902 exactly. Synthesize Module IDs as `mod-<beltSlug>-<index>`.
+- [x] **T015** Implement legacy Loadout → Belt migrator per FR-900, FR-902. Create `site/scripts/regen-loadouts.mjs` that reads `loadouts.md` (the authoring source) and the existing `loadouts.ts`, and emits a new `loadouts.ts` that exports `belts: Belt[]`. Apply the field mapping in FR-902 exactly. Synthesize Module IDs as `mod-<beltSlug>-<index>`.
   - Done when: running `node site/scripts/regen-loadouts.mjs` produces a new `loadouts.ts` where every existing Loadout entry has an equivalent Belt; `tsc --noEmit` passes; `npm run build` succeeds; existing loadout pages render visually equivalent content (manual smoke test).
 
 - [ ] **T016** [P] [SC-001] Vitest unit tests for types module: schema invariants per data-model.md (e.g. Module.attachments.length >= 1 enforced via valibot at runtime).
