@@ -109,3 +109,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - Action inversion for positional operations (place/remove) requires carrying index info in both directions. Using `atIndex` on place actions and `index: -1` (meaning "last") on remove actions keeps `invert` pure (no state dependency) while supporting round-trip correctness.
 - `createGroup`/`dissolveGroup` are mutual inverses but need `originalIndices` to restore slots at their original positions, not just appended.
+
+## T024 — SC-010 undo-redo fuzz test
+
+- `dissolveGroup.apply` had a bug: it used a single `splice(index, 1, ...replacements)` which placed all replacements contiguously at the group's position. When the original slots were at non-contiguous indices (e.g. [0, 2]), the inverse couldn't restore them correctly. Fixed to use `originalIndices` for per-slot re-insertion in ascending order.
+- Vitest's `toEqual` treats `{variantId: undefined}` as equal to `{}` (missing key) — this does NOT cause assertion failures, contrary to what the diff output suggests.

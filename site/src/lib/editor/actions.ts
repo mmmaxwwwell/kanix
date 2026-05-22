@@ -285,7 +285,21 @@ export function apply(state: EditorState, action: Action): EditorState {
     }
     case 'dissolveGroup': {
       const slots = [...state.belt.slots];
-      slots.splice(action.index, 1, ...action.replacements);
+      slots.splice(action.index, 1);
+      if (action.originalIndices) {
+        // Re-insert replacements at their original indices (ascending order
+        // preserves index stability when slots were non-contiguous).
+        const pairs = action.replacements.map((slot, i) => ({
+          idx: action.originalIndices![i],
+          slot,
+        }));
+        pairs.sort((a, b) => a.idx - b.idx);
+        for (const { idx, slot } of pairs) {
+          slots.splice(idx, 0, slot);
+        }
+      } else {
+        slots.splice(action.index, 0, ...action.replacements);
+      }
       return { ...state, belt: { ...state.belt, slots } };
     }
   }

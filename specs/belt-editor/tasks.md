@@ -111,7 +111,7 @@ Pure TypeScript: snap math, hardware list, print list, BOM, action algebra, pers
 - [x] **T023** Implement `site/src/lib/editor/actions.ts` per FR-800 series — the action algebra. Define `Action` discriminated union per FR-802; each variant implements `apply(state) => state` and `invert(state) => Action`. Include: placeAttachment, removeAttachment, rotateAttachment, swapVariant, moveAttachment, addModule, removeModule, placeSlot, removeSlot, changeSlotAngle, createGroup, dissolveGroup.
   - Done when: unit tests pass: round-trip every action through `apply` then via the inverted action through `apply` again; final state byte-equals starting state.
 
-- [ ] **T024** [SC-010] Vitest unit test: 50-step random action sequence (seeded RNG) applied forward, then undone via inverse chain, then redone — final state byte-equals direct application.
+- [x] **T024** [SC-010] Vitest unit test: 50-step random action sequence (seeded RNG) applied forward, then undone via inverse chain, then redone — final state byte-equals direct application.
   - Done when: `test/unit/undo-redo.test.ts` passes for 100+ seeded runs.
 
 - [ ] **T025** Implement `site/src/lib/editor/persistence.ts` per FR-500, FR-501, FR-505 [produces: IC-002]. `KV<T>` wrapper around localStorage with try/catch on read/write, typed errors (`StorageError`).
