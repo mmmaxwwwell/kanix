@@ -53,13 +53,10 @@ test.describe("Developer workflows", () => {
     // W-DEV-4: SC-013 size-limit check.
     // Precondition: `npm run build` must have already run (dist/ exists).
     const distDir = path.join(SITE_DIR, "dist");
-    if (!fs.existsSync(distDir)) {
-      test.skip(
-        !fs.existsSync(distDir),
-        "dist/ not found — run npm run build first",
-      );
-      return;
-    }
+    expect(
+      fs.existsSync(distDir),
+      "dist/ must exist — run npm run build first",
+    ).toBe(true);
 
     const result = execSync("npm run size-check", {
       cwd: SITE_DIR,
@@ -68,8 +65,8 @@ test.describe("Developer workflows", () => {
       stdio: ["pipe", "pipe", "pipe"],
     });
 
-    // size-limit exits 0 when all entries are within budget
-    expect(result).toBeDefined();
+    // size-limit exits 0 when all entries are within budget; non-zero throws
+    expect(result.length).toBeGreaterThan(0);
   });
 
   test("W-DEV-5 — a11y scan passes locally", async ({ page }) => {
@@ -173,10 +170,10 @@ test.describe("Developer workflows", () => {
       fs.readFileSync(path.join(SITE_DIR, "package.json"), "utf-8"),
     );
 
-    if (!pkgJson.scripts?.["pre-pr"]) {
-      test.skip(true, "npm run pre-pr not yet defined (T086)");
-      return;
-    }
+    expect(
+      pkgJson.scripts?.["pre-pr"],
+      "npm run pre-pr must be defined (T086)",
+    ).toBeTruthy();
 
     const result = execSync("npm run pre-pr", {
       cwd: SITE_DIR,

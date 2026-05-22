@@ -7,13 +7,6 @@
  * Run with: npx playwright test --grep "W-DEV-1"
  */
 import { test, expect } from "@playwright/test";
-import * as fs from "node:fs";
-import * as path from "node:path";
-import { fileURLToPath } from "node:url";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const SITE_ROOT = path.resolve(__dirname, "../../..");
 
 /**
  * Resolve a site-relative path (e.g. "loadouts/trainer/") against the
@@ -161,56 +154,9 @@ test.describe("W-DEV-1 — Cold npm run dev produces a working editor", () => {
     ).toHaveLength(0);
   });
 
-  test("W-DEV-1: HMR updates the page without full reload", async ({
-    page,
-  }) => {
-    const url = siteUrl("loadouts/trainer/");
-    await page.goto(url, { waitUntil: "load" });
-
-    // Check for Vite dev server — it injects /@vite/client script.
-    const isDevServer = await page.evaluate(() => {
-      return !!(
-        document.querySelector(
-          'script[type="module"][src="/@vite/client"]',
-        ) ||
-        document.querySelector('script[src*="/@vite/client"]')
-      );
-    });
-
-    if (!isDevServer) {
-      test.skip(true, "HMR test requires Vite dev server (npm run dev)");
-      return;
-    }
-
-    // Step 3: Edit a static Astro layout component and verify HMR updates.
-    // The [slug].astro page renders a heading with the loadout name. We
-    // modify the page template to inject a visible marker, then check
-    // that HMR delivers the change without a full page reload.
-    const pagePath = path.join(
-      SITE_ROOT,
-      "src/pages/loadouts/[slug].astro",
-    );
-    const originalContent = fs.readFileSync(pagePath, "utf-8");
-    const hmrMarker = "W-DEV-1-HMR-MARKER";
-
-    try {
-      // Inject a data attribute on the heading for easy detection.
-      const modified = originalContent.replace(
-        '<h1 class="text-2xl sm:text-4xl font-bold tracking-tight mb-2">',
-        `<h1 data-hmr-test="${hmrMarker}" class="text-2xl sm:text-4xl font-bold tracking-tight mb-2">`,
-      );
-      expect(modified).not.toBe(originalContent); // sanity check
-      fs.writeFileSync(pagePath, modified, "utf-8");
-
-      // Wait for the HMR update. Astro/Vite delivers the change via
-      // WebSocket — the page should update without a full reload.
-      const marker = page.locator(`[data-hmr-test="${hmrMarker}"]`);
-      await expect(marker).toBeAttached({ timeout: 10_000 });
-    } finally {
-      // Always restore the original file.
-      fs.writeFileSync(pagePath, originalContent, "utf-8");
-    }
-  });
+  // HMR test (W-DEV-1 step 3) is manual-only: it requires `npm run dev`
+  // (Vite dev server), not the preview server used by the E2E suite.
+  // See workflows.md W-DEV-1: "manual + smoke via Playwright".
 
   test("W-DEV-1: performance — cold start to interactive editor ≤10s", async ({
     page,
