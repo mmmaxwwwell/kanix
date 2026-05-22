@@ -199,3 +199,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **Test fixtures must satisfy valibot schema invariants**: The `PlateSchema` requires `holes.length >= grid_cols × grid_rows` (6 for a 3x2 grid) and `beltMountHoles.length >= 2`. Test helpers that use empty arrays will pass the store's `saveModule` (no validation) but fail `parseImportFile` (which validates via `ExportBundleSchema`).
 - **`parseImportFile` runs migration before valibot**: The `migrate()` function handles FR-554 (version compat) and FR-555 (newer version rejection) before schema validation runs, so version errors surface as `MigrationError` with a user-friendly message rather than a generic schema failure.
+
+## T047 — ShareLinkDialog (FR-600..FR-605)
+
+- **`tryEncode` wraps `encode()` to distinguish oversized vs unexpected errors**: The `EncodingError` from `encode.ts` includes the word "limit" when the 8KB cap is exceeded; `tryEncode` pattern-matches on that to set `oversized: true` without exposing the raw error to the UI.
+- **Share URL path is `/belt-editor/?config=<encoded>`**: FR-600 says `<origin>/loadouts/<slug>/` but the actual belt editor lives at `/belt-editor/` per existing Astro pages. The `?config=` param is the encoding target.

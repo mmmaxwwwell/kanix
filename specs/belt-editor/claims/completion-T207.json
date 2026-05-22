@@ -1,0 +1,19 @@
+{
+  "task_id": "T207",
+  "status": "complete",
+  "summary": "Implemented ShareLinkDialog.tsx with URL encoding via encode.ts, 8KB cap (FR-602), warning text (FR-605), and integration tests",
+  "commands_run": [
+    {"command": "cd site && npx vitest run test/integration/share-link-dialog.test.ts", "exit_code": 0},
+    {"command": "cd site && npx vitest run", "exit_code": 0}
+  ],
+  "files_created": [
+    "site/src/components/editor/ShareLinkDialog.tsx",
+    "site/test/integration/share-link-dialog.test.ts",
+    "specs/belt-editor/claims/completion-T207.json"
+  ],
+  "files_modified": [
+    "specs/belt-editor/tasks.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 2
+}

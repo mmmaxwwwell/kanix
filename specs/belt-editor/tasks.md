@@ -204,7 +204,7 @@ Pure TypeScript: snap math, hardware list, print list, BOM, action algebra, pers
 - [x] **T046** [US-5] Implement import flow per FR-552, FR-553, FR-554, FR-555, FR-556 [consumes: IC-004]. File picker → parse JSON per IC-004 → valibot validate → display per-entry checkboxes with conflict UI (Replace/Skip/Save-as-new). Per-entry failure does not abort rest.
   - Done when: integration test: import valid file with mix of new/conflicting entries; user resolves; resulting localStorage matches expected.
 
-- [ ] **T047** [US-6] Implement `site/src/components/editor/ShareLinkDialog.tsx` per FR-600..FR-605. Generates URL via encode.ts; 8KB cap (FR-602) disables button with tooltip when exceeded; warning text per FR-605.
+- [x] **T047** [US-6] Implement `site/src/components/editor/ShareLinkDialog.tsx` per FR-600..FR-605. Generates URL via encode.ts; 8KB cap (FR-602) disables button with tooltip when exceeded; warning text per FR-605.
   - Done when: integration test: dialog opens, URL is in expected shape; oversized config disables button.
 
 - [ ] **T048** [US-6] Implement URL hydration [consumes: IC-004]: on page load, if `?config=` present, decode via decode.ts; render in editor with prompt to save per FR-603. Corruption: banner + "Clear" action per FR-604.
