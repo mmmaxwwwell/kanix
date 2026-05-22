@@ -41,10 +41,10 @@ Set up Vitest, axe-core, size-limit, and the new CI gates before any feature wor
 - [x] **T005** Add Vitest to `site/package.json`. Install `vitest`, `@vitest/ui` (dev), `jsdom` (dev), `@vitest/coverage-v8` (dev). Create `site/vitest.config.ts` with jsdom env and project structure (`test/unit/**/*.test.ts`, `test/integration/**/*.test.ts`).
   - Done when: `cd site && npx vitest run --reporter=verbose` exits 0 with "No tests found" (no tests yet); `npm run test:unit` script added that invokes Vitest.
 
-- [ ] **T006** [P] Install `@axe-core/playwright` in `site/package.json` (devDep). Add `npm run test:a11y` script that runs Playwright with a tag-filter `@a11y`.
+- [x] **T006** [P] Install `@axe-core/playwright` in `site/package.json` (devDep). Add `npm run test:a11y` script that runs Playwright with a tag-filter `@a11y`.
   - Done when: `cd site && npm run test:a11y` runs successfully with 0 tests; `import { AxeBuilder } from '@axe-core/playwright'` works in a Playwright test.
 
-- [ ] **T007** [P] Install `size-limit` + `@size-limit/preset-small-lib` (devDep). Create `site/size-limit.json` with two entries: core editor chunk (target ≤80KB gz) and collision lib chunk (target ≤250KB gz). Add `npm run size-check` script.
+- [x] **T007** [P] Install `size-limit` + `@size-limit/preset-small-lib` (devDep). Create `site/size-limit.json` with two entries: core editor chunk (target ≤80KB gz) and collision lib chunk (target ≤250KB gz). Add `npm run size-check` script.
   - Done when: `cd site && npm run size-check` runs (will fail until bundles exist; that's OK — gate is configured).
 
 - [ ] **T008** Create `site/scripts/verify-holes.sh` per FR-203. Iterates every model referenced from `attachments.ts`, `plates.ts`, `belt-clips.ts`; asserts a `<model>.holes.json` exists and contains `anchors[]` with at least one entry. Exits non-zero on first failure with the offending filename.

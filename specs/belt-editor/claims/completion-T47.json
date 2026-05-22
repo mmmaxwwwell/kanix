@@ -1,0 +1,13 @@
+{
+  "task_id": "T47",
+  "status": "complete",
+  "summary": "Installed size-limit + @size-limit/preset-small-lib as devDeps, created .size-limit.json with core editor (80KB) and collision lib (250KB) entries, added npm run size-check script",
+  "commands_run": [
+    {"command": "cd site && npm install --save-dev size-limit @size-limit/preset-small-lib", "exit_code": 0},
+    {"command": "cd site && npm run size-check", "exit_code": 1}
+  ],
+  "files_created": ["site/.size-limit.json", "specs/belt-editor/claims/completion-T47.json"],
+  "files_modified": ["site/package.json", "site/package-lock.json", "specs/belt-editor/tasks.md"],
+  "screenshots": [],
+  "mcp_interactions": 1
+}

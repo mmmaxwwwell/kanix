@@ -34,3 +34,7 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - Vitest 4.x exits with code 1 when no test files are found. Use `--passWithNoTests` flag to get exit 0 in a "no tests yet" scenario.
 
+## T007 — Install size-limit
+
+- size-limit discovers config from `.size-limit.json` (dot-prefixed), not `size-limit.json`. The task description says `size-limit.json` but the tool won't find it without the dot prefix.
+

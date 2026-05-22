@@ -1,0 +1,14 @@
+[
+  {
+    "path": "dist/_astro/editor-core.*.js",
+    "name": "Core editor chunk",
+    "limit": "80 KB",
+    "gzip": true
+  },
+  {
+    "path": "dist/_astro/collision-lib.*.js",
+    "name": "Collision lib chunk",
+    "limit": "250 KB",
+    "gzip": true
+  }
+]

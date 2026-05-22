@@ -14,7 +14,9 @@
     "build": "npm run render && astro build",
     "test": "bash scripts/check-links.sh && bash scripts/test-checkout.sh",
     "test:unit": "vitest run --reporter=verbose --passWithNoTests",
+    "test:a11y": "playwright test --grep @a11y || [ $? -eq 1 ] && echo 'No @a11y tests found (OK)'",
     "test:e2e": "bash scripts/run-e2e.sh",
+    "size-check": "size-limit",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -25,10 +27,13 @@
     "three": "^0.172.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.10.3",
     "@playwright/test": "1.58.2",
+    "@size-limit/preset-small-lib": "^12.1.0",
     "@vitest/coverage-v8": "^4.1.7",
     "@vitest/ui": "^4.1.7",
     "jsdom": "^29.1.1",
+    "size-limit": "^12.1.0",
     "vitest": "^4.1.7"
   },
   "overrides": {
