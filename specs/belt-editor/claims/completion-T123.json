@@ -1,0 +1,17 @@
+{
+  "task_id": "T123",
+  "status": "complete",
+  "summary": "Implemented migration framework with MigrationError, CURRENT_VERSION=1, empty MIGRATIONS registry, and migrate() that walks the chain or rejects newer versions per FR-554/FR-555",
+  "commands_run": [
+    {"command": "cd site && npx vitest run test/unit/migrations.test.ts", "exit_code": 0}
+  ],
+  "files_created": [
+    "site/src/lib/migrations/index.ts",
+    "site/test/unit/migrations.test.ts"
+  ],
+  "files_modified": [
+    "specs/belt-editor/tasks.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 2
+}
