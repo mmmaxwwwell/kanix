@@ -230,7 +230,7 @@ Lazy-loaded chunk. Editor remains usable without it.
 - [x] **T052** Install `three-mesh-bvh` (`npm install three-mesh-bvh`). Verify it tree-shakes into the worker chunk only (not the core editor chunk).
   - Done when: `npm run build && npm run size-check`: core editor chunk does NOT contain three-mesh-bvh symbols (verify via Vite's chunks report); worker chunk does.
 
-- [ ] **T053** Implement `site/src/lib/collision/lazy-loader.ts` per FR-281. Wraps `new Worker(new URL('./worker.ts', import.meta.url))` in a lazy promise; exposes `validateCollisions(belt): Promise<Result>`.
+- [x] **T053** Implement `site/src/lib/collision/lazy-loader.ts` per FR-281. Wraps `new Worker(new URL('./worker.ts', import.meta.url))` in a lazy promise; exposes `validateCollisions(belt): Promise<Result>`.
   - Done when: integration test: first call triggers worker fetch (verifiable via network mock); subsequent calls reuse the same worker.
 
 - [ ] **T054** Wire collision lib into Save flow per FR-252, FR-253, FR-282. A Module is valid for save iff every placement passes the snap rule (FR-250) AND the collision worker reports no overlaps (FR-280). When user clicks Save: if lib loaded → run validation inline; if not loaded → show "Loading collision validator…" toast; on completion, dispatch validation (FR-282 (a) default). User can opt into "save without validation" per FR-282 (b); Module gets `validatedCollisions: false`. Block save of an invalid Module with a clear error citing the offending placement(s) per FR-253.

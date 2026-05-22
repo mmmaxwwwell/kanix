@@ -1,0 +1,18 @@
+{
+  "task_id": "T233",
+  "status": "complete",
+  "summary": "Implemented lazy-loader.ts with lazy Worker singleton wrapping collision worker; exposes validateCollisions(pairs) and terminateWorker(). Integration test verifies lazy instantiation, worker reuse, IC-003 message protocol, and cleanup.",
+  "commands_run": [
+    {"command": "cd site && npx vitest run test/integration/lazy-loader.test.ts", "exit_code": 0},
+    {"command": "cd site && npm run build", "exit_code": 0}
+  ],
+  "files_created": [
+    "site/src/lib/collision/lazy-loader.ts",
+    "site/test/integration/lazy-loader.test.ts"
+  ],
+  "files_modified": [
+    "specs/belt-editor/tasks.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 2
+}
