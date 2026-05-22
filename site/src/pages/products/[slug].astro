@@ -11,7 +11,7 @@ import {
   getMaterialWarning,
 } from "../../data/products";
 import type { CatalogProduct } from "../../data/products";
-import { modules } from "../../data/modules";
+import { attachments as modules } from "../../data/attachments";
 
 export async function getStaticPaths() {
   const products = await fetchProducts();

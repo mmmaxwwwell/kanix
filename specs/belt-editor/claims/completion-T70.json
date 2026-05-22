@@ -1,0 +1,25 @@
+{
+  "task_id": "T70",
+  "status": "complete",
+  "summary": "Migrated site/src/data/modules.ts to attachments.ts: renamed Module→Attachment, ComingSoonModule→ComingSoonAttachment, added category field to every entry, updated all 6 call sites, git rm'd modules.ts. Public URLs /modules/<slug>/ and /coming-soon/<slug>/ remain stable.",
+  "commands_run": [
+    {"command": "git rm site/src/data/modules.ts", "exit_code": 0},
+    {"command": "cd site && npm run build", "exit_code": 0},
+    {"command": "cd site && npm test", "exit_code": 0}
+  ],
+  "files_created": [
+    "site/src/data/attachments.ts",
+    "specs/belt-editor/claims/completion-T70.json"
+  ],
+  "files_modified": [
+    "site/src/data/loadouts.ts",
+    "site/src/lib/editor/types.ts",
+    "site/src/pages/index.astro",
+    "site/src/pages/modules/[slug].astro",
+    "site/src/pages/coming-soon/[slug].astro",
+    "site/src/pages/products/[slug].astro",
+    "specs/belt-editor/tasks.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 2
+}

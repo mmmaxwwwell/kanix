@@ -1,14 +1,14 @@
 export interface Product {
   name: string;
   url: string;
-  // True if this product is *required* to use the module (e.g. the dump-bag
+  // True if this product is *required* to use the attachment (e.g. the dump-bag
   // mount needs the actual dump bag). Anything without `required: true` is
   // implicitly optional. The legacy `recommended` flag was removed — the
   // loadout product list now derives "recommended vs optional" from
-  // context (belt is always required; first product per module surfaces
+  // context (belt is always required; first product per attachment surfaces
   // first; etc.).
   required?: boolean;
-  // Legacy: existing UI in module pages still surfaces a "✓ recommended"
+  // Legacy: existing UI in attachment pages still surfaces a "✓ recommended"
   // marker. Kept so existing data renders, but new entries should not set
   // it — required: true is the new authoritative flag.
   recommended?: boolean;
@@ -36,8 +36,8 @@ export interface BeltOption {
   products: Product[]; // amazon links specific to this belt
 }
 
-// Optional variants block on the Module type. When present, the module page
-// renders a multi-axis variant picker; when absent, the page falls back to
+// Optional variants block on the Attachment type. When present, the attachment
+// page renders a multi-axis variant picker; when absent, the page falls back to
 // the single-STL layout used by every other accessory.
 export interface PlateVariants {
   belts: BeltOption[];
@@ -47,8 +47,8 @@ export interface PlateVariants {
   defaultThickness: PlateVariant["thickness"];
 }
 
-// Generic variant shape for non-plate modules. A module can have one or more
-// "groups" of variants — e.g. a carabiner clip groups its sizes under
+// Generic variant shape for non-plate attachments. An attachment can have one or
+// more "groups" of variants — e.g. a carabiner clip groups its sizes under
 // "1×2 compact" and "1×3 full"; a holster with two belt-size variants has a
 // single group containing both. The page renders one labeled section per
 // group, each with a row of selectable chips.
@@ -69,34 +69,45 @@ export interface GenericVariants {
   defaultId: string; // matches one VariantOption.id across all groups
 }
 
-export interface Module {
+export type AttachmentCategory =
+  | 'leash'
+  | 'carabiner'
+  | 'holster'
+  | 'pouch'
+  | 'light'
+  | 'clicker'
+  | 'bag-mount'
+  | 'other';
+
+export interface Attachment {
   slug: string;
   name: string;
   description: string;
-  // Optional for description-only modules (e.g. a leash that's a real product
-  // but has no 3D-printable component). When `noModel` is true the module
-  // page skips the STL viewer and download/source buttons.
+  category: AttachmentCategory;
+  // Optional for description-only attachments (e.g. a leash that's a real
+  // product but has no 3D-printable component). When `noModel` is true the
+  // attachment page skips the STL viewer and download/source buttons.
   scadFile?: string;
   stlFile?: string;
   noModel?: boolean;
-  // How many M5×10 button-head cap screws this module needs to mount.
-  // Counts the screws for the module itself; does *not* include the
+  // How many M5×10 button-head cap screws this attachment needs to mount.
+  // Counts the screws for the attachment itself; does *not* include the
   // screws used to fasten the plate to the belt (those are part of the
   // plate's hardware). 0 means no screws (e.g. a leash that loops around
   // the belt). Undefined means "unknown — figure out before adding to a
   // loadout."
   screwCount?: number;
-  // Longer-form copy shown on the module page when there's no 3D viewer to
-  // fill the visual real estate. Free-form markdown-ish lines.
+  // Longer-form copy shown on the attachment page when there's no 3D viewer
+  // to fill the visual real estate. Free-form markdown-ish lines.
   details?: string[];
   products?: Product[];
-  // A module has at most one of these. PlateVariants drives the bespoke
+  // An attachment has at most one of these. PlateVariants drives the bespoke
   // 3-axis (belt × grid × thickness) picker; GenericVariants drives the
   // simpler grouped-chip picker used for everything else.
   variants?: PlateVariants;
   genericVariants?: GenericVariants;
-  // Flat sell price (cents) for this module as one line in a kit — covers
-  // the plate plus whatever modules ride on it (e.g. the carabiner-clip
+  // Flat sell price (cents) for this attachment as one line in a kit — covers
+  // the plate plus whatever attachments ride on it (e.g. the carabiner-clip
   // entry covers a plate with up to two clips of any size). Distinct from
   // `Product.costCents` because the printed-piece price is hand-set, not
   // cost-up. Undefined means "not yet kit-eligible." Not surfaced in the
@@ -104,23 +115,26 @@ export interface Module {
   kitModulePriceCents?: number;
 }
 
-export interface ComingSoonModule {
+export interface ComingSoonAttachment {
   slug: string;
   name: string;
   description: string;
+  category: AttachmentCategory;
   products?: Product[];
-  // Same semantics as `Module.screwCount`.
+  // Same semantics as `Attachment.screwCount`.
   screwCount?: number;
-  // Same semantics as `Module.kitModulePriceCents`.
+  // Same semantics as `Attachment.kitModulePriceCents`.
   kitModulePriceCents?: number;
 }
 
-export const modules: Module[] = [
+export const attachments: Attachment[] = [
   {
     slug: "kanix-plate",
     name: "Kanix™ Plate",
     description:
       "The hinged belt clip every module bolts onto. Pick your duty belt and how wide a footprint you want.",
+    // TODO: review category — mounting system, not a typical attachment
+    category: 'other',
     // Default fixture surfaced on the page before the user picks: 3x3 / 52mm / 6.5mm
     // (most common configuration — 12mm is only needed for the buckle area).
     scadFile: "scad/plates/kanix_plate_3x3_52x6.5.scad",
@@ -226,6 +240,7 @@ export const modules: Module[] = [
     name: "Waste Bag Dispenser",
     description:
       "Holds a standard roll of waste bags with a screw-in cap and front dispensing slit. Never fumble for a bag again.",
+    category: 'pouch',
     scadFile: "scad/earth-rated-waste-bag-holder.scad",
     stlFile: "earth-rated-waste-bag-holder.stl",
     screwCount: 6,
@@ -244,6 +259,7 @@ export const modules: Module[] = [
     name: "First Aid Kit Mount",
     description:
       "Minimal mounting plate with a center cutout for strap pass-through. Attach your individual first aid kit exactly where you need it.",
+    category: 'bag-mount',
     scadFile: "scad/first-aid-kit-mount.scad",
     stlFile: "first-aid-kit-mount.stl",
     kitModulePriceCents: 3500,
@@ -261,6 +277,7 @@ export const modules: Module[] = [
     name: "MK3 (Pepper Spray) Canister Holster",
     description:
       "Purpose-built holder for an MK-3 pepper spray canister. Quick-draw access when you need it most.",
+    category: 'holster',
     scadFile: "scad/mk3-canister-holder.scad",
     stlFile: "mk3-canister-holder.stl",
     screwCount: 6,
@@ -279,6 +296,7 @@ export const modules: Module[] = [
     name: "Slip Lead Wrap Post",
     description:
       'A post for securely wrapping a 5/8" x 5\' slip lead. Keeps your lead tidy and instantly accessible.',
+    category: 'leash',
     scadFile: "scad/slip-lead-wrap-post.scad",
     stlFile: "slip-lead-wrap-post.stl",
     products: [
@@ -293,6 +311,7 @@ export const modules: Module[] = [
     name: "Quick-Detach BioThane Heel Lead",
     description:
       "A hands-free, belt-mounted heel lead. Long enough to keep the dog in heel, short enough to stay out of the way. Quick-detach Cobra buckle at the belt, dual-action carabiner at the collar.",
+    category: 'leash',
     noModel: true,
     screwCount: 0,
     // Kanix-made item, hand-priced (not cost-up). Sell price in cents.
@@ -311,6 +330,7 @@ export const modules: Module[] = [
     name: "Treat Bag Mount",
     description:
       "Folding hinge mount that hooks onto a treat pouch carabiner loop. Designed for Wilderdog treat bags.",
+    category: 'bag-mount',
     scadFile: "scad/wilderdog-treat-bag-mount.scad",
     stlFile: "wilderdog-treat-bag-mount.stl",
     screwCount: 4,
@@ -329,6 +349,7 @@ export const modules: Module[] = [
     name: "Flashlight Holster (Wuben C3)",
     description:
       "Snug-fit holster for the Wuben C3 flashlight. Illuminate your path on early morning or late night walks.",
+    category: 'light',
     scadFile: "scad/wuben-c3-holster.scad",
     stlFile: "wuben-c3-holster.stl",
     screwCount: 6,
@@ -371,6 +392,7 @@ export const modules: Module[] = [
     name: "Flashlight Holster (Wuben G5)",
     description:
       "Compact holster for the Wuben G5 EDC flashlight. Tiny but bright, always within reach.",
+    category: 'light',
     scadFile: "scad/wuben-g5-holster.scad",
     stlFile: "wuben-g5-holster.stl",
     products: [
@@ -385,6 +407,7 @@ export const modules: Module[] = [
     name: "Pepper Spray Holster (Dual)",
     description:
       "Side-by-side holster for two compact pepper spray canisters. Quick-draw access to personal protection.",
+    category: 'holster',
     scadFile: "scad/pepper-spray-holster.scad",
     stlFile: "pepper-spray-holster.stl",
     products: [
@@ -399,6 +422,7 @@ export const modules: Module[] = [
     name: "Clicker Holder",
     description:
       "Always-ready slot for a training clicker. Pick the variant matching your belt size.",
+    category: 'clicker',
     scadFile: "scad/clicker_holder_52x65.scad",
     stlFile: "clicker_holder_52x65.stl",
     screwCount: 6,
@@ -441,6 +465,7 @@ export const modules: Module[] = [
     name: "Attachment Loop",
     description:
       "A printed plastic ring bolted to a plate or belt clip — clip your own carabiner, snap hook, or D-clip onto it. Five diameters so the loop matches the gate of whatever you actually use.",
+    category: 'carabiner',
     scadFile: "scad/carabiner_clip_1x3_52x65_medium.scad",
     stlFile: "carabiner_clip_1x3_52x65_medium.stl",
     screwCount: 2,
@@ -506,6 +531,7 @@ export const modules: Module[] = [
     name: "Dump Bag Mount",
     description:
       "Mount for a tactical dump pouch — handy for stashing a 6-foot leash, emergency slip lead, wipes, or whatever extras you pick up on the go.",
+    category: 'bag-mount',
     scadFile: "scad/dump-bag-mount.scad",
     stlFile: "dump-bag-mount.stl",
     screwCount: 4,
@@ -536,6 +562,8 @@ export const modules: Module[] = [
     name: "Belt Clip (no duty belt required)",
     description:
       "An alternate mounting system — clips directly onto a regular pants belt and exposes a standard Kanix™ bolt grid. Any Kanix™ accessory bolts on. Pick this if you don't want to run a dedicated duty belt.",
+    // TODO: review category — mounting system, not a typical attachment
+    category: 'other',
     scadFile: "scad/belt_clip_3x3_38mm.scad",
     stlFile: "belt_clip_3x3_38mm.stl",
     genericVariants: {
@@ -574,12 +602,13 @@ export const modules: Module[] = [
   },
 ];
 
-export const comingSoonModules: ComingSoonModule[] = [
+export const comingSoonAttachments: ComingSoonAttachment[] = [
   {
     slug: "dogtra-200ncpt-202c-arc-holder",
     name: "E-Collar Holder (Dogtra 200NCPT/202C/ARC)",
     description:
       "Compact holder for Dogtra 200NCPT/202C series e-collar receivers. Keep your remote trainer secured on your belt for instant access during training sessions. Also fits the Dogtra 280C, Tom Davis 280C 2.0, and Dogtra ARC receivers.",
+    category: 'holster',
     screwCount: 6,
     // The e-collar receiver itself is not bundled in the kit — buyer owns
     // one already. Kit price covers only the holster module + plate.
@@ -608,6 +637,7 @@ export const comingSoonModules: ComingSoonModule[] = [
     name: "E-Collar Holder (Dogtra 280X/ARC-X)",
     description:
       "Dual-purpose holder designed for the Dogtra 280X compact receiver and the slim ARC-X receiver. Two profiles, one module.",
+    category: 'holster',
     screwCount: 6,
     kitModulePriceCents: 5500,
     products: [
@@ -626,6 +656,7 @@ export const comingSoonModules: ComingSoonModule[] = [
     name: "E-Collar Holder (Mini Educator)",
     description:
       "Purpose-built holder for the Mini Educator ET-300 receiver, the most popular remote trainer among professional dog trainers. Also fits the Educator ET-400 (identical receiver) and Micro Educator ME-300.",
+    category: 'holster',
     screwCount: 6,
     kitModulePriceCents: 5500,
     products: [
@@ -648,6 +679,7 @@ export const comingSoonModules: ComingSoonModule[] = [
     name: "Pet Corrector Holster",
     description:
       "Quick-draw holster for the Pet Corrector compressed air spray. Interrupts unwanted behaviors with a short hiss — keep it on your belt so it's there when you need it. Also fits the PSSSTTT spray and other similarly sized aerosol trainers.",
+    category: 'holster',
     products: [
       {
         name: "Pet Corrector (50mL)",
@@ -660,3 +692,16 @@ export const comingSoonModules: ComingSoonModule[] = [
     ],
   },
 ];
+
+// --- Backward-compatible re-exports for call sites not yet migrated ---
+// These aliases let existing code that imports `Module`, `ComingSoonModule`,
+// `modules`, and `comingSoonModules` continue to work until those call sites
+// are individually updated.
+/** @deprecated Use `Attachment` instead. */
+export type Module = Attachment;
+/** @deprecated Use `ComingSoonAttachment` instead. */
+export type ComingSoonModule = ComingSoonAttachment;
+/** @deprecated Use `attachments` instead. */
+export const modules = attachments;
+/** @deprecated Use `comingSoonAttachments` instead. */
+export const comingSoonModules = comingSoonAttachments;

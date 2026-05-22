@@ -2,7 +2,13 @@
 // loadouts.md at the repo root and ask Claude to regenerate this file.
 // See loadouts.md "Instructions for Claude" for the protocol.
 
-import { modules, comingSoonModules, type Module, type ComingSoonModule } from "./modules";
+import { attachments, comingSoonAttachments, type Attachment, type ComingSoonAttachment } from "./attachments";
+
+// Backward-compatible aliases used throughout this file.
+const modules = attachments;
+const comingSoonModules = comingSoonAttachments;
+type Module = Attachment;
+type ComingSoonModule = ComingSoonAttachment;
 
 export interface LoadoutModule {
   // Slug from modules.ts or comingSoonModules. The page resolves this to the

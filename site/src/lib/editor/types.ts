@@ -1,4 +1,4 @@
-import type { Product } from '../../data/modules';
+import type { Product } from '../../data/attachments';
 
 /**
  * A single bolt hole on a Mount or Attachment, extracted from a BOSL2

@@ -6,6 +6,13 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 ## T001 — Rectangularize kanix_plate
 
+## T012 — Migrate modules.ts → attachments.ts
+
+- `types.ts` already defines `AttachmentCategory` with the same values as what's needed in `attachments.ts`. Both coexist as structurally identical types in different modules; future tasks should reconcile them (import from one source).
+- `loadouts.ts` is a GENERATED file (from `loadouts.md`) — adding local type aliases (`type Module = Attachment`) is cleaner than rewriting all internal references, since the next regeneration would overwrite deep changes anyway.
+
+## T001 — Rectangularize kanix_plate
+
 - `kanix_plate` already accepted `plate_w` + `plate_h` as separate params (no `plate_size`); the assert mentioned in the task description did not exist. All 6 non-square fixtures were already wired to `kanix_plate_from_presets` and rendered full hinged clips. Only stale documentation (comments, scad/CLAUDE.md Op 1 status) needed updating.
 
 ## T003 — Add BOSL2 named anchors
