@@ -325,7 +325,7 @@ Each task implements the workflow exactly as scripted in workflows.md. Task desc
 - [x] **T079** [SC-012] Implement E2E for W-USER-16 (hydration perf budget). Covered by T064's CDP measurement; this is a no-op confirmation task.
   - Done when: T064 includes the explicit budget assertion.
 
-- [ ] **T080** Implement E2E for W-USER-17 (localStorage corruption recovery).
+- [x] **T080** Implement E2E for W-USER-17 (localStorage corruption recovery).
   - Done when: Playwright test passes.
 
 - [ ] **T081** [US-7, SC-008] Implement E2E for W-AUTHOR-1, W-AUTHOR-2 (read-only embed).

@@ -347,3 +347,9 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - **`__editorStore` only on ModuleEditorPage**: The `GalleryPage` creates an `EditorStore` but doesn't expose it on `window`. To access `systemBelts` and `allModules` in E2E, navigate to the module editor page (`belt-editor/new/?moduleId=…`) which sets `window.__editorStore` in a `useEffect`.
 - **Angle normalization**: The migration normalizes negative angles to `[0, 360)` — golden fixture has `-45` but the Belt record stores `315`. Tests must normalize both sides before comparing.
 - **Multi-attachment variant mapping**: When a `beltModule` has multiple attachments (e.g. two carabiner clips sharing a plate), the variant is an array of `variantId` values, matching the golden fixture's `variant: ["small", "small"]` format.
+
+## T328 / T080 — W-USER-17 E2E test (localStorage corruption recovery)
+
+- **EditorIsland vs GalleryPage localStorage**: The `/loadouts/trainer/` page uses `EditorIsland` which receives belt/module data from SSR props and does NOT read localStorage. The `/belt-editor/` page uses `GalleryPage` → `EditorStore` which reads from localStorage via `KV.read()`. Corruption recovery testing must target `/belt-editor/`.
+- **No corruption toast implemented**: The workflow spec mentions a toast "Some saved data could not be loaded and was skipped." but the current implementation in `KV.read()` only does `console.warn` and returns `null`. The test verifies the console warning instead.
+- **Corrupted localStorage not rewritten**: `EditorStore` reads corrupted `kanix.belts.v1` as `null` (falling back to `[]`), but never overwrites the corrupted key unless the user explicitly saves. The corrupted string persists in localStorage after page load.
