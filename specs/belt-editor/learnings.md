@@ -38,6 +38,11 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - size-limit discovers config from `.size-limit.json` (dot-prefixed), not `size-limit.json`. The task description says `size-limit.json` but the tool won't find it without the dot prefix.
 
+## T010 — .gitignore update
+
+- The root `test-logs/` pattern (no leading slash) already matches `site/test-logs/` — gitignore patterns without `/` prefix match at any directory depth. Adding `site/test-logs/` explicitly is redundant but makes intent clearer for future readers.
+- The root `claims/` gitignore pattern requires `git add -f` to track per-spec claim files.
+
 ## T009 — SCAD hole extractor
 
 - OpenSCAD's `named_anchor()` is a pure function returning data — it does not appear in CSG output. The working approach: generate a temp SCAD echo wrapper that calls the model's anchor function and echoes results in a parseable `KANIX_ANCHOR|name|x|y|z|nx|ny|nz` format, then parse stderr.
