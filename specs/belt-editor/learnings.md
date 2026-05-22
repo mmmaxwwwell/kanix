@@ -248,3 +248,9 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **`@axe-core/playwright` already in devDependencies**: The package was pre-installed; only the test file and CI wiring were needed.
 - **`test:a11y` wrapper script pattern**: Mirrors `run-e2e.sh` — checks Astro server availability before running Playwright. This avoids hard failures when running `npm run test:a11y` without a server (graceful skip instead).
+
+## T062 — W-SYS-1..W-SYS-4 sysadmin E2E tests
+
+- **Headless Chrome + Tailwind preflight = zero-height h2**: All `<h2>` elements render with `offsetHeight: 0` in headless Chrome despite having valid font-size/line-height. Use `toBeAttached()` + `toContainText()` instead of `toBeVisible()` for heading assertions.
+- **Astro base URL `/kanix/`**: All E2E test routes must include the `/kanix/` prefix. The Playwright config's `baseURL` is `http://127.0.0.1:4321` (no path), so `page.goto("/kanix/loadouts/trainer/")` is correct.
+- **ESM context**: Playwright test files run as ESM — `__dirname` is not available. Use `fileURLToPath(import.meta.url)` + `path.dirname()` for filesystem paths.

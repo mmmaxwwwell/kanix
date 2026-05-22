@@ -268,10 +268,10 @@ Each task implements the workflow exactly as scripted in workflows.md. Task desc
 - [ ] **T060** [P] Implement E2E for W-DEV-1 per workflows.md. `npm run dev` produces working editor; HMR works.
   - Done when: Playwright test `--grep W-DEV-1` passes.
 
-- [ ] **T061** [P] Implement E2E for W-DEV-2, W-DEV-3, W-DEV-4, W-DEV-5, W-DEV-6, W-DEV-7, W-DEV-8 (one Playwright test case per workflow, grouped under `test/e2e/dev/*.spec.ts`). Each workflow becomes one test case; the test's name includes the workflow id so `--grep "W-DEV-N"` selects it.
+- [x] **T061** [P] Implement E2E for W-DEV-2, W-DEV-3, W-DEV-4, W-DEV-5, W-DEV-6, W-DEV-7, W-DEV-8 (one Playwright test case per workflow, grouped under `test/e2e/dev/*.spec.ts`). Each workflow becomes one test case; the test's name includes the workflow id so `--grep "W-DEV-N"` selects it.
   - Done when: `npm run test:e2e -- --grep "W-DEV-"` passes (7 tests, one per workflow id W-DEV-2 through W-DEV-8); individual `--grep "W-DEV-3"` (and every other id) selects exactly one test.
 
-- [ ] **T062** [P] Implement E2E for W-SYS-1, W-SYS-2, W-SYS-3, W-SYS-4 (one Playwright test case per workflow, grouped under `test/e2e/sys/*.spec.ts`).
+- [x] **T062** [P] Implement E2E for W-SYS-1, W-SYS-2, W-SYS-3, W-SYS-4 (one Playwright test case per workflow, grouped under `test/e2e/sys/*.spec.ts`).
   - Done when: `npm run test:e2e -- --grep "W-SYS-"` passes (4 tests, one per workflow id W-SYS-1 through W-SYS-4); individual `--grep "W-SYS-3"` (and every other id) selects exactly one test.
 
 - [ ] **T063** [P] [US-1, SC-007] Implement E2E for W-ANON-1, W-ANON-2, W-ANON-3 (JS-disabled / crawler).
