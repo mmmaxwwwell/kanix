@@ -49,3 +49,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - OpenSCAD rejects `-o /dev/null` (no valid suffix). Use `--export-format=csg -o /tmp/out.csg` for fast evaluation without mesh rendering.
 - modules.ts has 9 stale scadFile references from the Op 2 rename (e.g. `clicker_holder_52x65.scad` → `clicker_holder_3x3.scad`). The extractor skips missing files with a warning; the registries migration (Phase 4) will fix the references.
 
+## T011 — Create editor types.ts
+
+- The `site/` project has no direct `typescript` dependency — Astro handles TS internally. `tsc --noEmit` must be verified via `npm run build` succeeding (Astro's build pipeline type-checks). Future tasks needing `tsc` directly should install `@astrojs/check` + `typescript` or use `astro check`.
+- `Product` type lives in `site/src/data/modules.ts` (will move to `attachments.ts` in T012). The new types file imports it as `import type { Product } from '../../data/modules'`.
+

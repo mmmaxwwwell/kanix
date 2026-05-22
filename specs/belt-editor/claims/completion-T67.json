@@ -1,0 +1,12 @@
+{
+  "task_id": "T67",
+  "status": "complete",
+  "summary": "Created site/src/lib/editor/types.ts exporting all 15 types from data-model.md (HoleSpec, AttachmentVariant, Attachment, AttachmentCategory, Plate, BeltClip, Mount, AttachmentPlacement, Module, SingleSlot, GroupSlot, Slot, Belt, ExportBundle, ImportSelection). Uses interface for object shapes and type for unions. Zero any types. npm run build passes.",
+  "commands_run": [
+    {"command": "cd site && npm run build", "exit_code": 0}
+  ],
+  "files_created": ["site/src/lib/editor/types.ts", "specs/belt-editor/claims/completion-T67.json"],
+  "files_modified": ["specs/belt-editor/tasks.md", "specs/belt-editor/learnings.md"],
+  "screenshots": [],
+  "mcp_interactions": 2
+}
