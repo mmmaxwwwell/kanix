@@ -1,0 +1,13 @@
+{
+  "task_id": "T316",
+  "status": "complete",
+  "summary": "Created w-user-13.spec.ts wiring axe-core a11y scan into the workflow-tagged E2E suite so --grep W-USER-13 selects the axe scan tests",
+  "commands_run": [
+    {"command": "npx playwright test --grep W-USER-13 --list", "exit_code": 0},
+    {"command": "cd site && npm run build", "exit_code": 0}
+  ],
+  "files_created": ["site/tests/e2e/user/w-user-13.spec.ts"],
+  "files_modified": ["specs/belt-editor/tasks.md", "specs/belt-editor/learnings.md"],
+  "screenshots": [],
+  "mcp_interactions": 1
+}
