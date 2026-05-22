@@ -93,7 +93,7 @@ Migrate `modules.ts` → `attachments.ts` and `loadouts.ts` → emits Belt recor
 
 Pure TypeScript: snap math, hardware list, print list, BOM, action algebra, persistence, migrations, share URL encoding/decoding, valibot schemas.
 
-- [ ] **T018** Install Preact + signals + dnd-kit + valibot per plan R1-R4. Add to `site/package.json`: `preact`, `@preact/signals`, `@dnd-kit/core`, `valibot`. Configure `@astrojs/preact` integration in `astro.config.mjs`.
+- [x] **T018** Install Preact + signals + dnd-kit + valibot per plan R1-R4. Add to `site/package.json`: `preact`, `@preact/signals`, `@dnd-kit/core`, `valibot`. Configure `@astrojs/preact` integration in `astro.config.mjs`.
   - Done when: `npm install` succeeds; `astro.config.mjs` registers the Preact integration; a trivial `*.tsx` file under `src/components/editor/` compiles.
 
 - [ ] **T019** Implement `site/src/lib/editor/snap.ts` per FR-250 (≥2 bolt alignment, ±0.5mm tolerance). Pure function: `(attachment: Attachment, variant: AttachmentVariant | null, mount: Mount, originCell, rotation) => SnapResult`. Includes coordinate transforms (rotation about anchor hole; grid → mm conversion).

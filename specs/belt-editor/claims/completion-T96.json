@@ -1,0 +1,21 @@
+{
+  "task_id": "T96",
+  "status": "complete",
+  "summary": "Installed preact, @preact/signals, @dnd-kit/core, @astrojs/preact; configured Preact integration in astro.config.mjs; created trivial EditorShell.tsx; verified site builds.",
+  "commands_run": [
+    {"command": "cd site && npm install --save preact @preact/signals @astrojs/preact @dnd-kit/core", "exit_code": 0},
+    {"command": "cd site && npm run build", "exit_code": 0}
+  ],
+  "files_created": [
+    "site/src/components/editor/EditorShell.tsx",
+    "specs/belt-editor/claims/completion-T96.json"
+  ],
+  "files_modified": [
+    "site/package.json",
+    "site/package-lock.json",
+    "site/astro.config.mjs",
+    "specs/belt-editor/tasks.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 1
+}
