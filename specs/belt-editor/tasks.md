@@ -310,7 +310,7 @@ Each task implements the workflow exactly as scripted in workflows.md. Task desc
 - [x] **T074** [SC-003] Implement E2E for W-USER-11 (snap math rejection).
   - Done when: Playwright test passes.
 
-- [ ] **T075** [SC-014] Implement E2E for W-USER-12 (collision detection blocks save).
+- [x] **T075** [SC-014] Implement E2E for W-USER-12 (collision detection blocks save).
   - Done when: Playwright test passes.
 
 - [ ] **T076** [SC-009] Implement E2E for W-USER-13 (axe scan); covered by T059's `test:a11y` script. This task wires it into the workflow-tagged suite.

@@ -1,0 +1,13 @@
+{
+  "task_id": "T313",
+  "status": "complete",
+  "summary": "Implemented E2E test for W-USER-12 (collision detection blocks save) with 7 test cases covering collision blocking, save-anyway flow, gallery warning badge, flag clearing, error messages, loading callback, and single-attachment skip.",
+  "commands_run": [
+    {"command": "cd site && npm run build", "exit_code": 0},
+    {"command": "PLAYWRIGHT_CHROMIUM_EXECUTABLE=/run/current-system/sw/bin/google-chrome-stable npx playwright test --grep \"W-USER-12\" --project chromium", "exit_code": 0}
+  ],
+  "files_created": ["site/tests/e2e/user/w-user-12.spec.ts"],
+  "files_modified": ["specs/belt-editor/tasks.md", "specs/belt-editor/learnings.md"],
+  "screenshots": [],
+  "mcp_interactions": 2
+}
