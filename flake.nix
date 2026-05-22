@@ -38,6 +38,19 @@
         mcp-android = nix-mcp-debugkit.packages.${system}.mcp-android;
         mcp-browser = nix-mcp-debugkit.packages.${system}.mcp-browser;
 
+        # Fix flutter_tester missing execute bit (Nix packaging defect in
+        # Flutter 3.41.6: engine binaries are 444, not 555).  Without this,
+        # `flutter test` fails with "lacked sufficient permissions to execute
+        # flutter_tester".  overrideAttrs re-derives Flutter with a postFixup
+        # that chmod +x the engine binaries.
+        flutter-patched = pkgs.flutter.overrideAttrs (prev: {
+          postFixup = (prev.postFixup or "") + ''
+            find $out/bin/cache/artifacts/engine -type f \
+              \( -name 'flutter_tester' -o -name 'font-subset' \) \
+              -exec chmod +x {} + 2>/dev/null || true
+          '';
+        });
+
         crg = code-review-graph.packages.${system}.code-review-graph;
         crgHook = code-review-graph.lib.${system}.mkShellHook {
           projectName = "kanix";
@@ -423,8 +436,9 @@
             nodejs_22
             pnpm
 
-            # Flutter (admin + customer apps)
-            flutter
+            # Flutter (admin + customer apps) — patched for flutter_tester
+            # execute bit; see flutter-patched definition above.
+            flutter-patched
 
             # Database
             postgresql

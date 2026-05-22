@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/contributor.dart';
+import '../providers/auth_provider.dart';
 import '../providers/contributor_provider.dart';
 
 class ContributorDashboardScreen extends ConsumerWidget {
@@ -10,6 +11,39 @@ class ContributorDashboardScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final authAsync = ref.watch(authStateProvider);
+    final githubLinked = authAsync.valueOrNull?.user?.githubLinked;
+
+    if (githubLinked == null) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Contributor Dashboard')),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(32),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.link_off,
+                    size: 64,
+                    color: Theme.of(context).colorScheme.outline),
+                const SizedBox(height: 16),
+                const Text('GitHub account not linked'),
+                const SizedBox(height: 16),
+                FilledButton.icon(
+                  onPressed: () async {
+                    final notifier = ref.read(authStateProvider.notifier);
+                    await notifier.linkGitHub();
+                  },
+                  icon: const Icon(Icons.link),
+                  label: const Text('Link GitHub Account'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
     final dashboardAsync = ref.watch(contributorDashboardProvider);
 
     return Scaffold(

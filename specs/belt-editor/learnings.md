@@ -133,3 +133,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - The schemas file already existed with all structural schemas; T129 only needed to add security limits (`v.maxLength(1024)` on strings, 256KB bundle size check via `TextEncoder` + `JSON.stringify`).
 - A `str1KB()` helper keeps the repeated `v.pipe(v.string(), v.maxLength(1024))` DRY across ~30 string fields.
+
+## VR-fix #2 — flutter_tester permissions + ContributorDashboardScreen
+
+- **Nix Flutter 3.41.6 packaging defect**: `flutter_tester` (and `font-subset`) in the Nix store have 444 permissions (no execute bit). `flutter test` fails with "lacked sufficient permissions to execute flutter_tester". Fix: override `pkgs.flutter` with `overrideAttrs` adding a `postFixup` that `chmod +x` the engine binaries. Takes effect on next `nix develop`.
+- **ContributorDashboardScreen missing GitHub-not-linked state**: The screen only watched `contributorDashboardProvider` and never checked `authStateProvider.githubLinked`. When `githubLinked` is null, the test expected "GitHub account not linked" + "Link GitHub Account" but the screen showed a loading/error state instead. Fix: check `githubLinked` from auth state before rendering the dashboard.
