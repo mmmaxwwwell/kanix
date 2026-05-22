@@ -1,0 +1,23 @@
+{
+  "task_id": "T174",
+  "status": "complete",
+  "summary": "Refactored BeltLayoutPanel.astro to consume Belt (not Loadout); created EditorIsland.tsx hydration island with lazy-loaded BeltEditor; added loadoutToBelt bridge for legacy pages; all loadout pages build and render statically with editor island hydrating over them.",
+  "commands_run": [
+    {"command": "cd site && npm run build", "exit_code": 0},
+    {"command": "cd site && npm test", "exit_code": 0}
+  ],
+  "files_created": [
+    "site/src/lib/editor/loadout-bridge.ts",
+    "site/src/components/editor/EditorIsland.tsx",
+    "specs/belt-editor/claims/completion-T174.json"
+  ],
+  "files_modified": [
+    "site/src/components/BeltLayoutPanel.astro",
+    "site/src/pages/index.astro",
+    "site/src/pages/loadouts/[slug].astro",
+    "specs/belt-editor/tasks.md",
+    "specs/belt-editor/learnings.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 4
+}

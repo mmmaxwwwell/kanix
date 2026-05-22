@@ -3,7 +3,9 @@ import Base from "../../layouts/Base.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import BeltLayoutPanel from "../../components/BeltLayoutPanel.astro";
+import EditorIsland from "../../components/editor/EditorIsland";
 import { loadouts, resolveLoadout, summarizeLoadoutPrintList, collectLoadoutProducts, totalLoadoutScrews } from "../../data/loadouts";
+import { loadoutToBelt } from "../../lib/editor/loadout-bridge";
 
 export function getStaticPaths() {
   return loadouts.map((l) => ({
@@ -15,6 +17,7 @@ export function getStaticPaths() {
 const loadout = Astro.props;
 const baseUrl = import.meta.env.BASE_URL;
 const resolved = resolveLoadout(loadout);
+const { belt: bridgedBelt, modules: bridgedModules, displayMap } = loadoutToBelt(loadout, baseUrl);
 const printList = summarizeLoadoutPrintList(loadout);
 const products = collectLoadoutProducts(loadout);
 const screwTotal = totalLoadoutScrews(loadout);
@@ -74,7 +77,13 @@ const tagColStyle = `min-width: ${tagColRem.toFixed(2)}rem`;
       <p class="text-neutral-400 text-base sm:text-lg leading-relaxed mb-8">{loadout.description}</p>
 
       {/* ── Belt layout (top-down) ──────────────────────────────── */}
-      <BeltLayoutPanel loadout={loadout} />
+      {/* FR-650: Static SSG render — always functional even without JS (FR-653) */}
+      <BeltLayoutPanel belt={bridgedBelt} modules={bridgedModules} displayMap={displayMap} />
+      {/* FR-651: Editor island hydrates in place over the static panel.
+          Uses client:idle for normal pages. The island hides the static
+          panel on hydration, producing no layout shift. Without a client:*
+          directive this would be embed mode (FR-652). */}
+      <EditorIsland client:idle belt={bridgedBelt} modules={bridgedModules} />
 
       {/* ── Recommended belt ─────────────────────────────────────── */}
       {loadout.beltProduct ? (

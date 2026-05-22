@@ -170,3 +170,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **GroupSlot data model + actions already existed**: `types.ts` already had `GroupSlot`, and `actions.ts` already had `createGroup`/`dissolveGroup` with full `apply`/`invert` logic. The hardware-list worst-case (FR-455/FR-703) was also already implemented in `processSlot`. This task only needed the UI layer: multi-select in library, GroupPrompt dialog, and badge rendering.
 - **`placeSlot` works for groups too**: Rather than using the `createGroup` action (which merges existing SingleSlots), the "select from library → group" flow dispatches `placeSlot` with a `GroupSlot` directly. `createGroup` is for merging already-placed slots; `placeSlot` is for placing new ones.
+
+## T040 — BeltLayoutPanel refactor to Belt type + EditorIsland (FR-650–FR-653, FR-704)
+
+- **DndKit SSR incompatibility**: `@dnd-kit/core`'s `DndContext` fails with `preact-render-to-string` ("not a valid HTML tag name"). EditorIsland must render an empty placeholder on the server and lazy-import `BeltEditor` on the client only.
+- **Loadout→Belt bridge needed**: The old `Loadout` type is fundamentally different from the editor `Belt` type (slug-based module refs vs. id-based, plate strings vs. Mount objects). A `loadoutToBelt()` bridge in `loadout-bridge.ts` creates synthetic Module stubs and a `displayMap` for page links/STL previews.

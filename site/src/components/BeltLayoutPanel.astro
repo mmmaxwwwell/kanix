@@ -1,15 +1,19 @@
 ---
-import type { Loadout } from "../data/loadouts";
-import { resolveLoadout } from "../data/loadouts";
+import type { Belt, Module } from "../lib/editor/types";
+import type { ModuleDisplayInfo } from "../lib/editor/loadout-bridge";
 
 interface Props {
-  loadout: Loadout;
+  belt: Belt;
+  modules: Module[];
+  /** Maps module ID → display info (page links, STL preview paths). */
+  displayMap?: Record<string, ModuleDisplayInfo>;
   compact?: boolean;
 }
 
-const { loadout, compact = false } = Astro.props;
+const { belt, modules, displayMap = {}, compact = false } = Astro.props;
 const baseUrl = import.meta.env.BASE_URL;
-const resolved = resolveLoadout(loadout);
+
+const moduleMap = new Map(modules.map((m) => [m.id, m]));
 
 interface ModuleRow {
   name: string;
@@ -46,57 +50,26 @@ function addToCluster(angle: number, key: string, row: ModuleRow): void {
   });
 }
 
-for (const entry of resolved) {
-  if (entry.kind === "group") {
-    const first = entry.candidates[0];
-    const stl = first && "stlFile" in first.module ? (first.module.stlFile ?? null) : null;
-    const name = entry.groupLabel;
-    const href = first
-      ? `${baseUrl}${first.kind === "coming-soon" ? "coming-soon" : "modules"}/${first.module.slug}/`
-      : undefined;
-    if (typeof entry.angle === "number" && entry.plate) {
-      addToCluster(entry.angle, entry.plate, { name, href, stl });
-    } else if (typeof entry.angle === "number") {
-      addToCluster(entry.angle, `group:${name}`, { name, href, stl });
-    } else {
-      unplaced.push({ name, href });
-    }
+for (const slot of belt.slots) {
+  if (slot.kind === "group") {
+    const firstId = slot.candidateModuleIds[0];
+    const firstMod = firstId ? moduleMap.get(firstId) : undefined;
+    const display = firstId ? displayMap[firstId] : undefined;
+    const stl = display?.stlFile ?? (firstMod?.mount.stlFile ?? null);
+    const name = slot.label;
+    const href = display?.href;
+    const key = `group:${name}`;
+    addToCluster(slot.angleDeg, key, { name, href, stl });
     continue;
   }
-  const mod = entry.module;
-  const baseHref = `${baseUrl}${entry.kind === "coming-soon" ? "coming-soon" : "modules"}/${mod.slug}/`;
-  const variantIds: Array<string | undefined> =
-    "genericVariants" in mod && mod.genericVariants && entry.variant
-      ? Array.isArray(entry.variant)
-        ? entry.variant
-        : [entry.variant]
-      : [undefined];
-  for (const vid of variantIds) {
-    let name: string = mod.name;
-    let stl: string | null = "stlFile" in mod ? (mod.stlFile ?? null) : null;
-    let href = baseHref;
-    if (vid && "genericVariants" in mod && mod.genericVariants) {
-      for (const g of mod.genericVariants.groups) {
-        if (g.label === "Belt size") continue;
-        const opt = g.options.find((o) => o.id === vid);
-        if (opt) {
-          name = `${mod.name} (${opt.label})`;
-          if (opt.stlFile) stl = opt.stlFile;
-          break;
-        }
-      }
-      const variantExists = mod.genericVariants.groups
-        .flatMap((g) => g.options)
-        .some((o) => o.id === vid);
-      if (variantExists) href = `${baseHref}#${vid}`;
-    }
-    if (typeof entry.angle !== "number") {
-      unplaced.push({ name, href });
-      continue;
-    }
-    const key = entry.plate ?? `module:${mod.slug}`;
-    addToCluster(entry.angle, key, { name, href, stl });
-  }
+  // Single slot
+  const mod = moduleMap.get(slot.moduleId);
+  const display = displayMap[slot.moduleId];
+  const name = mod?.name ?? "Unknown Module";
+  const stl = display?.stlFile ?? (mod?.mount.stlFile ?? null);
+  const href = display?.href;
+  const key = mod ? `mount:${mod.mount.slug}:${slot.angleDeg}` : `slot:${slot.moduleId}`;
+  addToCluster(slot.angleDeg, key, { name, href, stl });
 }
 
 function norm(a: number): number {
@@ -122,7 +95,7 @@ const leftClusters: Cluster[] = clusters
   .filter((c) => c.side === "left")
   .sort((a, b) => b.angle - a.angle);
 
-const id = `belt-layout-${loadout.slug}`;
+const id = `belt-layout-${belt.slug}`;
 
 // Belt visual sizing. Held in two places: as a CSS clamp() on the wrapper
 // (drives layout) and as the SVG viewBox (intrinsic to the drawing). Each
