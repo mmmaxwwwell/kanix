@@ -249,6 +249,12 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - **`@axe-core/playwright` already in devDependencies**: The package was pre-installed; only the test file and CI wiring were needed.
 - **`test:a11y` wrapper script pattern**: Mirrors `run-e2e.sh` — checks Astro server availability before running Playwright. This avoids hard failures when running `npm run test:a11y` without a server (graceful skip instead).
 
+## T061 — E2E for W-DEV-2..W-DEV-8
+
+- **ESM `__dirname` fix**: Playwright tests run as ESM. Must use `fileURLToPath(import.meta.url)` + `path.dirname()` instead of bare `__dirname`.
+- **CLI-in-Playwright pattern**: Dev workflow tests that run shell commands (unit tests, size-check, verify-holes) use `execSync` inside Playwright tests. Playwright doesn't launch a browser for tests that don't destructure `page`.
+- **W-DEV-8 skip**: The `pre-pr` script doesn't exist until T086; test reads `package.json` at runtime and calls `test.skip()` if the script isn't defined.
+
 ## T062 — W-SYS-1..W-SYS-4 sysadmin E2E tests
 
 - **Headless Chrome + Tailwind preflight = zero-height h2**: All `<h2>` elements render with `offsetHeight: 0` in headless Chrome despite having valid font-size/line-height. Use `toBeAttached()` + `toContainText()` instead of `toBeVisible()` for heading assertions.
