@@ -1,0 +1,20 @@
+{
+  "task_id": "T201",
+  "status": "complete",
+  "summary": "Implemented ImportExportDialog.tsx with per-entry checkbox UI (Modules/Belts sections) and JSON file export conforming to ExportBundle IC-004 wire format; integration test validates subset selection produces correct bundle shape",
+  "commands_run": [
+    {"command": "cd /home/max/git/kanix/site && npx vitest run test/integration/import-export-dialog.test.ts --reporter=verbose", "exit_code": 0},
+    {"command": "cd /home/max/git/kanix/site && npx vitest run --reporter=verbose", "exit_code": 0},
+    {"command": "cd /home/max/git/kanix/site && npm run build", "exit_code": 0}
+  ],
+  "files_created": [
+    "site/src/components/editor/ImportExportDialog.tsx",
+    "site/test/integration/import-export-dialog.test.ts"
+  ],
+  "files_modified": [
+    "specs/belt-editor/tasks.md",
+    "specs/belt-editor/learnings.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 2
+}

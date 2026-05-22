@@ -189,3 +189,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **Confirmation is a UI concern, not a store concern**: The store methods (`resetPreset`, `save`, `deleteUserBelt`, `deleteUserModule`, `clearAll`) execute unconditionally. Confirmation is handled by a separate `createConfirmState()` signal-based manager that wraps the execute callback — keeps the store testable without mocking dialogs.
 - **`clearAll()` must also clear undo/redo stacks**: Unlike `save()` which preserves stacks, clearing all localStorage should reset the editor to a blank state including undo history, since there's nothing meaningful to undo back to.
+
+## T045 — ImportExportDialog (FR-550, FR-551, IC-004)
+
+- **Extract `buildExportBundle` as a named export for testing**: The file-download trigger (`Blob` → `<a>` click) is hard to test in jsdom. Factoring out the pure bundle-building function lets the integration test validate the ExportBundle shape and subset logic without needing DOM download mocking.
+- **`CURRENT_VERSION` from migrations/index.ts is the single source of truth for `schemaVersion`**: Don't hardcode `1` in the export — import the constant so it stays in sync when version bumps.

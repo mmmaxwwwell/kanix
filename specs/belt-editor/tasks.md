@@ -198,7 +198,7 @@ Pure TypeScript: snap math, hardware list, print list, BOM, action algebra, pers
 
 ## Phase 8: Import/Export + Share URL (US-5, US-6, FR-550 series, FR-600 series)
 
-- [ ] **T045** [US-5] Implement `site/src/components/editor/ImportExportDialog.tsx` per FR-550, FR-551 [produces: IC-004]. Per-entry checkbox UI (one section for Modules, one for Belts); export produces JSON file download in the wire format defined by IC-004 (content-type application/json, suggested filename `kanix-belt-<slug>-<date>.json`).
+- [x] **T045** [US-5] Implement `site/src/components/editor/ImportExportDialog.tsx` per FR-550, FR-551 [produces: IC-004]. Per-entry checkbox UI (one section for Modules, one for Belts); export produces JSON file download in the wire format defined by IC-004 (content-type application/json, suggested filename `kanix-belt-<slug>-<date>.json`).
   - Done when: integration test: with N saved entries, export with subset checked produces a JSON file matching ExportBundle shape with only the selected entries.
 
 - [ ] **T046** [US-5] Implement import flow per FR-552, FR-553, FR-554, FR-555, FR-556 [consumes: IC-004]. File picker → parse JSON per IC-004 → valibot validate → display per-entry checkboxes with conflict UI (Replace/Skip/Save-as-new). Per-entry failure does not abort rest.
