@@ -1,0 +1,19 @@
+{
+  "task_id": "T105",
+  "status": "complete",
+  "summary": "Implemented hardware-list.ts per FR-702/FR-703 with bolt rollup, snap-based used/unused counting, group slot worst-case, and default length table; 10 unit tests passing",
+  "commands_run": [
+    {"command": "cd site && npx vitest run test/unit/hardware-list.test.ts", "exit_code": 0}
+  ],
+  "files_created": [
+    "site/src/lib/editor/hardware-list.ts",
+    "site/test/unit/hardware-list.test.ts",
+    "specs/belt-editor/claims/completion-T105.json"
+  ],
+  "files_modified": [
+    "specs/belt-editor/tasks.md",
+    "specs/belt-editor/learnings.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 3
+}

@@ -91,3 +91,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - Three attachments had stale scadFile references from the Op 2 SCAD rename: `clicker_holder_52x65` → `clicker_holder_3x3`, `wuben-c3-holster` → `wuben_c3_holster_3x3`, and carabiner clips `_52x65_` → `_3x3_`. Fixed in `attachments.ts`.
 - `wuben-c3-holster.scad`'s anchor function used BOSL2's `UP` constant, which is undefined in the hole extractor's echo wrapper (no BOSL2 include). Replaced with literal `[0, 0, 1]`.
 - Partial-grid attachments (carabiner clips: 3×1 or 2×1) mount on full plates (3×3, 2×2). The test's plate finder must search for the smallest available plate with ≥cols and ≥rows, not exact matches.
+
+## T021 — Implement hardware-list.ts
+
+- The `snap()` function returns `HoleAlignment[]` with `mountHole` references, which lets hardware-list reuse snap logic directly rather than reimplementing the ±0.5mm tolerance check. Collecting aligned mount hole names into a `Set<string>` avoids double-counting when multiple attachments share mount holes.
+- FR-703 "worst case" for group slots means MAX total bolt count (not max used), so the comparator should use `used + unused` (all mount + belt-mount bolts combined).
