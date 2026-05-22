@@ -1,0 +1,19 @@
+{
+  "task_id": "T108",
+  "status": "complete",
+  "summary": "Implemented print-list.ts (FR-700, FR-453) and bom.ts (FR-701, FR-454) as shared generators for editor and SSG per FR-704, with 18 unit tests including snapshot tests",
+  "commands_run": [
+    {"command": "cd /home/max/git/kanix/site && npx vitest run test/unit/print-list.test.ts test/unit/bom.test.ts", "exit_code": 0}
+  ],
+  "files_created": [
+    "site/src/lib/editor/print-list.ts",
+    "site/src/lib/editor/bom.ts",
+    "site/test/unit/print-list.test.ts",
+    "site/test/unit/bom.test.ts",
+    "site/test/unit/__snapshots__/print-list.test.ts.snap",
+    "site/test/unit/__snapshots__/bom.test.ts.snap"
+  ],
+  "files_modified": [],
+  "screenshots": [],
+  "mcp_interactions": 3
+}

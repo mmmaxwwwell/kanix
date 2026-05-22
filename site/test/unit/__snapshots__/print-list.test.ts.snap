@@ -1,0 +1,24 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`printList > produces identical output for editor vs SSG call per FR-704 (snapshot) 1`] = `
+{
+  "sections": [
+    {
+      "header": "Test Module",
+      "isGroup": false,
+      "rows": [
+        {
+          "name": "Test Plate 3x2",
+          "qty": 1,
+          "stlFile": "plates/test-plate.stl",
+        },
+        {
+          "name": "Test Att",
+          "qty": 1,
+          "stlFile": "test-att.stl",
+        },
+      ],
+    },
+  ],
+}
+`;

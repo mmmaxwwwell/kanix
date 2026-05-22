@@ -96,3 +96,9 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - The `snap()` function returns `HoleAlignment[]` with `mountHole` references, which lets hardware-list reuse snap logic directly rather than reimplementing the ±0.5mm tolerance check. Collecting aligned mount hole names into a `Set<string>` avoids double-counting when multiple attachments share mount holes.
 - FR-703 "worst case" for group slots means MAX total bolt count (not max used), so the comparator should use `used + unused` (all mount + belt-mount bolts combined).
+
+## T022 — Implement print-list.ts + bom.ts
+
+- Each output module (`hardware-list.ts`, `print-list.ts`, `bom.ts`) defines its own minimal `AttachmentRegistry` type alias since each needs different fields (`holes` vs `stlFile` vs `products`). This is intentional — avoids coupling them to the full Attachment type.
+- Group slot aggregation for print/BOM uses `Math.max(qty)` across candidates (not sum), since only one candidate is chosen at runtime. The hardware list (FR-703) picks the single worst-case candidate instead.
+- The `Product` type lives in `site/src/data/attachments.ts` — `bom.ts` imports from there while `print-list.ts` only needs `types.ts`.

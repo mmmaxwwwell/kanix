@@ -1,0 +1,28 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`bom > produces identical output for editor vs SSG call per FR-704 (snapshot) 1`] = `
+{
+  "beltProducts": [
+    {
+      "name": "Belt Strap",
+      "qty": 1,
+      "required": false,
+      "url": "https://amazon.com/dp/belt",
+    },
+  ],
+  "sections": [
+    {
+      "header": "Test Module",
+      "isGroup": false,
+      "rows": [
+        {
+          "name": "Product",
+          "qty": 1,
+          "required": true,
+          "url": "https://amazon.com/dp/p",
+        },
+      ],
+    },
+  ],
+}
+`;
