@@ -38,7 +38,7 @@ These BLOCK all editor work. The editor can't render correct geometry until plat
 
 Set up Vitest, axe-core, size-limit, and the new CI gates before any feature work so the fix-validate loop can use them from Phase 3 onward.
 
-- [ ] **T005** Add Vitest to `site/package.json`. Install `vitest`, `@vitest/ui` (dev), `jsdom` (dev), `@vitest/coverage-v8` (dev). Create `site/vitest.config.ts` with jsdom env and project structure (`test/unit/**/*.test.ts`, `test/integration/**/*.test.ts`).
+- [x] **T005** Add Vitest to `site/package.json`. Install `vitest`, `@vitest/ui` (dev), `jsdom` (dev), `@vitest/coverage-v8` (dev). Create `site/vitest.config.ts` with jsdom env and project structure (`test/unit/**/*.test.ts`, `test/integration/**/*.test.ts`).
   - Done when: `cd site && npx vitest run --reporter=verbose` exits 0 with "No tests found" (no tests yet); `npm run test:unit` script added that invokes Vitest.
 
 - [ ] **T006** [P] Install `@axe-core/playwright` in `site/package.json` (devDep). Add `npm run test:a11y` script that runs Playwright with a tag-filter `@a11y`.

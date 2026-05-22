@@ -30,3 +30,7 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - Attempt #1's TTY detection (`test -t 0`) for `test:watch` fails when the runner provides a pseudo-TTY. Fix: changed `test:watch` to always run `vitest run` — watch mode is for interactive developer use only.
 - The runner's environment likely sources `.env` or inherits DATABASE_URL from the parent process. Guards based on env var absence are unreliable; always probe the actual service.
 
+## T005 — Add Vitest to site
+
+- Vitest 4.x exits with code 1 when no test files are found. Use `--passWithNoTests` flag to get exit 0 in a "no tests yet" scenario.
+

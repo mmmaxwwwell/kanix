@@ -1,0 +1,14 @@
+{
+  "task_id": "T41",
+  "status": "complete",
+  "summary": "Added Vitest, @vitest/ui, jsdom, @vitest/coverage-v8 as devDeps to site/package.json; created site/vitest.config.ts with jsdom env and test/unit + test/integration structure; added npm run test:unit script",
+  "commands_run": [
+    {"command": "cd site && npm install --save-dev vitest @vitest/ui jsdom @vitest/coverage-v8", "exit_code": 0},
+    {"command": "cd site && npx vitest run --reporter=verbose --passWithNoTests", "exit_code": 0},
+    {"command": "cd site && npm run test:unit", "exit_code": 0}
+  ],
+  "files_created": ["site/vitest.config.ts"],
+  "files_modified": ["site/package.json", "site/package-lock.json"],
+  "screenshots": [],
+  "mcp_interactions": 1
+}

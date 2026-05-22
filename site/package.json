@@ -13,6 +13,7 @@
     "dev": "astro dev",
     "build": "npm run render && astro build",
     "test": "bash scripts/check-links.sh && bash scripts/test-checkout.sh",
+    "test:unit": "vitest run --reporter=verbose --passWithNoTests",
     "test:e2e": "bash scripts/run-e2e.sh",
     "preview": "astro preview",
     "astro": "astro"
@@ -24,7 +25,11 @@
     "three": "^0.172.0"
   },
   "devDependencies": {
-    "@playwright/test": "1.58.2"
+    "@playwright/test": "1.58.2",
+    "@vitest/coverage-v8": "^4.1.7",
+    "@vitest/ui": "^4.1.7",
+    "jsdom": "^29.1.1",
+    "vitest": "^4.1.7"
   },
   "overrides": {
     "vite": "^7"
