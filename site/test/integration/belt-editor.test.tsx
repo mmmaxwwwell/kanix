@@ -164,7 +164,10 @@ describe('BeltEditor', () => {
     it('renders the buckle rectangle at the top', () => {
       renderBeltEditor();
       const rect = container.querySelector('.belt-editor-svg rect');
-      expect(rect).toBeTruthy();
+      expect(rect).not.toBeNull();
+      // Buckle is at the front (top) of the belt with dark fill and amber stroke
+      expect(rect!.getAttribute('fill')).toBe('#1f2937');
+      expect(rect!.getAttribute('stroke')).toBe('#f59e0b');
     });
 
     it('renders angle scale tick marks', () => {
