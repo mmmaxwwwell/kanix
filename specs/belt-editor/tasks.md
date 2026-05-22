@@ -27,7 +27,7 @@ These BLOCK all editor work. The editor can't render correct geometry until plat
 - [x] **T003** Add BOSL2 named anchors per PREREQ-3 [FR-200]. Modify `scad/lib/mounting-plate.scad` and `scad/lib/kanix-plate.scad` to attach a named anchor at each bolt hole, naming them `bolt_<col>_<row>` (1-indexed, matching the convention in IC-001 and data-model.md HoleSpec.name). For BeltClip mounts, name belt-mount holes `belt_<n>`. Same for every accessory module with attachment-side bolts (carabiner_clip variants, holsters, etc.).
   - Done when: every editor-supported SCAD fixture, when processed by T009's extractor, produces a non-empty `HoleSpec[]` where every `name` matches the `bolt_<col>_<row>` or `belt_<n>` pattern.
 
-- [ ] **T004** [P] Add `belt_clip_4x2_38mm.scad` and `belt_clip_4x3_52x6.5.scad` (and `_52x12.scad`) per PREREQ-4. Author by analogy to the existing `belt_clip_3x2_38mm.scad` (after T002's rename).
+- [x] **T004** [P] Add `belt_clip_4x2_38mm.scad` and `belt_clip_4x3_52x6.5.scad` (and `_52x12.scad`) per PREREQ-4. Author by analogy to the existing `belt_clip_3x2_38mm.scad` (after T002's rename).
   - Done when: the three new fixtures exist, render successfully via `openscad -o /tmp/check.stl <fixture>`, and `bash scripts/test-scad.sh` passes.
 
 **Phase 1 checkpoint**: All SCAD prerequisites land. Plate and belt-clip fixtures for the editor's v1 grid set render real clips. Every fixture has BOSL2-named bolt anchors.
