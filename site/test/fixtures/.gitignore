@@ -1,0 +1,2 @@
+# Override root *.stl ignore for test fixture STLs
+!*.stl

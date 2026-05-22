@@ -233,3 +233,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **Testing worker.ts in jsdom**: The worker assigns `self.onmessage`, and in jsdom `self === globalThis`, so the handler is accessible as `globalThis.onmessage`. Mock `self.postMessage` to capture output. Use `vi.useFakeTimers()` + `vi.advanceTimersByTimeAsync(5001)` to trigger the 5s timeout without waiting.
 - **Cache-busting dynamic imports**: Each test uses a unique `?test=<tag>` query on the dynamic import path to get a fresh module instance, avoiding stale caches between test cases.
+
+## T057 — SC-014 SCAD fixtures + collision worker integration test
+
+- **Root `*.stl` gitignore**: The root `.gitignore` ignores all `*.stl` files. Test fixture STLs need a `site/test/fixtures/.gitignore` with `!*.stl` to override.
+- **Real Three.js + three-mesh-bvh in jsdom**: STLLoader.parse() and MeshBVH.intersectsGeometry() work in jsdom without any mocking — they're pure computation on ArrayBuffers. No WebGL needed for collision detection.
