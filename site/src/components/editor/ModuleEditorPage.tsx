@@ -58,10 +58,12 @@ export default function ModuleEditorPage() {
               store.dispatch({
                 type: 'placeAttachment',
                 moduleId: mod.id,
-                attachmentSlug: slug,
-                variantId: variantId ?? null,
-                cell: { row: 0, col: 0 },
-                rotation: 0,
+                placement: {
+                  attachmentSlug: slug,
+                  variantId,
+                  originCell: { row: 0, col: 0 },
+                  rotation: 0,
+                },
               });
             }}
           />

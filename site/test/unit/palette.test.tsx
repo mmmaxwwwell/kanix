@@ -104,7 +104,7 @@ describe('Palette', () => {
     renderPalette({ attachments: SAMPLE_ATTACHMENTS });
 
     const groups = container.querySelectorAll('[role="group"]');
-    expect(groups.length).toBeGreaterThanOrEqual(3);
+    expect(groups).toHaveLength(3);
 
     const groupLabels = Array.from(groups).map(
       (g) => g.getAttribute('aria-label'),
@@ -123,7 +123,7 @@ describe('Palette', () => {
     expect(listbox!.getAttribute('aria-label')).toBe('Attachments');
 
     const options = container.querySelectorAll('[role="option"]');
-    expect(options.length).toBeGreaterThan(0);
+    expect(options).toHaveLength(4);
   });
 
   it('filter input narrows visible options', () => {
