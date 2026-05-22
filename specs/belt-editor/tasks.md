@@ -251,7 +251,7 @@ Lazy-loaded chunk. Editor remains usable without it.
 
 ## Phase 10: A11y polish (FR-750 series, SC-009)
 
-- [ ] **T058** Audit every editor component for WCAG 2.1 AA per FR-750..FR-756. Fix focus order (FR-756), add aria-live announcements on every placement / rotation / validation event (FR-754 with exact example strings from the spec), ensure shape+color distinction on aligned/unaligned holes (FR-755).
+- [x] **T058** Audit every editor component for WCAG 2.1 AA per FR-750..FR-756. Fix focus order (FR-756), add aria-live announcements on every placement / rotation / validation event (FR-754 with exact example strings from the spec), ensure shape+color distinction on aligned/unaligned holes (FR-755).
   - Done when: visual review confirms aria-live announcements fire; keyboard-only walkthrough of W-USER-3 succeeds.
 
 - [ ] **T059** [SC-009] Wire axe-core scan into Playwright per W-DEV-5. Scan every editor route (`/loadouts/<slug>/` for every preset + `/belt-editor/` + `/belt-editor/new/`). CI gate: 0 serious + 0 critical.

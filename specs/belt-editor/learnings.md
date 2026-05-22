@@ -238,3 +238,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **Root `*.stl` gitignore**: The root `.gitignore` ignores all `*.stl` files. Test fixture STLs need a `site/test/fixtures/.gitignore` with `!*.stl` to override.
 - **Real Three.js + three-mesh-bvh in jsdom**: STLLoader.parse() and MeshBVH.intersectsGeometry() work in jsdom without any mocking — they're pure computation on ArrayBuffers. No WebGL needed for collision detection.
+
+## T058 — WCAG 2.1 AA a11y audit (FR-750..FR-756)
+
+- **Focus order via DOM order**: FR-756 requires palette → plate → actions. Moving UndoRedoToolbar from the header to after the editor layout fixes tab order without needing tabIndex hacks.
+- **aria-live announcements need `aria-atomic="true"`**: Without it, screen readers may only announce the diff between old and new text, which produces confusing partial reads for placement announcements.

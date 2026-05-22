@@ -65,6 +65,8 @@ function BeltEditorInner({ belt, modules, dispatch, attachmentRegistry }: BeltEd
   const editingSlotIndex = useSignal<number>(-1);
   /** Module IDs pending group creation (FR-451). */
   const pendingGroupModuleIds = useSignal<string[] | null>(null);
+  /** FR-754: polite aria-live announcements for slot events. */
+  const announcement = useSignal<string>('');
 
   const angularOrder = sortedSlotIndices(belt.slots);
 
@@ -77,12 +79,16 @@ function BeltEditorInner({ belt, modules, dispatch, attachmentRegistry }: BeltEd
     // FR-404: Delete/Backspace removes the focused slot
     if (e.key === 'Delete' || e.key === 'Backspace') {
       e.preventDefault();
+      const slot = belt.slots[slotIndex];
+      const name = slotLabel(slot, modules);
       dispatch({
         type: 'removeSlot',
         index: slotIndex,
-        slot: belt.slots[slotIndex],
+        slot,
       });
       focusedSlotIndex.value = -1;
+      // FR-754: announce removal
+      announcement.value = `${name} removed from belt`;
       return;
     }
 
@@ -117,12 +123,16 @@ function BeltEditorInner({ belt, modules, dispatch, attachmentRegistry }: BeltEd
 
   /** FR-404: Remove a slot by index. */
   function handleRemoveSlot(slotIndex: number) {
+    const slot = belt.slots[slotIndex];
+    const name = slotLabel(slot, modules);
     dispatch({
       type: 'removeSlot',
       index: slotIndex,
-      slot: belt.slots[slotIndex],
+      slot,
     });
     focusedSlotIndex.value = -1;
+    // FR-754: announce removal
+    announcement.value = `${name} removed from belt`;
   }
 
   /** FR-403: Open angle edit prompt for a slot. */
@@ -134,6 +144,7 @@ function BeltEditorInner({ belt, modules, dispatch, attachmentRegistry }: BeltEd
   function handleAngleEditConfirm(newAngle: number) {
     const idx = editingSlotIndex.value;
     if (idx < 0 || idx >= belt.slots.length) return;
+    const name = slotLabel(belt.slots[idx], modules);
     dispatch({
       type: 'changeSlotAngle',
       index: idx,
@@ -141,6 +152,8 @@ function BeltEditorInner({ belt, modules, dispatch, attachmentRegistry }: BeltEd
       newAngle,
     });
     editingSlotIndex.value = -1;
+    // FR-754: announce angle change
+    announcement.value = `${name} moved to ${newAngle} degrees on belt`;
   }
 
   function handleAngleEditCancel() {
@@ -185,6 +198,8 @@ function BeltEditorInner({ belt, modules, dispatch, attachmentRegistry }: BeltEd
 
   function handleAngleConfirm(angleDeg: number) {
     if (!pendingDrop.value) return;
+    const mod = modules.find((m) => m.id === pendingDrop.value!.moduleId);
+    const name = mod?.name ?? 'Module';
     dispatch({
       type: 'placeSlot',
       slot: {
@@ -194,6 +209,8 @@ function BeltEditorInner({ belt, modules, dispatch, attachmentRegistry }: BeltEd
       },
     });
     pendingDrop.value = null;
+    // FR-754: announce placement on belt
+    announcement.value = `Module '${name}' placed at ${angleDeg} degrees on belt`;
   }
 
   function handleAngleCancel() {
@@ -218,6 +235,8 @@ function BeltEditorInner({ belt, modules, dispatch, attachmentRegistry }: BeltEd
         angleDeg,
       },
     });
+    // FR-754: announce group placement
+    announcement.value = `Group '${label}' placed at ${angleDeg} degrees on belt`;
     pendingGroupModuleIds.value = null;
   }
 
@@ -227,6 +246,16 @@ function BeltEditorInner({ belt, modules, dispatch, attachmentRegistry }: BeltEd
 
   return (
     <div class="belt-editor">
+      {/* FR-754: polite live region for screen reader announcements */}
+      <div
+        class="sr-only"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        data-testid="belt-editor-announcer"
+      >
+        {announcement.value}
+      </div>
       <aside class="belt-editor__library">
         <ModuleLibraryPanel
           modules={modules}

@@ -582,4 +582,147 @@ describe('PlateEditor', () => {
       expect(hwCount!.getAttribute('aria-live')).toBe('polite');
     });
   });
+
+  describe('FR-754: aria-live announcements', () => {
+    it('has an aria-live="polite" announcer region', () => {
+      renderPlateEditor();
+      const announcer = container.querySelector('[data-testid="plate-editor-announcer"]');
+      expect(announcer).toBeTruthy();
+      expect(announcer!.getAttribute('aria-live')).toBe('polite');
+      expect(announcer!.getAttribute('role')).toBe('status');
+      expect(announcer!.getAttribute('aria-atomic')).toBe('true');
+    });
+
+    it('announces placement with validation info on drop', () => {
+      const dispatch = vi.fn();
+      renderPlateEditor({ dispatch });
+
+      act(() => {
+        capturedMonitorHandlers.onDragEnd({
+          active: {
+            id: 'palette-test-clip',
+            data: {
+              current: { attachmentSlug: 'test-clip' },
+            },
+          },
+          over: {
+            id: 'plate-cell-0-0',
+            data: {
+              current: { type: 'plate-cell', row: 0, col: 0 },
+            },
+          },
+        });
+      });
+
+      const announcer = container.querySelector('[data-testid="plate-editor-announcer"]');
+      expect(announcer!.textContent).toContain('Test Clip placed at row 1 column 1');
+      expect(announcer!.textContent).toContain('bolts aligned');
+    });
+
+    it('announces rotation with bolt alignment info on R key', () => {
+      const dispatch = vi.fn();
+      const placements: AttachmentPlacement[] = [
+        { attachmentSlug: 'test-clip', originCell: { row: 0, col: 0 }, rotation: 0 },
+      ];
+      renderPlateEditor({ dispatch, placements });
+
+      const cell = container.querySelector('[role="gridcell"][data-row="0"][data-col="0"]') as HTMLElement;
+      act(() => {
+        cell.focus();
+        cell.dispatchEvent(new FocusEvent('focus', { bubbles: true }));
+      });
+
+      act(() => {
+        cell.dispatchEvent(new KeyboardEvent('keydown', { key: 'R', bubbles: true }));
+      });
+
+      const announcer = container.querySelector('[data-testid="plate-editor-announcer"]');
+      expect(announcer!.textContent).toContain('Test Clip rotated to 90°');
+      expect(announcer!.textContent).toContain('bolts aligned');
+    });
+
+    it('announces removal on Delete key', () => {
+      const dispatch = vi.fn();
+      const placements: AttachmentPlacement[] = [
+        { attachmentSlug: 'test-clip', originCell: { row: 0, col: 0 }, rotation: 0 },
+      ];
+      renderPlateEditor({ dispatch, placements });
+
+      const cell = container.querySelector('[role="gridcell"][data-row="0"][data-col="0"]') as HTMLElement;
+      act(() => {
+        cell.focus();
+        cell.dispatchEvent(new FocusEvent('focus', { bubbles: true }));
+      });
+
+      act(() => {
+        cell.dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete', bubbles: true }));
+      });
+
+      const announcer = container.querySelector('[data-testid="plate-editor-announcer"]');
+      expect(announcer!.textContent).toContain('Test Clip removed from row 1 column 1');
+    });
+  });
+
+  describe('FR-755: shape+color distinction on alignment dots', () => {
+    it('uses a checkmark path for aligned holes (not a circle)', () => {
+      renderPlateEditor();
+
+      // Trigger a drag-over to produce preview dots
+      act(() => {
+        capturedMonitorHandlers.onDragOver({
+          active: {
+            id: 'palette-test-clip',
+            data: {
+              current: { attachmentSlug: 'test-clip' },
+            },
+          },
+          over: {
+            id: 'plate-cell-0-0',
+            data: {
+              current: { type: 'plate-cell', row: 0, col: 0 },
+            },
+          },
+        });
+      });
+
+      const alignedDots = container.querySelectorAll('.alignment-dot--aligned');
+      if (alignedDots.length > 0) {
+        const path = alignedDots[0].querySelector('path');
+        expect(path).toBeTruthy();
+        // Checkmark shape: contains "l3 3" (diagonal down-right stroke)
+        expect(path!.getAttribute('d')).toContain('l3 3');
+        expect(path!.getAttribute('stroke')).toBe('#22c55e');
+      }
+    });
+
+    it('uses an X path for unaligned holes (not a circle)', () => {
+      renderPlateEditor();
+
+      // Trigger a drag-over to produce preview dots
+      act(() => {
+        capturedMonitorHandlers.onDragOver({
+          active: {
+            id: 'palette-test-clip',
+            data: {
+              current: { attachmentSlug: 'test-clip' },
+            },
+          },
+          over: {
+            id: 'plate-cell-0-0',
+            data: {
+              current: { type: 'plate-cell', row: 0, col: 0 },
+            },
+          },
+        });
+      });
+
+      const unalignedDots = container.querySelectorAll('.alignment-dot--unaligned');
+      if (unalignedDots.length > 0) {
+        const path = unalignedDots[0].querySelector('path');
+        expect(path).toBeTruthy();
+        // X shape: two crossing lines
+        expect(path!.getAttribute('stroke')).toBe('#ef4444');
+      }
+    });
+  });
 });

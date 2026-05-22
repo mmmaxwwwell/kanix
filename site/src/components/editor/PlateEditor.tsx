@@ -63,6 +63,26 @@ export function buildPreviewMap(
   return map;
 }
 
+/**
+ * FR-754: Build an aria-live announcement string for a placement event.
+ * Example: "Carabiner clip placed at row 1 column 2, rotated 0°, 4 of 4 bolts aligned, valid"
+ */
+function buildPlacementAnnouncement(
+  attachmentName: string,
+  row: number,
+  col: number,
+  rotation: number,
+  snapResult: SnapResult,
+): string {
+  const aligned = snapResult.holes.filter((h) => h.aligned).length;
+  const total = snapResult.holes.length;
+  const valid = total > 0 && aligned === total;
+  if (valid) {
+    return `${attachmentName} placed at row ${row + 1} column ${col + 1}, rotated ${rotation}°, ${aligned} of ${total} bolts aligned, valid`;
+  }
+  return `Cannot place ${attachmentName}: only ${aligned} of ${total} bolts aligns; try rotating or moving`;
+}
+
 /** Cycle rotation: 0 → 90 → 180 → 270 → 0 per FR-353. */
 function nextRotation(r: 0 | 90 | 180 | 270): 0 | 90 | 180 | 270 {
   const map: Record<number, 0 | 90 | 180 | 270> = { 0: 90, 90: 180, 180: 270, 270: 0 };
@@ -166,6 +186,7 @@ function DroppableCell({
           {attachmentName ?? placement!.attachmentSlug}
         </div>
       )}
+      {/* FR-755: shape+color distinction — checkmark (green) vs X (red) per WCAG 1.4.1 */}
       {previewStatus && (
         <svg
           class={`alignment-dot alignment-dot--${previewStatus}`}
@@ -175,9 +196,9 @@ function DroppableCell({
           aria-hidden="true"
         >
           {previewStatus === 'aligned' ? (
-            <circle cx="10" cy="10" r="5" fill="#22c55e" />
+            <path d="M6 10 l3 3 l5 -6" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
           ) : (
-            <circle cx="10" cy="10" r="5" fill="none" stroke="#ef4444" stroke-width="1.5" />
+            <path d="M6 6 l8 8 M14 6 l-8 8" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" />
           )}
         </svg>
       )}
@@ -243,6 +264,8 @@ export default function PlateEditor({
   const preview = useSignal<Map<string, 'aligned' | 'unaligned'> | null>(null);
   const focusedIndex = useSignal<number>(-1);
   const editingIndex = useSignal<number>(-1);
+  /** FR-754: polite aria-live announcements for placement/rotation/validation events. */
+  const announcement = useSignal<string>('');
 
   function findAttachment(slug: string): Attachment | undefined {
     return attachments.find((a) => a.slug === slug);
@@ -270,15 +293,28 @@ export default function PlateEditor({
 
     if (e.key === 'r' || e.key === 'R') {
       e.preventDefault();
+      const newRot = nextRotation(placement.rotation);
       dispatch({
         type: 'rotateAttachment',
         moduleId,
         index: focusedIndex.value,
         previousRotation: placement.rotation,
-        newRotation: nextRotation(placement.rotation),
+        newRotation: newRot,
       });
+      // FR-754: announce rotation
+      const att = findAttachment(placement.attachmentSlug);
+      const name = att?.name ?? placement.attachmentSlug;
+      const variant = placement.variantId
+        ? (att?.variants?.find((v) => v.id === placement.variantId) ?? null)
+        : null;
+      const result = snap(att ?? { slug: placement.attachmentSlug, name, category: 'other' as const, holes: [] } as Attachment, variant, mount, placement.originCell, newRot);
+      const aligned = result.holes.filter((h) => h.aligned).length;
+      const totalHoles = result.holes.length;
+      announcement.value = `${name} rotated to ${newRot}°, ${aligned} of ${totalHoles} bolts aligned`;
     } else if (e.key === 'Delete' || e.key === 'Backspace') {
       e.preventDefault();
+      const att = findAttachment(placement.attachmentSlug);
+      const name = att?.name ?? placement.attachmentSlug;
       dispatch({
         type: 'removeAttachment',
         moduleId,
@@ -287,6 +323,8 @@ export default function PlateEditor({
       });
       focusedIndex.value = -1;
       editingIndex.value = -1;
+      // FR-754: announce removal
+      announcement.value = `${name} removed from row ${placement.originCell.row + 1} column ${placement.originCell.col + 1}`;
     }
   }
 
@@ -343,16 +381,32 @@ export default function PlateEditor({
       const activeData = event.active.data.current;
       if (!activeData?.attachmentSlug) return;
 
+      const slug = activeData.attachmentSlug as string;
+      const varId = activeData.variantId as string | undefined;
+      const originCell = { row: cellData.row as number, col: cellData.col as number };
+
       dispatch({
         type: 'placeAttachment',
         moduleId,
         placement: {
-          attachmentSlug: activeData.attachmentSlug as string,
-          variantId: activeData.variantId as string | undefined,
-          originCell: { row: cellData.row as number, col: cellData.col as number },
+          attachmentSlug: slug,
+          variantId: varId,
+          originCell,
           rotation: 0,
         },
       });
+
+      // FR-754: announce placement with validation result
+      const att = findAttachment(slug);
+      if (att) {
+        const variant = varId
+          ? (att.variants?.find((v) => v.id === varId) ?? null)
+          : null;
+        const result = snap(att, variant, mount, originCell, 0);
+        announcement.value = buildPlacementAnnouncement(
+          att.name, originCell.row, originCell.col, 0, result,
+        );
+      }
     },
 
     onDragCancel() {
@@ -366,6 +420,16 @@ export default function PlateEditor({
 
   return (
     <div onKeyDown={handleKeyDown}>
+      {/* FR-754: polite live region for screen reader announcements */}
+      <div
+        class="sr-only"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        data-testid="plate-editor-announcer"
+      >
+        {announcement.value}
+      </div>
       <div
         role="grid"
         aria-label={`${mount.name} plate grid`}

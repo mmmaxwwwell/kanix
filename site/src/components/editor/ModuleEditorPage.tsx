@@ -52,13 +52,8 @@ export default function ModuleEditorPage() {
         <span>
           {mod.mount.kind === 'plate' ? 'Plate' : 'Belt Clip'} {mod.mount.grid}
         </span>
-        <UndoRedoToolbar
-          canUndo={store.canUndo}
-          canRedo={store.canRedo}
-          onUndo={() => store.undo()}
-          onRedo={() => store.redo()}
-        />
       </div>
+      {/* FR-756: Focus order — palette → plate cells → placed attachments → action buttons → save → palette */}
       <div class="module-editor-page__layout">
         <aside class="module-editor-page__palette">
           <Palette
@@ -86,6 +81,14 @@ export default function ModuleEditorPage() {
             dispatch={(action) => store.dispatch(action)}
           />
         </main>
+      </div>
+      <div class="module-editor-page__actions">
+        <UndoRedoToolbar
+          canUndo={store.canUndo}
+          canRedo={store.canRedo}
+          onUndo={() => store.undo()}
+          onRedo={() => store.redo()}
+        />
       </div>
     </div>
   );
