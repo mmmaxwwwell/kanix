@@ -686,25 +686,39 @@ describe('PlateEditor', () => {
       });
 
       const alignedDots = container.querySelectorAll('.alignment-dot--aligned');
-      if (alignedDots.length > 0) {
-        const path = alignedDots[0].querySelector('path');
-        expect(path).toBeTruthy();
-        // Checkmark shape: contains "l3 3" (diagonal down-right stroke)
-        expect(path!.getAttribute('d')).toContain('l3 3');
-        expect(path!.getAttribute('stroke')).toBe('#22c55e');
-      }
+      expect(alignedDots.length).toBeGreaterThan(0);
+      const path = alignedDots[0].querySelector('path');
+      expect(path).toBeTruthy();
+      // Checkmark shape: contains "l3 3" (diagonal down-right stroke)
+      expect(path!.getAttribute('d')).toContain('l3 3');
+      expect(path!.getAttribute('stroke')).toBe('#22c55e');
     });
 
     it('uses an X path for unaligned holes (not a circle)', () => {
-      renderPlateEditor();
+      // Use an attachment where the second hole lands between mount holes,
+      // producing an unaligned preview dot on the nearest cell.
+      const misalignedAttachment: Attachment = {
+        slug: 'misaligned-clip',
+        name: 'Misaligned Clip',
+        description: 'Clip with off-grid holes',
+        category: 'carabiner',
+        scadFile: 'scad/misaligned-clip.scad',
+        stlFile: 'misaligned-clip.stl',
+        holes: [
+          { name: 'bolt_1', x: 0, y: 0, z: 0, normal: [0, 0, 1], boltSize: 'M3' },
+          { name: 'bolt_2', x: 15, y: 0, z: 0, normal: [0, 0, 1], boltSize: 'M3' },
+        ],
+        products: [],
+      };
+      renderPlateEditor({ attachments: [MOCK_ATTACHMENT, misalignedAttachment] });
 
-      // Trigger a drag-over to produce preview dots
+      // Trigger a drag-over with the misaligned attachment
       act(() => {
         capturedMonitorHandlers.onDragOver({
           active: {
-            id: 'palette-test-clip',
+            id: 'palette-misaligned-clip',
             data: {
-              current: { attachmentSlug: 'test-clip' },
+              current: { attachmentSlug: 'misaligned-clip' },
             },
           },
           over: {
@@ -717,12 +731,11 @@ describe('PlateEditor', () => {
       });
 
       const unalignedDots = container.querySelectorAll('.alignment-dot--unaligned');
-      if (unalignedDots.length > 0) {
-        const path = unalignedDots[0].querySelector('path');
-        expect(path).toBeTruthy();
-        // X shape: two crossing lines
-        expect(path!.getAttribute('stroke')).toBe('#ef4444');
-      }
+      expect(unalignedDots.length).toBeGreaterThan(0);
+      const path = unalignedDots[0].querySelector('path');
+      expect(path).toBeTruthy();
+      // X shape: two crossing lines
+      expect(path!.getAttribute('stroke')).toBe('#ef4444');
     });
   });
 });
