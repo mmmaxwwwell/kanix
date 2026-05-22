@@ -307,7 +307,7 @@ export default function PlateEditor({
       const variant = placement.variantId
         ? (att?.variants?.find((v) => v.id === placement.variantId) ?? null)
         : null;
-      const result = snap(att ?? { slug: placement.attachmentSlug, name, category: 'other' as const, holes: [] } as Attachment, variant, mount, placement.originCell, newRot);
+      const result = snap(att ?? { slug: placement.attachmentSlug, name, category: 'other' as const, holes: [] } as unknown as Attachment, variant, mount, placement.originCell, newRot);
       const aligned = result.holes.filter((h) => h.aligned).length;
       const totalHoles = result.holes.length;
       announcement.value = `${name} rotated to ${newRot}°, ${aligned} of ${totalHoles} bolts aligned`;

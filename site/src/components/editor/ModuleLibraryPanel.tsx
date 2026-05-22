@@ -43,9 +43,9 @@ function DraggableModule({
           ? module.name
           : `${module.name} (incompatible — requires ${module.mount.beltWidth}mm belt)`
       }
-      aria-disabled={!compatible}
-      {...attributes}
+      {...(attributes as unknown as Record<string, unknown>)}
       {...listeners}
+      aria-disabled={!compatible}
     >
       {compatible && (
         <input

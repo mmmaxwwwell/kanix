@@ -19,7 +19,10 @@
     "test:a11y": "bash scripts/run-a11y.sh",
     "test:e2e": "bash scripts/run-e2e.sh",
     "test:e2e:mobile": "bash scripts/run-e2e.sh --project mobile",
+    "typecheck": "tsc --noEmit",
+    "lint": "echo 'No linter configured — typecheck covers static analysis'",
     "size-check": "size-limit",
+    "pre-pr": "npm run typecheck && npm run lint && npm run test:unit && npm run test:scad-round-trip && bash scripts/verify-holes.sh && npm run build && npm run test:e2e && npm run size-check",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -36,13 +39,17 @@
     "valibot": "^1.4.0"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.9",
     "@axe-core/playwright": "^4.10.3",
     "@playwright/test": "1.58.2",
     "@size-limit/preset-small-lib": "^12.1.0",
+    "@types/node": "^25.9.1",
+    "@types/three": "^0.184.1",
     "@vitest/coverage-v8": "^4.1.7",
     "@vitest/ui": "^4.1.7",
     "jsdom": "^29.1.1",
     "size-limit": "^12.1.0",
+    "typescript": "^5.9.3",
     "vitest": "^4.1.7"
   },
   "overrides": {

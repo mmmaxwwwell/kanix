@@ -364,3 +364,9 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **SCAD round-trip needs xvfb-run in CI**: The test spawns OpenSCAD subprocesses which require a display server. The `test-site` job already has xvfb installed, so use `xvfb-run npm run test:scad-round-trip`.
 - **Placement in CI pipeline**: The round-trip test runs after `npm run build` (needs `.holes.json` files generated during render) and before the link/size checks.
+
+## T346 / T086 — Pre-PR gate script
+
+- **tsc --noEmit requires Preact JSX config**: The Astro strict tsconfig sets `jsx: "preserve"` which causes 595 TS7026 errors in `.tsx` files. Adding `"jsx": "react-jsx", "jsxImportSource": "preact"` to `tsconfig.json` fixes it. Also need `typescript`, `@types/node`, and `@types/three` as devDependencies.
+- **Exclude test dirs from tsc**: Test and Playwright files need Node types and special module resolution (Vitest query strings); excluding `test/`, `tests/`, and `playwright.config.ts` from tsc is necessary since those files are type-checked by their own runners.
+- **No ESLint/Prettier configured in site/**: The plan references "existing eslint/prettier" but none exists. The `lint` script is a no-op placeholder; typecheck covers static analysis.

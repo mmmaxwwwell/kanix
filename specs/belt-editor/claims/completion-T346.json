@@ -1,0 +1,31 @@
+{
+  "task_id": "T346",
+  "status": "complete",
+  "summary": "Added npm run pre-pr script to site/package.json running typecheck → lint → test:unit → test:scad-round-trip → verify-holes → build → test:e2e → size-check in sequence; fixed tsconfig for Preact JSX and excluded test dirs from tsc; installed typescript, @types/node, @types/three as devDependencies",
+  "commands_run": [
+    {"command": "cd site && npm run typecheck", "exit_code": 0},
+    {"command": "cd site && npm run lint", "exit_code": 0},
+    {"command": "cd site && npm run test:unit", "exit_code": 0},
+    {"command": "cd site && npm run test:scad-round-trip", "exit_code": 0},
+    {"command": "cd site && bash scripts/verify-holes.sh", "exit_code": 0},
+    {"command": "cd site && npm run build", "exit_code": 0},
+    {"command": "cd site && npm run size-check", "exit_code": 0},
+    {"command": "cd site && npm run pre-pr", "exit_code": 0}
+  ],
+  "files_created": [
+    "specs/belt-editor/claims/completion-T346.json"
+  ],
+  "files_modified": [
+    "site/package.json",
+    "site/package-lock.json",
+    "site/tsconfig.json",
+    "site/astro.config.mjs",
+    "site/src/components/editor/ModuleLibraryPanel.tsx",
+    "site/src/components/editor/PlateEditor.tsx",
+    "site/src/lib/share/decode.ts",
+    "specs/belt-editor/tasks.md",
+    "specs/belt-editor/learnings.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 1
+}

@@ -343,7 +343,7 @@ Each task implements the workflow exactly as scripted in workflows.md. Task desc
 - [x] **T085** [SC-003] Wire `npm run test:scad-round-trip` into CI as a gate.
   - Done when: CI workflow runs the round-trip test; fails on any mismatch.
 
-- [ ] **T086** Author and ship `npm run pre-pr` per plan Pre-PR gate. Runs typecheck → lint → test:unit → test:scad-round-trip → verify-holes → build → test:e2e → size-check in sequence.
+- [x] **T086** Author and ship `npm run pre-pr` per plan Pre-PR gate. Runs typecheck → lint → test:unit → test:scad-round-trip → verify-holes → build → test:e2e → size-check in sequence.
   - Done when: `cd site && npm run pre-pr` runs and exits 0 on a green branch.
 
 **Phase 11 checkpoint**: Every workflow has a passing E2E. Every SC is bound to at least one test that gates CI.

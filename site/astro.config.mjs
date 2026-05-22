@@ -13,6 +13,7 @@ export default defineConfig({
     // strictPort: bail out instead of silently picking another port. Combined
     // with the idempotent sync-env script, this keeps the dev server pinned
     // to one URL so a long-lived browser tab never has to chase a new port.
+    // @ts-expect-error — strictPort is supported at runtime but missing from the published ServerConfig type
     strictPort: true,
   },
   vite: {

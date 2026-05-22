@@ -24,7 +24,7 @@ export async function decode(encoded: string): Promise<ExportBundle> {
     const reader = ds.readable.getReader();
 
     // Write and close; catch writer errors (e.g. if stream aborts due to bad data)
-    const writePromise = writer.write(compressed).then(() => writer.close()).catch(() => {});
+    const writePromise = writer.write(compressed as unknown as Uint8Array<ArrayBuffer>).then(() => writer.close()).catch(() => {});
 
     const chunks: Uint8Array[] = [];
     let totalLength = 0;
