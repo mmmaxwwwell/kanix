@@ -1,0 +1,13 @@
+{
+  "task_id": "T183",
+  "status": "complete",
+  "summary": "Verified EditorStore persistence wiring (autosave, manual save, FR-503 preset-override) already implemented; added combined integration test for edit → wait 500ms → reload → state restored",
+  "commands_run": [
+    {"command": "cd site && npx vitest run", "exit_code": 0},
+    {"command": "cd site && npm test", "exit_code": 0}
+  ],
+  "files_created": ["specs/belt-editor/claims/completion-T183.json"],
+  "files_modified": ["site/test/integration/store.test.ts", "specs/belt-editor/tasks.md"],
+  "screenshots": [],
+  "mcp_interactions": 4
+}

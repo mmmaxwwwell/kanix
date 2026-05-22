@@ -180,7 +180,7 @@ Pure TypeScript: snap math, hardware list, print list, BOM, action algebra, pers
 
 ## Phase 7: Persistence + undo/redo (FR-500 series, FR-800 series)
 
-- [ ] **T041** Wire `EditorStore` to persistence (T025). Autosave on every action with a 500ms debounce; explicit Save commits immediately. Preset-override resolution per FR-503 (localStorage wins over bundled when slugs match).
+- [x] **T041** Wire `EditorStore` to persistence (T025). Autosave on every action with a 500ms debounce; explicit Save commits immediately. Preset-override resolution per FR-503 (localStorage wins over bundled when slugs match).
   - Done when: integration test: edit → wait 500ms → reload → state restored; manual save commits within 50ms.
 
 - [ ] **T042** Implement "Reset to Original" per FR-504. Confirmation dialog; on confirm, remove localStorage entry; reload renders bundled default.

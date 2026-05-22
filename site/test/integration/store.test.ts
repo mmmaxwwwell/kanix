@@ -335,7 +335,57 @@ describe('EditorStore', () => {
       vi.useRealTimers();
     });
 
-    it('manual save commits immediately and cancels pending autosave', () => {
+    it('edit → wait 500ms → reload → state restored (T041)', async () => {
+      vi.useFakeTimers();
+
+      const store1 = new EditorStore({ autosaveMs: 500 });
+      store1.loadBelt(bundledBelts[0].slug);
+
+      // Add a module and a slot referencing it (full round-trip)
+      const mod = makeModule('autosave-reload-mod', 'Autosave Reload');
+      store1.dispatch({ type: 'addModule', module: mod });
+      store1.dispatch({
+        type: 'placeSlot',
+        slot: { kind: 'single', moduleId: 'autosave-reload-mod', angleDeg: 45 },
+      });
+
+      // Not saved yet (within debounce window)
+      expect(mockStorage._getRaw(STORAGE_KEYS.belts)).toBeNull();
+
+      // Wait past the 500ms debounce
+      vi.advanceTimersByTime(600);
+
+      // Autosave should have fired
+      expect(mockStorage._getRaw(STORAGE_KEYS.belts)).not.toBeNull();
+      expect(mockStorage._getRaw(STORAGE_KEYS.modules)).not.toBeNull();
+
+      store1.dispose();
+
+      // "Reload" — new store reads from localStorage
+      const store2 = new EditorStore({ disableAutosave: true });
+
+      // The autosaved belt should be in user belts
+      const savedBelt = store2.userBelts.value.find(
+        (b) => b.slug === bundledBelts[0].slug
+      );
+      expect(savedBelt).toBeDefined();
+
+      // Load it and verify both the module and slot are present
+      expect(store2.loadBelt(bundledBelts[0].slug)).toBe(true);
+      expect(
+        store2.state.value.modules.some((m) => m.id === 'autosave-reload-mod')
+      ).toBe(true);
+      expect(
+        store2.state.value.belt.slots.some(
+          (s) => s.kind === 'single' && s.moduleId === 'autosave-reload-mod'
+        )
+      ).toBe(true);
+
+      store2.dispose();
+      vi.useRealTimers();
+    });
+
+    it('manual save commits immediately (within 50ms) and cancels pending autosave', () => {
       vi.useFakeTimers();
 
       const store = new EditorStore({ autosaveMs: 1000 });
