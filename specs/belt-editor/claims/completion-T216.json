@@ -1,0 +1,12 @@
+{
+  "task_id": "T216",
+  "status": "complete",
+  "summary": "Added Vitest integration test for share URL round-trip: encode/decode deep-equal, tampered URL throws EncodingError, oversized payload refused",
+  "commands_run": [
+    {"command": "cd site && npx vitest run test/integration/share-url-round-trip.test.ts", "exit_code": 0}
+  ],
+  "files_created": ["site/test/integration/share-url-round-trip.test.ts"],
+  "files_modified": ["specs/belt-editor/tasks.md"],
+  "screenshots": [],
+  "mcp_interactions": 3
+}
