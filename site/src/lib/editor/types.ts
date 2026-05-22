@@ -248,3 +248,10 @@ export interface ImportSelection {
     conflict?: 'replace' | 'skip' | 'save-as-new';
   }>;
 }
+
+/** Result for a single entry after import attempt (FR-556). */
+export interface ImportEntryResult {
+  name: string;
+  success: boolean;
+  error?: string;
+}

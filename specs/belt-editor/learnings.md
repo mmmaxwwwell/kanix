@@ -194,3 +194,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **Extract `buildExportBundle` as a named export for testing**: The file-download trigger (`Blob` → `<a>` click) is hard to test in jsdom. Factoring out the pure bundle-building function lets the integration test validate the ExportBundle shape and subset logic without needing DOM download mocking.
 - **`CURRENT_VERSION` from migrations/index.ts is the single source of truth for `schemaVersion`**: Don't hardcode `1` in the export — import the constant so it stays in sync when version bumps.
+
+## T046 — Import flow (FR-552..FR-556, IC-004)
+
+- **Test fixtures must satisfy valibot schema invariants**: The `PlateSchema` requires `holes.length >= grid_cols × grid_rows` (6 for a 3x2 grid) and `beltMountHoles.length >= 2`. Test helpers that use empty arrays will pass the store's `saveModule` (no validation) but fail `parseImportFile` (which validates via `ExportBundleSchema`).
+- **`parseImportFile` runs migration before valibot**: The `migrate()` function handles FR-554 (version compat) and FR-555 (newer version rejection) before schema validation runs, so version errors surface as `MigrationError` with a user-friendly message rather than a generic schema failure.

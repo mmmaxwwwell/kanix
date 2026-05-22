@@ -1,0 +1,22 @@
+{
+  "task_id": "T204",
+  "status": "complete",
+  "summary": "Implemented import flow in ImportExportDialog with file picker, JSON parse, valibot validation, migration support, per-entry checkboxes with conflict resolution (Replace/Skip/Save-as-new), and per-entry failure handling. Added applyImport to EditorStore. 12 integration tests covering parse, conflict detection, and full round-trip.",
+  "commands_run": [
+    {"command": "cd /home/max/git/kanix/site && npx vitest run test/integration/import-flow.test.ts", "exit_code": 0},
+    {"command": "cd /home/max/git/kanix/site && npx vitest run", "exit_code": 0},
+    {"command": "cd /home/max/git/kanix/site && npm run build", "exit_code": 0}
+  ],
+  "files_created": [
+    "site/test/integration/import-flow.test.ts"
+  ],
+  "files_modified": [
+    "site/src/components/editor/ImportExportDialog.tsx",
+    "site/src/lib/editor/store.ts",
+    "site/src/lib/editor/types.ts",
+    "specs/belt-editor/tasks.md",
+    "specs/belt-editor/learnings.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 2
+}

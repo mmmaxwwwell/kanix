@@ -14,7 +14,7 @@
  */
 
 import { signal, computed, type Signal, type ReadonlySignal } from '@preact/signals';
-import type { Belt, Module } from './types';
+import type { Belt, Module, ImportSelection, ImportEntryResult } from './types';
 import { type Action, type EditorState, apply, invert } from './actions';
 import { KV, STORAGE_KEYS, type KVOptions } from './persistence';
 import { belts as bundledBelts, beltModules as bundledModules } from '../../data/loadouts';
@@ -363,6 +363,81 @@ export class EditorStore {
     this.redoStack = [];
     this.dirty.value = false;
     this.notifyUndoRedo();
+  }
+
+  /**
+   * Apply an ImportSelection to the store (FR-552..FR-556).
+   * Per-entry failure does not abort the rest (FR-556).
+   * Returns per-entry results for the UI to display.
+   */
+  applyImport(selection: ImportSelection): ImportEntryResult[] {
+    const results: ImportEntryResult[] = [];
+
+    for (const entry of selection.modules) {
+      if (!entry.selected) continue;
+
+      try {
+        if (entry.conflict === 'skip') {
+          results.push({ name: entry.module.name, success: true });
+          continue;
+        }
+
+        if (entry.conflict === 'save-as-new') {
+          const newModule: Module = {
+            ...entry.module,
+            id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
+            name: `${entry.module.name} (imported)`,
+          };
+          this.saveModule(newModule);
+          results.push({ name: newModule.name, success: true });
+          continue;
+        }
+
+        // 'replace' or no conflict — save directly
+        this.saveModule(entry.module);
+        results.push({ name: entry.module.name, success: true });
+      } catch (err) {
+        results.push({
+          name: entry.module.name,
+          success: false,
+          error: err instanceof Error ? err.message : 'Unknown error',
+        });
+      }
+    }
+
+    for (const entry of selection.belts) {
+      if (!entry.selected) continue;
+
+      try {
+        if (entry.conflict === 'skip') {
+          results.push({ name: entry.belt.name, success: true });
+          continue;
+        }
+
+        if (entry.conflict === 'save-as-new') {
+          const newBelt: Belt = {
+            ...entry.belt,
+            slug: `${entry.belt.slug}-imported-${Date.now()}`,
+            name: `${entry.belt.name} (imported)`,
+          };
+          this.saveBelt(newBelt);
+          results.push({ name: newBelt.name, success: true });
+          continue;
+        }
+
+        // 'replace' or no conflict — save directly
+        this.saveBelt(entry.belt);
+        results.push({ name: entry.belt.name, success: true });
+      } catch (err) {
+        results.push({
+          name: entry.belt.name,
+          success: false,
+          error: err instanceof Error ? err.message : 'Unknown error',
+        });
+      }
+    }
+
+    return results;
   }
 
   /** Clean up timers. Call when the store is no longer needed. */
