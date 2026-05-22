@@ -96,7 +96,7 @@ Pure TypeScript: snap math, hardware list, print list, BOM, action algebra, pers
 - [x] **T018** Install Preact + signals + dnd-kit + valibot per plan R1-R4. Add to `site/package.json`: `preact`, `@preact/signals`, `@dnd-kit/core`, `valibot`. Configure `@astrojs/preact` integration in `astro.config.mjs`.
   - Done when: `npm install` succeeds; `astro.config.mjs` registers the Preact integration; a trivial `*.tsx` file under `src/components/editor/` compiles.
 
-- [ ] **T019** Implement `site/src/lib/editor/snap.ts` per FR-250 (≥2 bolt alignment, ±0.5mm tolerance). Pure function: `(attachment: Attachment, variant: AttachmentVariant | null, mount: Mount, originCell, rotation) => SnapResult`. Includes coordinate transforms (rotation about anchor hole; grid → mm conversion).
+- [x] **T019** Implement `site/src/lib/editor/snap.ts` per FR-250 (≥2 bolt alignment, ±0.5mm tolerance). Pure function: `(attachment: Attachment, variant: AttachmentVariant | null, mount: Mount, originCell, rotation) => SnapResult`. Includes coordinate transforms (rotation about anchor hole; grid → mm conversion).
   - Done when: unit tests in `test/unit/snap.test.ts` pass: known 2-hole attachment at every cardinal rotation produces correct aligned/unaligned hole sets within tolerance; deliberately misaligned placement returns ≥2 unaligned.
 
 - [ ] **T020** [SC-003] Vitest + OpenSCAD subprocess round-trip test in `test/integration/scad-round-trip.test.ts`. For every Attachment in `attachments.ts`, for every cardinal rotation, render the placement in OpenSCAD (compose plate + attachment in declared transform), then compare the computed bolt-hole world coordinates against the OpenSCAD-rendered geometry to within ±0.5mm.

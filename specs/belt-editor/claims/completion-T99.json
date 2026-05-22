@@ -1,0 +1,19 @@
+{
+  "task_id": "T99",
+  "status": "complete",
+  "summary": "Implemented site/src/lib/editor/snap.ts with pure snap() function for FR-250 bolt alignment validation (>=2 holes within ±0.5mm tolerance) and 22 unit tests covering all cardinal rotations, tolerance boundaries, variant support, and misalignment detection.",
+  "commands_run": [
+    {"command": "npx vitest run test/unit/snap.test.ts", "exit_code": 0}
+  ],
+  "files_created": [
+    "site/src/lib/editor/snap.ts",
+    "site/test/unit/snap.test.ts",
+    "specs/belt-editor/claims/completion-T99.json"
+  ],
+  "files_modified": [
+    "specs/belt-editor/tasks.md",
+    "specs/belt-editor/learnings.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 2
+}

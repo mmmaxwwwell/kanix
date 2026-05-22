@@ -79,3 +79,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - `valibot` v1 `pipe()` + `check()` is the right pattern for custom invariants on objects (e.g. `attachments.length >= 1`). The `variant()` function handles discriminated unions like `Mount` and `Slot` cleanly.
 - Site's `vitest.config.ts` expects tests in `test/unit/` and `test/integration/` directories, not alongside source files.
+
+## T019 — Implement snap.ts
+
+- Mount hole naming convention is `bolt_<col+1>_<row+1>` (1-indexed) while grid cells are 0-indexed. The snap function bridges this gap via `findMountHoleAtCell`.
+- CCW rotation matrix for cardinal angles can be implemented as a switch on exact values (0/90/180/270) avoiding floating-point trig entirely.
