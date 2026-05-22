@@ -1,0 +1,19 @@
+{
+  "task_id": "T331",
+  "status": "complete",
+  "summary": "Implement E2E Playwright tests for W-AUTHOR-1 (read-only embed, zero editor JS) and W-AUTHOR-2 (embed HTML matches loadout page with JS disabled)",
+  "commands_run": [
+    {"command": "cd site && npm run build", "exit_code": 0},
+    {"command": "ASTRO_URL=http://127.0.0.1:4321 PLAYWRIGHT_CHROMIUM_EXECUTABLE=/run/current-system/sw/bin/google-chrome-stable npx playwright test --grep 'W-AUTHOR-' --project chromium", "exit_code": 0}
+  ],
+  "files_created": [
+    "site/src/pages/test-embed.astro",
+    "site/tests/e2e/author/w-author-1-2.spec.ts"
+  ],
+  "files_modified": [
+    "specs/belt-editor/tasks.md",
+    "specs/belt-editor/learnings.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 1
+}

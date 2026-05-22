@@ -328,7 +328,7 @@ Each task implements the workflow exactly as scripted in workflows.md. Task desc
 - [x] **T080** Implement E2E for W-USER-17 (localStorage corruption recovery).
   - Done when: Playwright test passes.
 
-- [ ] **T081** [US-7, SC-008] Implement E2E for W-AUTHOR-1, W-AUTHOR-2 (read-only embed).
+- [x] **T081** [US-7, SC-008] Implement E2E for W-AUTHOR-1, W-AUTHOR-2 (read-only embed).
   - Done when: Playwright tests pass; W-AUTHOR-1's network-request filter confirms zero editor JS chunk fetched.
 
 - [ ] **T082** Declare `test:e2e` script in `site/package.json` if not already (it is, but audit; ensure it picks up all workflow tests).

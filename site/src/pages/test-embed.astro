@@ -1,0 +1,15 @@
+---
+import BeltLayoutPanel from '../components/BeltLayoutPanel.astro';
+import { loadouts } from '../data/loadouts';
+import { loadoutToBelt } from '../lib/editor/loadout-bridge';
+
+const baseUrl = import.meta.env.BASE_URL;
+const trainer = loadouts.find(l => l.slug === 'trainer')!;
+const { belt, modules, displayMap } = loadoutToBelt(trainer, baseUrl);
+---
+<html>
+<head><title>Test Embed</title></head>
+<body>
+  <BeltLayoutPanel belt={belt} modules={modules} displayMap={displayMap} />
+</body>
+</html>

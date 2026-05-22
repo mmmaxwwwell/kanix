@@ -353,3 +353,9 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - **EditorIsland vs GalleryPage localStorage**: The `/loadouts/trainer/` page uses `EditorIsland` which receives belt/module data from SSR props and does NOT read localStorage. The `/belt-editor/` page uses `GalleryPage` → `EditorStore` which reads from localStorage via `KV.read()`. Corruption recovery testing must target `/belt-editor/`.
 - **No corruption toast implemented**: The workflow spec mentions a toast "Some saved data could not be loaded and was skipped." but the current implementation in `KV.read()` only does `console.warn` and returns `null`. The test verifies the console warning instead.
 - **Corrupted localStorage not rewritten**: `EditorStore` reads corrupted `kanix.belts.v1` as `null` (falling back to `[]`), but never overwrites the corrupted key unless the user explicitly saves. The corrupted string persists in localStorage after page load.
+
+## T331 / T081 — W-AUTHOR-1, W-AUTHOR-2 E2E tests (read-only embed)
+
+- **Astro `_` page prefix exclusion**: Pages starting with `_` in `src/pages/` are excluded from the build by Astro's convention (used for partials). The workflow spec references `_test-embed.astro` but the actual page must be named `test-embed.astro` to be built.
+- **BeltLayoutPanel is visual-only**: The component only renders the belt diagram (SVG + module bubbles). The "module list" and "hardware list" sections are in the `[slug].astro` page template, not in BeltLayoutPanel. The embed page only contains the belt visual.
+- **404 console errors for STL models**: The preview server may log `Failed to load resource: 404` for STL model files that aren't present locally. These are filtered out in the test since they're not application errors.
