@@ -20,12 +20,34 @@
 
 include <common.scad>
 include <presets.scad>
+include <anchors.scad>
 
 // Default plate thickness for accessory back-plates. Accessories don't carry
 // a belt preset, so they can't read plate_thickness from one. Override per
 // accessory if you need more bolt-bite depth.
 mounting_plate_default_thickness = 4;
 mounting_plate_default_screw_depth = 3;
+
+// Returns BOSL2 named anchors for the bolt grid of a mounting plate.
+// Positions are in the plate's local frame: XY centered, Z=0 on the bottom face.
+// Orient is UP (+Z, away from belt) per the HoleSpec convention in data-model.md.
+function mounting_plate_anchors(grid, hole_cols=undef, hole_rows=undef) =
+    let(
+        _fc = preset_get(grid, "hole_cols"),
+        _fr = preset_get(grid, "hole_rows"),
+        _cols = is_undef(hole_cols) ? _fc : hole_cols,
+        _rows = is_undef(hole_rows) ? _fr : hole_rows,
+        _sp = preset_get(grid, "hole_spacing"),
+        _co = (_cols - 1) / 2,
+        _ro = (_rows - 1) / 2
+    )
+    [for (c = [0 : _cols - 1])
+        for (r = [0 : _rows - 1])
+            named_anchor(
+                str("bolt_", c + 1, "_", r + 1),
+                [(c - _co) * _sp, (r - _ro) * _sp, 0]
+            )
+    ];
 
 // Render a back plate sized + drilled for the given grid preset.
 //

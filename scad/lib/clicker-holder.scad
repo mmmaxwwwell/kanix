@@ -12,7 +12,13 @@
 
 include <common.scad>
 include <presets.scad>
+include <anchors.scad>
 use <mounting-plate.scad>
+
+// Returns BOSL2 named anchors for the clicker holder's bolt grid.
+// Delegates to mounting_plate_anchors() since the bolt pattern is the same.
+function clicker_holder_anchors(grid) =
+    mounting_plate_anchors(grid);
 
 // Render a clicker holder mounted to the given Kanix grid preset.
 //

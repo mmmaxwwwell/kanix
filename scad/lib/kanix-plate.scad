@@ -6,6 +6,23 @@ use <hinge.scad>
 use <hinge2.scad>
 include <common.scad>
 include <presets.scad>
+include <anchors.scad>
+
+// Returns BOSL2 named anchors for the bolt grid of a kanix plate.
+// Positions are in the plate's local frame: XY centered, Z=0 on the bolt face.
+// Orient is UP (+Z, away from belt) per the HoleSpec convention.
+function kanix_plate_anchors(hole_cols, hole_rows) =
+    let(
+        _co = (hole_cols - 1) / 2,
+        _ro = (hole_rows - 1) / 2
+    )
+    [for (c = [0 : hole_cols - 1])
+        for (r = [0 : hole_rows - 1])
+            named_anchor(
+                str("bolt_", c + 1, "_", r + 1),
+                [(c - _co) * kanix_hole_spacing, (r - _ro) * kanix_hole_spacing, 0]
+            )
+    ];
 
 // Preset-driven entry point. Plates in scad/plates/ call this.
 // Supports all grid × belt combinations (square and rectangular).

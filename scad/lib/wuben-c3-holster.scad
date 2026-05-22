@@ -12,6 +12,29 @@ include <common.scad>
 include <presets.scad>
 use <mounting-plate.scad>
 
+// Returns BOSL2 named anchors for the holster's bolt grid.
+// For odd-column grids the middle column is skipped (no screw bite behind the
+// tube), so those holes are omitted from the anchor list.
+function wuben_c3_holster_anchors(grid) =
+    let(
+        _cols = preset_get(grid, "hole_cols"),
+        _rows = preset_get(grid, "hole_rows"),
+        _sp = preset_get(grid, "hole_spacing"),
+        _co = (_cols - 1) / 2,
+        _ro = (_rows - 1) / 2,
+        _skip = (_cols % 2 == 1),
+        _mid = (_cols - 1) / 2
+    )
+    [for (c = [0 : _cols - 1])
+        if (!(_skip && c == _mid))
+            for (r = [0 : _rows - 1])
+                named_anchor(
+                    str("bolt_", c + 1, "_", r + 1),
+                    [(c - _co) * _sp, (r - _ro) * _sp, 0],
+                    UP
+                )
+    ];
+
 // Render the holster for the given Kanix grid preset.
 //
 // grid         — kanix_grid_* bundle from lib/presets.scad

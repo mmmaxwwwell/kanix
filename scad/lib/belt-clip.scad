@@ -15,6 +15,36 @@
 
 include <common.scad>
 include <presets.scad>
+include <anchors.scad>
+
+// Returns BOSL2 named anchors for the belt clip's bolt grid and belt-mount holes.
+// Bolt holes: bolt_<col>_<row> (1-indexed). Belt-mount holes: belt_1 (+Y hump),
+// belt_2 (-Y hump).
+function belt_clip_anchors(grid, hole_cols=undef, hole_rows=undef,
+                           plate_h=undef, plate_thickness=undef) =
+    let(
+        _cols = is_undef(hole_cols) ? preset_get(grid, "hole_cols") : hole_cols,
+        _rows = is_undef(hole_rows) ? preset_get(grid, "hole_rows") : hole_rows,
+        _sp = preset_get(grid, "hole_spacing"),
+        _ph = is_undef(plate_h) ? preset_get(grid, "plate_h") : plate_h,
+        _pt = is_undef(plate_thickness) ? 4 : plate_thickness,
+        _co = (_cols - 1) / 2,
+        _ro = (_rows - 1) / 2,
+        _bore_z = _pt + _pt / 2,
+        _bolt = [for (c = [0 : _cols - 1])
+            for (r = [0 : _rows - 1])
+                named_anchor(
+                    str("bolt_", c + 1, "_", r + 1),
+                    [(c - _co) * _sp, (r - _ro) * _sp, 0],
+                    [0, 0, 1]
+                )
+        ],
+        _belt = [
+            named_anchor("belt_1", [0, _ph / 2, _bore_z], [0, 1, 0]),
+            named_anchor("belt_2", [0, -_ph / 2, _bore_z], [0, -1, 0])
+        ]
+    )
+    concat(_bolt, _belt);
 
 module belt_clip(
     grid,

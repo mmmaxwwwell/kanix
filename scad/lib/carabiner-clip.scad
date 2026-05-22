@@ -12,7 +12,13 @@
 
 include <common.scad>
 include <presets.scad>
+include <anchors.scad>
 use <mounting-plate.scad>
+
+// Returns BOSL2 named anchors for the carabiner clip's bolt grid.
+// Delegates to mounting_plate_anchors() since the bolt pattern is the same.
+function carabiner_clip_anchors(grid, hole_cols=undef, hole_rows=undef) =
+    mounting_plate_anchors(grid, hole_cols, hole_rows);
 
 module carabiner_clip(
     grid,

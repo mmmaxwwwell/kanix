@@ -1,0 +1,29 @@
+{
+  "task_id": "T27",
+  "status": "complete",
+  "summary": "Added BOSL2-compatible named anchors (bolt_<col>_<row>, belt_<n>) to mounting-plate.scad, kanix-plate.scad, and all accessory modules (carabiner_clip, belt_clip, clicker_holder, wuben_c3_holster) via anchor functions and a lightweight anchors.scad shim",
+  "commands_run": [
+    {"command": "openscad -o /tmp/check_carabiner.stl scad/carabiner_clip_1x3_3x3_medium.scad", "exit_code": 0},
+    {"command": "openscad -o /tmp/check_belt.stl scad/belt_clip_3x2_38mm.scad", "exit_code": 0},
+    {"command": "openscad -o /tmp/check_plate.stl scad/plates/kanix_plate_3x3_52x6.5.scad", "exit_code": 0},
+    {"command": "openscad -o /tmp/check_clicker.stl scad/clicker_holder_3x3.scad", "exit_code": 0},
+    {"command": "OPENSCADPATH=/nix/store/dfl6swp97x47nsl60f21agv411sv1wsr-BOSL2-unstable openscad -o /tmp/check_holster.stl scad/wuben_c3_holster_3x3.scad", "exit_code": 0},
+    {"command": "bash scripts/test-scad.sh", "exit_code": 0}
+  ],
+  "files_created": [
+    "scad/lib/anchors.scad",
+    "specs/belt-editor/claims/completion-T27.json"
+  ],
+  "files_modified": [
+    "scad/lib/mounting-plate.scad",
+    "scad/lib/kanix-plate.scad",
+    "scad/lib/carabiner-clip.scad",
+    "scad/lib/belt-clip.scad",
+    "scad/lib/clicker-holder.scad",
+    "scad/lib/wuben-c3-holster.scad",
+    "specs/belt-editor/tasks.md",
+    "specs/belt-editor/learnings.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 1
+}
