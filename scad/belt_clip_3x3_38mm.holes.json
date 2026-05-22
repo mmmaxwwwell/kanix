@@ -1,0 +1,137 @@
+{
+  "model": "belt_clip_3x3_38mm.scad",
+  "anchors": [
+    {
+      "name": "bolt_1_1",
+      "x": -19.05,
+      "y": -19.05,
+      "z": 0,
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "boltSize": "M5"
+    },
+    {
+      "name": "bolt_1_2",
+      "x": -19.05,
+      "y": 0,
+      "z": 0,
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "boltSize": "M5"
+    },
+    {
+      "name": "bolt_1_3",
+      "x": -19.05,
+      "y": 19.05,
+      "z": 0,
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "boltSize": "M5"
+    },
+    {
+      "name": "bolt_2_1",
+      "x": 0,
+      "y": -19.05,
+      "z": 0,
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "boltSize": "M5"
+    },
+    {
+      "name": "bolt_2_2",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "boltSize": "M5"
+    },
+    {
+      "name": "bolt_2_3",
+      "x": 0,
+      "y": 19.05,
+      "z": 0,
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "boltSize": "M5"
+    },
+    {
+      "name": "bolt_3_1",
+      "x": 19.05,
+      "y": -19.05,
+      "z": 0,
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "boltSize": "M5"
+    },
+    {
+      "name": "bolt_3_2",
+      "x": 19.05,
+      "y": 0,
+      "z": 0,
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "boltSize": "M5"
+    },
+    {
+      "name": "bolt_3_3",
+      "x": 19.05,
+      "y": 19.05,
+      "z": 0,
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "boltSize": "M5"
+    },
+    {
+      "name": "belt_1",
+      "x": 0,
+      "y": 26,
+      "z": 6,
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "boltSize": "M5"
+    },
+    {
+      "name": "belt_2",
+      "x": 0,
+      "y": -26,
+      "z": 6,
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "boltSize": "M5"
+    }
+  ]
+}

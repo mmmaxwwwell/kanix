@@ -1,0 +1,39 @@
+{
+  "task_id": "T53",
+  "status": "complete",
+  "summary": "Created scad/extract-holes.sh and site/scripts/parse-csg.mjs to extract BOSL2 named_anchor() bolt-hole positions from SCAD models, producing IC-001 compliant .holes.json files next to each .scad source. Wired into npm run render via render-stl.sh.",
+  "commands_run": [
+    {"command": "bash scad/extract-holes.sh", "exit_code": 0}
+  ],
+  "files_created": [
+    "scad/extract-holes.sh",
+    "site/scripts/parse-csg.mjs",
+    "scad/belt_clip_2x2_38mm.holes.json",
+    "scad/belt_clip_3x2_38mm.holes.json",
+    "scad/belt_clip_3x3_38mm.holes.json",
+    "scad/dump-bag-mount.holes.json",
+    "scad/earth-rated-waste-bag-holder.holes.json",
+    "scad/first-aid-kit-mount.holes.json",
+    "scad/mk3-canister-holder.holes.json",
+    "scad/pepper-spray-holster.holes.json",
+    "scad/plates/kanix_plate_2x2_38x5.3.holes.json",
+    "scad/plates/kanix_plate_2x3_52x12.holes.json",
+    "scad/plates/kanix_plate_2x3_52x6.5.holes.json",
+    "scad/plates/kanix_plate_3x2_38x5.3.holes.json",
+    "scad/plates/kanix_plate_3x3_52x12.holes.json",
+    "scad/plates/kanix_plate_3x3_52x6.5.holes.json",
+    "scad/plates/kanix_plate_4x2_38x5.3.holes.json",
+    "scad/plates/kanix_plate_4x3_52x12.holes.json",
+    "scad/plates/kanix_plate_4x3_52x6.5.holes.json",
+    "scad/slip-lead-wrap-post.holes.json",
+    "scad/wilderdog-treat-bag-mount.holes.json",
+    "scad/wuben-g5-holster.holes.json"
+  ],
+  "files_modified": [
+    "site/scripts/render-stl.sh",
+    "specs/belt-editor/tasks.md",
+    "specs/belt-editor/learnings.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 2
+}

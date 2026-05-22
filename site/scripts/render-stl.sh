@@ -37,3 +37,8 @@ for scad in "$SCAD_DIR"/plates/*.scad; do
 done
 
 echo "Done. STL files in $OUT_DIR"
+
+# Extract bolt-hole anchors (.holes.json) alongside STL files.
+echo ""
+echo "Extracting bolt-hole anchors..."
+bash "$SCAD_DIR/extract-holes.sh"

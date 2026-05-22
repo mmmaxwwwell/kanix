@@ -1,0 +1,77 @@
+{
+  "model": "kanix_plate_2x3_52x6.5.scad",
+  "anchors": [
+    {
+      "name": "bolt_1_1",
+      "x": -9.525,
+      "y": -19.05,
+      "z": 0,
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "boltSize": "M5"
+    },
+    {
+      "name": "bolt_1_2",
+      "x": -9.525,
+      "y": 0,
+      "z": 0,
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "boltSize": "M5"
+    },
+    {
+      "name": "bolt_1_3",
+      "x": -9.525,
+      "y": 19.05,
+      "z": 0,
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "boltSize": "M5"
+    },
+    {
+      "name": "bolt_2_1",
+      "x": 9.525,
+      "y": -19.05,
+      "z": 0,
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "boltSize": "M5"
+    },
+    {
+      "name": "bolt_2_2",
+      "x": 9.525,
+      "y": 0,
+      "z": 0,
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "boltSize": "M5"
+    },
+    {
+      "name": "bolt_2_3",
+      "x": 9.525,
+      "y": 19.05,
+      "z": 0,
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "boltSize": "M5"
+    }
+  ]
+}

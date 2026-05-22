@@ -1,0 +1,77 @@
+{
+  "model": "belt_clip_2x2_38mm.scad",
+  "anchors": [
+    {
+      "name": "bolt_1_1",
+      "x": -9.525,
+      "y": -9.525,
+      "z": 0,
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "boltSize": "M5"
+    },
+    {
+      "name": "bolt_1_2",
+      "x": -9.525,
+      "y": 9.525,
+      "z": 0,
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "boltSize": "M5"
+    },
+    {
+      "name": "bolt_2_1",
+      "x": 9.525,
+      "y": -9.525,
+      "z": 0,
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "boltSize": "M5"
+    },
+    {
+      "name": "bolt_2_2",
+      "x": 9.525,
+      "y": 9.525,
+      "z": 0,
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "boltSize": "M5"
+    },
+    {
+      "name": "belt_1",
+      "x": 0,
+      "y": 19,
+      "z": 6,
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "boltSize": "M5"
+    },
+    {
+      "name": "belt_2",
+      "x": 0,
+      "y": -19,
+      "z": 6,
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "boltSize": "M5"
+    }
+  ]
+}

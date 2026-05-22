@@ -38,3 +38,9 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - size-limit discovers config from `.size-limit.json` (dot-prefixed), not `size-limit.json`. The task description says `size-limit.json` but the tool won't find it without the dot prefix.
 
+## T009 — SCAD hole extractor
+
+- OpenSCAD's `named_anchor()` is a pure function returning data — it does not appear in CSG output. The working approach: generate a temp SCAD echo wrapper that calls the model's anchor function and echoes results in a parseable `KANIX_ANCHOR|name|x|y|z|nx|ny|nz` format, then parse stderr.
+- OpenSCAD rejects `-o /dev/null` (no valid suffix). Use `--export-format=csg -o /tmp/out.csg` for fast evaluation without mesh rendering.
+- modules.ts has 9 stale scadFile references from the Op 2 rename (e.g. `clicker_holder_52x65.scad` → `clicker_holder_3x3.scad`). The extractor skips missing files with a warning; the registries migration (Phase 4) will fix the references.
+
