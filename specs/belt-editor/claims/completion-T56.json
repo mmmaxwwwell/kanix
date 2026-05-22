@@ -1,0 +1,13 @@
+{
+  "task_id": "T56",
+  "status": "complete",
+  "summary": "Updated .gitignore to ignore site/test-logs/ and site/.size-snapshot.json; confirmed .holes.json files remain tracked as build inputs",
+  "commands_run": [
+    {"command": "git check-ignore site/test-logs/foo.txt site/.size-snapshot.json scad/dump-bag-mount.holes.json", "exit_code": 0},
+    {"command": "git ls-files scad/*.holes.json scad/plates/*.holes.json | wc -l", "exit_code": 0}
+  ],
+  "files_created": ["specs/belt-editor/claims/completion-T56.json"],
+  "files_modified": [".gitignore", "specs/belt-editor/tasks.md"],
+  "screenshots": [],
+  "mcp_interactions": 1
+}

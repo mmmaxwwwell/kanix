@@ -1,5 +1,7 @@
 .claude/
 *.stl
+# NOTE: scad/**/*.holes.json files are intentionally TRACKED (not ignored).
+# They are build inputs consumed by the site, not generated dev artifacts.
 
 # Model artifacts — neither plaintext nor encrypted blobs are tracked.
 # Decryption produces ./models/; encryption produces ./models.enc/.
@@ -14,6 +16,7 @@ models.enc/
 
 # Spec-kit / agent artifacts
 test-logs/
+site/test-logs/
 logs/
 validate/
 attempts/
@@ -59,6 +62,9 @@ dist/
 
 # Dev services (process-compose data)
 .dev/
+
+# Size-limit snapshot
+site/.size-snapshot.json
 
 # Coverage
 coverage/
