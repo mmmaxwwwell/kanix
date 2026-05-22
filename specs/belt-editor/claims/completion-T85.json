@@ -1,0 +1,19 @@
+{
+  "task_id": "T85",
+  "status": "complete",
+  "summary": "Created Vitest integration test (177 tests) verifying legacy Loadout → Belt migration preserves slugs, names, angles, variants, groups, and module references for all 4 presets.",
+  "commands_run": [
+    {"command": "cd site && npm run test:integration -- migration.test.ts", "exit_code": 0}
+  ],
+  "files_created": [
+    "site/test/fixtures/legacy-loadouts-golden.json",
+    "site/test/integration/migration.test.ts",
+    "specs/belt-editor/claims/completion-T85.json"
+  ],
+  "files_modified": [
+    "site/package.json",
+    "specs/belt-editor/tasks.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 1
+}

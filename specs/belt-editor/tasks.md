@@ -82,7 +82,7 @@ Migrate `modules.ts` → `attachments.ts` and `loadouts.ts` → emits Belt recor
 - [x] **T016** [P] [SC-001] Vitest unit tests for types module: schema invariants per data-model.md (e.g. Module.attachments.length >= 1 enforced via valibot at runtime).
   - Done when: `npm run test:unit` passes with tests for every invariant in data-model.md's "Validation rules" table.
 
-- [ ] **T017** [SC-011] Vitest integration test: load the pre-migration `loadouts.ts` snapshot (committed to `test/fixtures/legacy-loadouts-golden.json`), run the migrator, assert every entry becomes an equivalent Belt (same modules at same angles, same variants, same groups).
+- [x] **T017** [SC-011] Vitest integration test: load the pre-migration `loadouts.ts` snapshot (committed to `test/fixtures/legacy-loadouts-golden.json`), run the migrator, assert every entry becomes an equivalent Belt (same modules at same angles, same variants, same groups).
   - Done when: `npm run test:integration -- migration.test.ts` passes for every preset.
 
 **Phase 3 checkpoint**: Data model migrated. Existing loadout pages still render (they now consume Belt instead of Loadout). Type system + invariants tested.
