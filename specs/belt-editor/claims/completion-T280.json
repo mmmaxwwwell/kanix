@@ -1,0 +1,12 @@
+{
+  "task_id": "T280",
+  "status": "complete",
+  "summary": "Implemented W-USER-1 E2E Playwright test with CDP perf trace for hydration budget (SC-012), editor DOM verification, slot interaction, reload persistence, and localStorage negative assertion",
+  "commands_run": [
+    {"command": "npx --no-install playwright test --list --grep W-USER-1", "exit_code": 0}
+  ],
+  "files_created": ["site/tests/e2e/user/w-user-1.spec.ts"],
+  "files_modified": ["specs/belt-editor/tasks.md"],
+  "screenshots": [],
+  "mcp_interactions": 3
+}

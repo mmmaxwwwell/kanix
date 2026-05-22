@@ -273,3 +273,9 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - **`waitForSelector` defaults to `state: "visible"`**: The `[data-editor-hydrated]` attribute is set on `.editor-island`, which can have zero dimensions (hidden). Use `state: "attached"` to detect attribute presence regardless of visibility.
 - **BeltLayoutPanel hidden after hydration**: EditorIsland sets `.belt-layout-panel { display: none }` via `requestAnimationFrame` after BeltEditor lazy-loads. Use `toBeAttached()` not `toBeVisible()` for belt panel assertions.
 - **HMR test targets `[slug].astro`**: Palette.tsx is not rendered on the loadout page (only in the editor gallery). Modify the Astro page template itself to test HMR — inject a `data-hmr-test` attribute on the `<h1>` heading.
+
+## T064 — W-USER-1 E2E test (hydrate + edit + save + reload)
+
+- **CDP perf trace via `page.context().newCDPSession(page)`**: Playwright's CDPSession gives access to `Performance.enable` / `Performance.getMetrics` for precise hydration timing. Use W3C `PerformanceNavigationTiming.responseStart` as the baseline for hydration measurement.
+- **Loadout page editor has no toolbar/save**: The `/loadouts/trainer/` EditorIsland renders BeltEditor with module slots but no Export/Save/Share toolbar — those are in Gallery at `/belt-editor/`. The Palette (role="listbox" aria-label="Attachments") is in ModuleEditorPage at `/belt-editor/new/`, not on the loadout page.
+- **User E2E tests go in `site/tests/e2e/user/`**: Following the existing pattern of `dev/`, `sys/`, `anon/` subdirectories.
