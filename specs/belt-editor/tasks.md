@@ -286,7 +286,7 @@ Each task implements the workflow exactly as scripted in workflows.md. Task desc
 - [x] **T066** [US-2] Implement E2E for W-USER-3 (keyboard-only).
   - Done when: Playwright test passes.
 
-- [ ] **T067** [US-3] Implement E2E for W-USER-4 (create Module from scratch).
+- [x] **T067** [US-3] Implement E2E for W-USER-4 (create Module from scratch).
   - Done when: Playwright test passes.
 
 - [ ] **T068** [US-4] Implement E2E for W-USER-5 (compose Belt).
