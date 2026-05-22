@@ -204,3 +204,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **`tryEncode` wraps `encode()` to distinguish oversized vs unexpected errors**: The `EncodingError` from `encode.ts` includes the word "limit" when the 8KB cap is exceeded; `tryEncode` pattern-matches on that to set `oversized: true` without exposing the raw error to the UI.
 - **Share URL path is `/belt-editor/?config=<encoded>`**: FR-600 says `<origin>/loadouts/<slug>/` but the actual belt editor lives at `/belt-editor/` per existing Astro pages. The `?config=` param is the encoding target.
+
+## T048 / T210 — URL hydration (FR-603, FR-604)
+
+- **GalleryPage is the hydration point**: The `/belt-editor/` page uses `GalleryPage` as a `client:only="preact"` island. URL hydration hooks into GalleryPage since it already owns the `EditorStore` instance.
+- **FR-603 requires explicit save, not auto-save**: The `useUrlHydration` hook decodes and provides the bundle, but the GalleryPage shows a `SharedConfigBanner` with Save/Discard buttons rather than auto-persisting to localStorage.

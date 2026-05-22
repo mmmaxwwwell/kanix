@@ -1,0 +1,21 @@
+{
+  "task_id": "T210",
+  "status": "complete",
+  "summary": "Implement URL hydration: useUrlHydration hook decodes ?config= via decode.ts, SharedConfigBanner shows save prompt (FR-603) or corruption banner with Clear action (FR-604), integrated into GalleryPage",
+  "commands_run": [
+    {"command": "cd /home/max/git/kanix/site && npx vitest run test/integration/url-hydration.test.ts", "exit_code": 0},
+    {"command": "cd /home/max/git/kanix/site && npx vitest run", "exit_code": 0},
+    {"command": "cd /home/max/git/kanix/site && npm run build", "exit_code": 0}
+  ],
+  "files_created": [
+    "site/src/lib/share/url-hydration.ts",
+    "site/src/components/editor/SharedConfigBanner.tsx",
+    "site/test/integration/url-hydration.test.ts"
+  ],
+  "files_modified": [
+    "site/src/components/editor/GalleryPage.tsx",
+    "specs/belt-editor/tasks.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 4
+}

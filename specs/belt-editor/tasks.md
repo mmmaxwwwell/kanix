@@ -207,7 +207,7 @@ Pure TypeScript: snap math, hardware list, print list, BOM, action algebra, pers
 - [x] **T047** [US-6] Implement `site/src/components/editor/ShareLinkDialog.tsx` per FR-600..FR-605. Generates URL via encode.ts; 8KB cap (FR-602) disables button with tooltip when exceeded; warning text per FR-605.
   - Done when: integration test: dialog opens, URL is in expected shape; oversized config disables button.
 
-- [ ] **T048** [US-6] Implement URL hydration [consumes: IC-004]: on page load, if `?config=` present, decode via decode.ts; render in editor with prompt to save per FR-603. Corruption: banner + "Clear" action per FR-604.
+- [x] **T048** [US-6] Implement URL hydration [consumes: IC-004]: on page load, if `?config=` present, decode via decode.ts; render in editor with prompt to save per FR-603. Corruption: banner + "Clear" action per FR-604.
   - Done when: integration test: load page with `?config=<known-good>`, assert state matches; load with bit-flipped, assert corruption banner.
 
 - [ ] **T049** [SC-005] [P] Vitest integration: full export → import round-trip. Save 2 Modules + 1 Belt → export with all checked → clear → import → assert deep-equal restoration. Then export with selective checkboxes → import → assert only selected entries restore.
