@@ -148,3 +148,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **Nix Flutter 3.41.6 packaging defect**: `flutter_tester` (and `font-subset`) in the Nix store have 444 permissions (no execute bit). `flutter test` fails with "lacked sufficient permissions to execute flutter_tester". Fix: override `pkgs.flutter` with `overrideAttrs` adding a `postFixup` that `chmod +x` the engine binaries. Takes effect on next `nix develop`.
 - **ContributorDashboardScreen missing GitHub-not-linked state**: The screen only watched `contributorDashboardProvider` and never checked `authStateProvider.githubLinked`. When `githubLinked` is null, the test expected "GitHub account not linked" + "Link GitHub Account" but the screen showed a loading/error state instead. Fix: check `githubLinked` from auth state before rendering the dashboard.
+
+## T032 — Attachment rotation/removal/variant-swap UI
+
+- **Dispatch type widening**: PlateEditor's `dispatch` prop must accept the full `Action` union (not just `PlaceAttachmentAction`) to support `rotateAttachment`, `removeAttachment`, and `swapVariant` actions from keyboard/click handlers.
+- **Focus-based keyboard handling**: Keyboard shortcuts (R, Delete, Backspace) are scoped to the focused placement index tracked via `useSignal`. The keydown handler lives on a wrapper div, while individual cells with placements get `tabIndex={0}` and set `focusedIndex` on focus.

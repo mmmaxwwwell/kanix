@@ -1,0 +1,21 @@
+{
+  "task_id": "T144",
+  "status": "complete",
+  "summary": "Implemented attachment rotation (R key, FR-353), removal (Delete/Backspace, FR-354), variant-swap edit panel (FR-355), and live hardware count (FR-356) in PlateEditor.tsx with 10 new integration tests",
+  "commands_run": [
+    {"command": "npx vitest run test/integration/plate-editor.test.tsx", "exit_code": 0},
+    {"command": "npx vitest run", "exit_code": 0},
+    {"command": "npm run build", "exit_code": 0}
+  ],
+  "files_created": [
+    "specs/belt-editor/claims/completion-T144.json"
+  ],
+  "files_modified": [
+    "site/src/components/editor/PlateEditor.tsx",
+    "site/test/integration/plate-editor.test.tsx",
+    "specs/belt-editor/tasks.md",
+    "specs/belt-editor/learnings.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 3
+}

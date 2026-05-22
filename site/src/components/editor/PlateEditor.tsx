@@ -1,7 +1,7 @@
 import { useSignal } from '@preact/signals';
 import { useDroppable, useDndMonitor } from '@dnd-kit/core';
-import type { Mount, Attachment, AttachmentPlacement, HoleSpec } from '../../lib/editor/types';
-import type { PlaceAttachmentAction } from '../../lib/editor/actions';
+import type { Mount, Attachment, AttachmentPlacement, AttachmentVariant, HoleSpec } from '../../lib/editor/types';
+import type { Action } from '../../lib/editor/actions';
 import { snap, type SnapResult } from '../../lib/editor/snap';
 
 export interface PlateEditorProps {
@@ -9,7 +9,7 @@ export interface PlateEditorProps {
   moduleId: string;
   attachments: Attachment[];
   placements: AttachmentPlacement[];
-  dispatch: (action: PlaceAttachmentAction) => void;
+  dispatch: (action: Action) => void;
 }
 
 /** Parse grid string like '3x2' into { cols: 3, rows: 2 }. */
@@ -63,33 +63,92 @@ export function buildPreviewMap(
   return map;
 }
 
+/** Cycle rotation: 0 → 90 → 180 → 270 → 0 per FR-353. */
+function nextRotation(r: 0 | 90 | 180 | 270): 0 | 90 | 180 | 270 {
+  const map: Record<number, 0 | 90 | 180 | 270> = { 0: 90, 90: 180, 180: 270, 270: 0 };
+  return map[r];
+}
+
+/** Count used (aligned) mount holes for a set of placements. */
+function countUsedHoles(
+  placements: AttachmentPlacement[],
+  attachments: Attachment[],
+  mount: Mount,
+): { used: number; total: number } {
+  const usedNames = new Set<string>();
+  for (const p of placements) {
+    const att = attachments.find((a) => a.slug === p.attachmentSlug);
+    if (!att) continue;
+    const variant = p.variantId
+      ? (att.variants?.find((v) => v.id === p.variantId) ?? null)
+      : null;
+    const result = snap(att, variant, mount, p.originCell, p.rotation);
+    for (const h of result.holes) {
+      if (h.aligned && h.mountHole) {
+        usedNames.add(h.mountHole.name);
+      }
+    }
+  }
+  return { used: usedNames.size, total: mount.holes.length };
+}
+
 function DroppableCell({
   id,
   row,
   col,
   mountHole,
   previewStatus,
+  placement,
+  placementIndex,
+  attachmentName,
+  isFocused,
+  onFocus,
+  onClick,
 }: {
   id: string;
   row: number;
   col: number;
   mountHole?: HoleSpec;
   previewStatus?: 'aligned' | 'unaligned';
+  placement?: AttachmentPlacement;
+  placementIndex?: number;
+  attachmentName?: string;
+  isFocused: boolean;
+  onFocus: (index: number) => void;
+  onClick: (index: number) => void;
 }) {
   const { setNodeRef, isOver } = useDroppable({
     id,
     data: { type: 'plate-cell', row, col },
   });
 
+  const hasPlacement = placement !== undefined && placementIndex !== undefined;
+
   return (
     <div
       ref={setNodeRef}
       role="gridcell"
-      aria-label={`Cell ${col + 1}, ${row + 1}`}
+      aria-label={
+        hasPlacement
+          ? `Cell ${col + 1}, ${row + 1} — ${attachmentName ?? placement!.attachmentSlug}, rotation ${placement!.rotation}°`
+          : `Cell ${col + 1}, ${row + 1}`
+      }
       data-row={row}
       data-col={col}
+      tabIndex={hasPlacement ? 0 : -1}
       style={{ minWidth: '44px', minHeight: '44px', position: 'relative' }}
-      class={`plate-cell${isOver ? ' plate-cell--over' : ''}`}
+      class={[
+        'plate-cell',
+        isOver ? 'plate-cell--over' : '',
+        hasPlacement ? 'plate-cell--placed' : '',
+        isFocused ? 'plate-cell--focused' : '',
+      ].filter(Boolean).join(' ')}
+      onFocus={() => {
+        if (hasPlacement) onFocus(placementIndex!);
+      }}
+      onClick={() => {
+        if (hasPlacement) onClick(placementIndex!);
+      }}
     >
       {mountHole && (
         <svg
@@ -101,6 +160,11 @@ function DroppableCell({
         >
           <circle cx="10" cy="10" r="6" fill="none" stroke="#666" stroke-width="1.5" />
         </svg>
+      )}
+      {hasPlacement && (
+        <div class="placement-indicator" aria-hidden="true">
+          {attachmentName ?? placement!.attachmentSlug}
+        </div>
       )}
       {previewStatus && (
         <svg
@@ -121,6 +185,53 @@ function DroppableCell({
   );
 }
 
+/** Per-placement edit panel with variant dropdown (FR-355). */
+function EditPanel({
+  placement,
+  placementIndex,
+  attachment,
+  onSwapVariant,
+  onClose,
+}: {
+  placement: AttachmentPlacement;
+  placementIndex: number;
+  attachment: Attachment | undefined;
+  onSwapVariant: (index: number, newVariantId: string | undefined, previousVariantId: string | undefined) => void;
+  onClose: () => void;
+}) {
+  const variants: AttachmentVariant[] = attachment?.variants ?? [];
+
+  return (
+    <div class="edit-panel" role="dialog" aria-label={`Edit ${attachment?.name ?? placement.attachmentSlug}`}>
+      <div class="edit-panel__header">
+        <span>{attachment?.name ?? placement.attachmentSlug}</span>
+        <button type="button" onClick={onClose} aria-label="Close edit panel">×</button>
+      </div>
+      {variants.length > 0 && (
+        <div class="edit-panel__variant">
+          <label htmlFor={`variant-select-${placementIndex}`}>Variant</label>
+          <select
+            id={`variant-select-${placementIndex}`}
+            value={placement.variantId ?? ''}
+            onChange={(e) => {
+              const val = (e.target as HTMLSelectElement).value || undefined;
+              onSwapVariant(placementIndex, val, placement.variantId);
+            }}
+          >
+            <option value="">Default</option>
+            {variants.map((v) => (
+              <option key={v.id} value={v.id}>{v.label}</option>
+            ))}
+          </select>
+        </div>
+      )}
+      <div class="edit-panel__info">
+        Rotation: {placement.rotation}°
+      </div>
+    </div>
+  );
+}
+
 export default function PlateEditor({
   mount,
   moduleId,
@@ -130,9 +241,63 @@ export default function PlateEditor({
 }: PlateEditorProps) {
   const { cols, rows } = parseGrid(mount.grid);
   const preview = useSignal<Map<string, 'aligned' | 'unaligned'> | null>(null);
+  const focusedIndex = useSignal<number>(-1);
+  const editingIndex = useSignal<number>(-1);
 
   function findAttachment(slug: string): Attachment | undefined {
     return attachments.find((a) => a.slug === slug);
+  }
+
+  /** Map of "row-col" → { placement, index } for placed attachments. */
+  function buildPlacementMap(): Map<string, { placement: AttachmentPlacement; index: number }> {
+    const map = new Map<string, { placement: AttachmentPlacement; index: number }>();
+    for (let i = 0; i < placements.length; i++) {
+      const p = placements[i];
+      const key = `${p.originCell.row}-${p.originCell.col}`;
+      map.set(key, { placement: p, index: i });
+    }
+    return map;
+  }
+
+  const placementMap = buildPlacementMap();
+
+  // Hardware count (FR-356)
+  const { used, total } = countUsedHoles(placements, attachments, mount);
+
+  function handleKeyDown(e: KeyboardEvent) {
+    if (focusedIndex.value < 0 || focusedIndex.value >= placements.length) return;
+    const placement = placements[focusedIndex.value];
+
+    if (e.key === 'r' || e.key === 'R') {
+      e.preventDefault();
+      dispatch({
+        type: 'rotateAttachment',
+        moduleId,
+        index: focusedIndex.value,
+        previousRotation: placement.rotation,
+        newRotation: nextRotation(placement.rotation),
+      });
+    } else if (e.key === 'Delete' || e.key === 'Backspace') {
+      e.preventDefault();
+      dispatch({
+        type: 'removeAttachment',
+        moduleId,
+        index: focusedIndex.value,
+        placement,
+      });
+      focusedIndex.value = -1;
+      editingIndex.value = -1;
+    }
+  }
+
+  function handleSwapVariant(index: number, newVariantId: string | undefined, previousVariantId: string | undefined) {
+    dispatch({
+      type: 'swapVariant',
+      moduleId,
+      index,
+      previousVariantId,
+      newVariantId,
+    });
   }
 
   useDndMonitor({
@@ -195,34 +360,60 @@ export default function PlateEditor({
     },
   });
 
+  const editingPlacement = editingIndex.value >= 0 && editingIndex.value < placements.length
+    ? placements[editingIndex.value]
+    : null;
+
   return (
-    <div
-      role="grid"
-      aria-label={`${mount.name} plate grid`}
-      class="plate-editor"
-      style={{
-        display: 'grid',
-        gridTemplateColumns: `repeat(${cols}, minmax(44px, 1fr))`,
-      }}
-    >
-      {Array.from({ length: rows }, (_, r) => (
-        <div key={r} role="row" style={{ display: 'contents' }}>
-          {Array.from({ length: cols }, (_, c) => {
-            const hole = mountHoleAtCell(mount, r, c);
-            const key = `${r}-${c}`;
-            return (
-              <DroppableCell
-                key={key}
-                id={`plate-cell-${r}-${c}`}
-                row={r}
-                col={c}
-                mountHole={hole}
-                previewStatus={preview.value?.get(key)}
-              />
-            );
-          })}
-        </div>
-      ))}
+    <div onKeyDown={handleKeyDown}>
+      <div
+        role="grid"
+        aria-label={`${mount.name} plate grid`}
+        class="plate-editor"
+        style={{
+          display: 'grid',
+          gridTemplateColumns: `repeat(${cols}, minmax(44px, 1fr))`,
+        }}
+      >
+        {Array.from({ length: rows }, (_, r) => (
+          <div key={r} role="row" style={{ display: 'contents' }}>
+            {Array.from({ length: cols }, (_, c) => {
+              const hole = mountHoleAtCell(mount, r, c);
+              const key = `${r}-${c}`;
+              const entry = placementMap.get(key);
+              const att = entry ? findAttachment(entry.placement.attachmentSlug) : undefined;
+              return (
+                <DroppableCell
+                  key={key}
+                  id={`plate-cell-${r}-${c}`}
+                  row={r}
+                  col={c}
+                  mountHole={hole}
+                  previewStatus={preview.value?.get(key)}
+                  placement={entry?.placement}
+                  placementIndex={entry?.index}
+                  attachmentName={att?.name}
+                  isFocused={entry !== undefined && entry.index === focusedIndex.value}
+                  onFocus={(idx) => { focusedIndex.value = idx; }}
+                  onClick={(idx) => { editingIndex.value = editingIndex.value === idx ? -1 : idx; }}
+                />
+              );
+            })}
+          </div>
+        ))}
+      </div>
+      <div class="hardware-count" aria-live="polite">
+        Bolts: {used} used / {total} total
+      </div>
+      {editingPlacement && (
+        <EditPanel
+          placement={editingPlacement}
+          placementIndex={editingIndex.value}
+          attachment={findAttachment(editingPlacement.attachmentSlug)}
+          onSwapVariant={handleSwapVariant}
+          onClose={() => { editingIndex.value = -1; }}
+        />
+      )}
     </div>
   );
 }

@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import { render } from 'preact';
 import { act } from 'preact/test-utils';
-import type { Mount, Attachment } from '../../src/lib/editor/types';
-import type { PlaceAttachmentAction } from '../../src/lib/editor/actions';
+import type { Mount, Attachment, AttachmentPlacement } from '../../src/lib/editor/types';
+import type { Action } from '../../src/lib/editor/actions';
 
 /**
  * dnd-kit hooks rely on DOM measurement (getBoundingClientRect) which
@@ -81,6 +81,27 @@ const MOCK_ATTACHMENT: Attachment = {
   products: [],
 };
 
+const MOCK_ATTACHMENT_WITH_VARIANTS: Attachment = {
+  slug: 'test-clip',
+  name: 'Test Clip',
+  description: 'A test clip',
+  category: 'carabiner',
+  scadFile: 'scad/test-clip.scad',
+  stlFile: 'test-clip.stl',
+  holes: [
+    { name: 'bolt_1', x: 0, y: 0, z: 0, normal: [0, 0, 1], boltSize: 'M3' },
+  ],
+  variants: [
+    { id: 'small', label: 'Small', stlFile: 'test-clip-small.stl', holes: [
+      { name: 'bolt_1', x: 0, y: 0, z: 0, normal: [0, 0, 1], boltSize: 'M3' },
+    ] },
+    { id: 'large', label: 'Large', stlFile: 'test-clip-large.stl', holes: [
+      { name: 'bolt_1', x: 0, y: 0, z: 0, normal: [0, 0, 1], boltSize: 'M3' },
+    ] },
+  ],
+  products: [],
+};
+
 // -- Helpers --
 
 let container: HTMLDivElement;
@@ -101,13 +122,14 @@ function renderPlateEditor(overrides?: Partial<{
   mount: Mount;
   moduleId: string;
   attachments: Attachment[];
-  dispatch: (a: PlaceAttachmentAction) => void;
+  placements: AttachmentPlacement[];
+  dispatch: (a: Action) => void;
 }>) {
   const props = {
     mount: overrides?.mount ?? MOCK_MOUNT,
     moduleId: overrides?.moduleId ?? 'mod-1',
     attachments: overrides?.attachments ?? [MOCK_ATTACHMENT],
-    placements: [],
+    placements: overrides?.placements ?? [],
     dispatch: overrides?.dispatch ?? vi.fn(),
   };
   act(() => {
@@ -325,6 +347,239 @@ describe('PlateEditor', () => {
 
       const rows = container.querySelectorAll('[role="row"]');
       expect(rows).toHaveLength(3);
+    });
+  });
+
+  describe('R key rotates focused attachment (FR-353)', () => {
+    it('dispatches rotateAttachment cycling 0 → 90 when R is pressed on a focused placement', () => {
+      const dispatch = vi.fn();
+      const placements: AttachmentPlacement[] = [
+        { attachmentSlug: 'test-clip', originCell: { row: 0, col: 0 }, rotation: 0 },
+      ];
+      renderPlateEditor({ dispatch, placements });
+
+      // Find the cell with the placement and focus it
+      const cell = container.querySelector('[role="gridcell"][data-row="0"][data-col="0"]') as HTMLElement;
+      expect(cell).toBeTruthy();
+
+      act(() => {
+        cell.focus();
+        cell.dispatchEvent(new FocusEvent('focus', { bubbles: true }));
+      });
+
+      // Press R key on the wrapper div (keydown bubbles up)
+      act(() => {
+        const keyEvent = new KeyboardEvent('keydown', { key: 'R', bubbles: true });
+        cell.dispatchEvent(keyEvent);
+      });
+
+      expect(dispatch).toHaveBeenCalledWith({
+        type: 'rotateAttachment',
+        moduleId: 'mod-1',
+        index: 0,
+        previousRotation: 0,
+        newRotation: 90,
+      });
+    });
+
+    it('cycles rotation 270 → 0', () => {
+      const dispatch = vi.fn();
+      const placements: AttachmentPlacement[] = [
+        { attachmentSlug: 'test-clip', originCell: { row: 0, col: 1 }, rotation: 270 },
+      ];
+      renderPlateEditor({ dispatch, placements });
+
+      const cell = container.querySelector('[role="gridcell"][data-row="0"][data-col="1"]') as HTMLElement;
+      act(() => {
+        cell.focus();
+        cell.dispatchEvent(new FocusEvent('focus', { bubbles: true }));
+      });
+
+      act(() => {
+        cell.dispatchEvent(new KeyboardEvent('keydown', { key: 'r', bubbles: true }));
+      });
+
+      expect(dispatch).toHaveBeenCalledWith(
+        expect.objectContaining({
+          type: 'rotateAttachment',
+          previousRotation: 270,
+          newRotation: 0,
+        }),
+      );
+    });
+  });
+
+  describe('Delete/Backspace removes focused attachment (FR-354)', () => {
+    it('dispatches removeAttachment when Delete is pressed on a focused placement', () => {
+      const dispatch = vi.fn();
+      const placements: AttachmentPlacement[] = [
+        { attachmentSlug: 'test-clip', originCell: { row: 0, col: 0 }, rotation: 0 },
+      ];
+      renderPlateEditor({ dispatch, placements });
+
+      const cell = container.querySelector('[role="gridcell"][data-row="0"][data-col="0"]') as HTMLElement;
+      act(() => {
+        cell.focus();
+        cell.dispatchEvent(new FocusEvent('focus', { bubbles: true }));
+      });
+
+      act(() => {
+        cell.dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete', bubbles: true }));
+      });
+
+      expect(dispatch).toHaveBeenCalledWith({
+        type: 'removeAttachment',
+        moduleId: 'mod-1',
+        index: 0,
+        placement: placements[0],
+      });
+    });
+
+    it('dispatches removeAttachment when Backspace is pressed', () => {
+      const dispatch = vi.fn();
+      const placements: AttachmentPlacement[] = [
+        { attachmentSlug: 'test-clip', originCell: { row: 1, col: 2 }, rotation: 90 },
+      ];
+      renderPlateEditor({ dispatch, placements });
+
+      const cell = container.querySelector('[role="gridcell"][data-row="1"][data-col="2"]') as HTMLElement;
+      act(() => {
+        cell.focus();
+        cell.dispatchEvent(new FocusEvent('focus', { bubbles: true }));
+      });
+
+      act(() => {
+        cell.dispatchEvent(new KeyboardEvent('keydown', { key: 'Backspace', bubbles: true }));
+      });
+
+      expect(dispatch).toHaveBeenCalledWith(
+        expect.objectContaining({
+          type: 'removeAttachment',
+          index: 0,
+          placement: placements[0],
+        }),
+      );
+    });
+  });
+
+  describe('click opens edit panel with variant dropdown (FR-355)', () => {
+    it('opens an edit panel dialog when a placed attachment is clicked', () => {
+      const placements: AttachmentPlacement[] = [
+        { attachmentSlug: 'test-clip', originCell: { row: 0, col: 0 }, rotation: 0 },
+      ];
+      renderPlateEditor({ placements, attachments: [MOCK_ATTACHMENT_WITH_VARIANTS] });
+
+      const cell = container.querySelector('[role="gridcell"][data-row="0"][data-col="0"]') as HTMLElement;
+      act(() => {
+        cell.click();
+      });
+
+      const panel = container.querySelector('[role="dialog"]');
+      expect(panel).toBeTruthy();
+      expect(panel!.getAttribute('aria-label')).toContain('Test Clip');
+    });
+
+    it('edit panel contains a variant dropdown with options', () => {
+      const placements: AttachmentPlacement[] = [
+        { attachmentSlug: 'test-clip', originCell: { row: 0, col: 0 }, rotation: 0, variantId: 'small' },
+      ];
+      renderPlateEditor({ placements, attachments: [MOCK_ATTACHMENT_WITH_VARIANTS] });
+
+      const cell = container.querySelector('[role="gridcell"][data-row="0"][data-col="0"]') as HTMLElement;
+      act(() => {
+        cell.click();
+      });
+
+      const select = container.querySelector('select') as HTMLSelectElement;
+      expect(select).toBeTruthy();
+      const options = Array.from(select.querySelectorAll('option'));
+      // Default + Small + Large = 3 options
+      expect(options).toHaveLength(3);
+      expect(options.map((o) => o.textContent)).toContain('Small');
+      expect(options.map((o) => o.textContent)).toContain('Large');
+    });
+
+    it('dispatches swapVariant when variant is changed in dropdown', () => {
+      const dispatch = vi.fn();
+      const placements: AttachmentPlacement[] = [
+        { attachmentSlug: 'test-clip', originCell: { row: 0, col: 0 }, rotation: 0, variantId: 'small' },
+      ];
+      renderPlateEditor({ dispatch, placements, attachments: [MOCK_ATTACHMENT_WITH_VARIANTS] });
+
+      // Click cell to open edit panel
+      const cell = container.querySelector('[role="gridcell"][data-row="0"][data-col="0"]') as HTMLElement;
+      act(() => {
+        cell.click();
+      });
+
+      const select = container.querySelector('select') as HTMLSelectElement;
+      expect(select).toBeTruthy();
+
+      // Change to 'large'
+      act(() => {
+        select.value = 'large';
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+
+      expect(dispatch).toHaveBeenCalledWith({
+        type: 'swapVariant',
+        moduleId: 'mod-1',
+        index: 0,
+        previousVariantId: 'small',
+        newVariantId: 'large',
+      });
+    });
+
+    it('closes edit panel when close button is clicked', () => {
+      const placements: AttachmentPlacement[] = [
+        { attachmentSlug: 'test-clip', originCell: { row: 0, col: 0 }, rotation: 0 },
+      ];
+      renderPlateEditor({ placements, attachments: [MOCK_ATTACHMENT_WITH_VARIANTS] });
+
+      const cell = container.querySelector('[role="gridcell"][data-row="0"][data-col="0"]') as HTMLElement;
+      act(() => {
+        cell.click();
+      });
+
+      expect(container.querySelector('[role="dialog"]')).toBeTruthy();
+
+      const closeBtn = container.querySelector('[aria-label="Close edit panel"]') as HTMLElement;
+      act(() => {
+        closeBtn.click();
+      });
+
+      expect(container.querySelector('[role="dialog"]')).toBeFalsy();
+    });
+  });
+
+  describe('hardware count (FR-356)', () => {
+    it('displays live hardware count with 0 used / N total when no placements', () => {
+      renderPlateEditor();
+      const hwCount = container.querySelector('.hardware-count');
+      expect(hwCount).toBeTruthy();
+      expect(hwCount!.textContent).toContain('0 used');
+      expect(hwCount!.textContent).toContain('6 total');
+    });
+
+    it('updates used count when placements are present', () => {
+      const placements: AttachmentPlacement[] = [
+        { attachmentSlug: 'test-clip', originCell: { row: 0, col: 0 }, rotation: 0 },
+      ];
+      renderPlateEditor({ placements });
+      const hwCount = container.querySelector('.hardware-count');
+      expect(hwCount).toBeTruthy();
+      // test-clip has 2 holes at (0,0) and (10,0); placed at cell (0,0)
+      // bolt_1 at (0,0) aligns with mount hole bolt_1_1 at (0,0)
+      // bolt_2 at (10,0) aligns with mount hole bolt_2_1 at (10,0)
+      // So 2 used out of 6 total
+      expect(hwCount!.textContent).toContain('2 used');
+      expect(hwCount!.textContent).toContain('6 total');
+    });
+
+    it('hardware count section has aria-live="polite" for accessibility', () => {
+      renderPlateEditor();
+      const hwCount = container.querySelector('.hardware-count');
+      expect(hwCount!.getAttribute('aria-live')).toBe('polite');
     });
   });
 });
