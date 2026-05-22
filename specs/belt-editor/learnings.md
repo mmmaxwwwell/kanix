@@ -179,3 +179,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 ## T042 — Reset to Original (FR-504)
 
 - **Store method `resetPreset` was pre-built**: The data layer (`resetPreset`) and its unit tests already existed from T041. T042 only needed to add `hasPresetOverride` to detect overrides and wire the UI (button + confirmation dialog in Gallery).
+
+## T043 — Keyboard shortcuts for undo/redo (FR-801)
+
+- **EditorStore already had full undo/redo**: `undo()`, `redo()`, `canUndo`, `canRedo` signals were all in place from prior tasks. T043 only needed the keyboard handler hook and on-screen buttons.
+- **tabIndex={-1} required**: The editor root div needs `tabIndex={-1}` to be focusable and receive keyboard events without appearing in the tab order.

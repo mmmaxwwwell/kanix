@@ -186,7 +186,7 @@ Pure TypeScript: snap math, hardware list, print list, BOM, action algebra, pers
 - [x] **T042** Implement "Reset to Original" per FR-504. Confirmation dialog; on confirm, remove localStorage entry; reload renders bundled default.
   - Done when: W-USER-8 e2e test (Phase 11) passes.
 
-- [ ] **T043** Wire keyboard shortcuts for undo/redo per FR-801. Global handler at the editor root: Ctrl-Z / Cmd-Z → undo; Ctrl-Shift-Z / Cmd-Shift-Z → redo. On-screen buttons mirror.
+- [x] **T043** Wire keyboard shortcuts for undo/redo per FR-801. Global handler at the editor root: Ctrl-Z / Cmd-Z → undo; Ctrl-Shift-Z / Cmd-Shift-Z → redo. On-screen buttons mirror.
   - Done when: integration test: dispatch 3 actions, press Ctrl-Z 3 times, assert state matches initial; redo restores final state.
 
 - [ ] **T044** Surface destructive-operation confirmations per FR-803. Reset to Original / Save / Import / Delete / Clear localStorage each prompt; none push to undo stack.

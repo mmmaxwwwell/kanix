@@ -1,8 +1,10 @@
 import { useMemo, useEffect } from 'preact/hooks';
 import { useSignal } from '@preact/signals';
 import { EditorStore } from '../../lib/editor/store';
+import { useEditorKeyboardShortcuts } from '../../lib/editor/keyboard-shortcuts';
 import Palette from './Palette';
 import PlateEditor from './PlateEditor';
+import UndoRedoToolbar from './UndoRedoToolbar';
 import type { Module } from '../../lib/editor/types';
 
 /**
@@ -13,6 +15,7 @@ import type { Module } from '../../lib/editor/types';
  */
 export default function ModuleEditorPage() {
   const store = useMemo(() => new EditorStore(), []);
+  const rootRef = useEditorKeyboardShortcuts({ store });
   const activeModule = useSignal<Module | null>(null);
 
   useEffect(() => {
@@ -40,7 +43,7 @@ export default function ModuleEditorPage() {
   }
 
   return (
-    <div class="module-editor-page">
+    <div class="module-editor-page" ref={rootRef} tabIndex={-1}>
       <div class="module-editor-page__header">
         <a href={`${import.meta.env.BASE_URL}belt-editor/`}>
           &larr; Back to Gallery
@@ -49,6 +52,12 @@ export default function ModuleEditorPage() {
         <span>
           {mod.mount.kind === 'plate' ? 'Plate' : 'Belt Clip'} {mod.mount.grid}
         </span>
+        <UndoRedoToolbar
+          canUndo={store.canUndo}
+          canRedo={store.canRedo}
+          onUndo={() => store.undo()}
+          onRedo={() => store.redo()}
+        />
       </div>
       <div class="module-editor-page__layout">
         <aside class="module-editor-page__palette">
