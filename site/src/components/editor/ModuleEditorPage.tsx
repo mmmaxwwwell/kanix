@@ -19,6 +19,9 @@ export default function ModuleEditorPage() {
   const activeModule = useSignal<Module | null>(null);
 
   useEffect(() => {
+    // Expose store for E2E tests (Playwright needs programmatic access to dispatch actions).
+    (window as any).__editorStore = store;
+
     const params = new URLSearchParams(window.location.search);
     const moduleId = params.get('moduleId');
     if (moduleId) {

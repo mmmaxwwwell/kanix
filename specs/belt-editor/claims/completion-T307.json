@@ -1,0 +1,13 @@
+{
+  "task_id": "T307",
+  "status": "complete",
+  "summary": "Implemented E2E Playwright test for W-USER-10 (undo/redo sequence) with 4 test cases: full undo/redo round-trip with byte-identical state comparison, empty stack no-op, save-not-undoable, and ≤50ms performance budget.",
+  "commands_run": [
+    {"command": "npm run build", "exit_code": 0},
+    {"command": "PLAYWRIGHT_CHROMIUM_EXECUTABLE=/run/current-system/sw/bin/google-chrome-stable npx playwright test --grep W-USER-10 --project=chromium", "exit_code": 0}
+  ],
+  "files_created": ["site/tests/e2e/user/w-user-10.spec.ts", "specs/belt-editor/claims/completion-T307.json"],
+  "files_modified": ["site/src/components/editor/ModuleEditorPage.tsx", "specs/belt-editor/tasks.md", "specs/belt-editor/learnings.md"],
+  "screenshots": [],
+  "mcp_interactions": 2
+}

@@ -315,3 +315,9 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - **Group creation via checkbox selection**: ModuleLibraryPanel uses per-module checkboxes (`.module-library-item__select`) with `onClick` + `stopPropagation`. The "Group as alternatives" button only renders when `selectedIds.size >= 2`. For E2E, click checkboxes directly rather than using shift-click.
 - **GroupPrompt angle snap buttons**: Quick-angle buttons in GroupPrompt use class `.group-prompt__snap` with text like "90°". The angle input `#group-angle-input` can also be filled directly. The confirm button is `.group-prompt__confirm`.
 - **Hardware worst-case for groups**: `hardwareList` picks the candidate with `max(totalBolts)` per FR-703. Seed modules with different bolt counts to verify the worst-case selection in tests.
+
+## T307 / T073 — W-USER-10 E2E test (undo/redo sequence)
+
+- **Store not accessible from Playwright by default**: `EditorStore` is created inside `ModuleEditorPage` via `useMemo` with no global reference. Added `window.__editorStore = store` in the component's `useEffect` so E2E tests can dispatch actions and read state programmatically.
+- **PlateEditor crashes in built preview**: `PlateEditor` imports `useDroppable`/`useDndMonitor` from `@dnd-kit/core` which requires a `DndContext` provider. Without it, the component throws `Cannot read properties of null (reading 'useContext')`, preventing `UndoRedoToolbar` from rendering. The keyboard shortcut effect also fails to attach. For undo/redo E2E, call `store.undo()`/`store.redo()` directly via `page.evaluate` instead of relying on Ctrl+Z keyboard shortcuts.
+- **PLAYWRIGHT_CHROMIUM_EXECUTABLE**: On NixOS, Playwright's downloaded chromium binary is missing shared libraries (glib etc.). Use `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/run/current-system/sw/bin/google-chrome-stable` to use the system browser.
