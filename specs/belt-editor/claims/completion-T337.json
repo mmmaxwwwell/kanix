@@ -1,0 +1,12 @@
+{
+  "task_id": "T337",
+  "status": "complete",
+  "summary": "Added 'npm run size-check' step to .github/workflows/test.yml after site build, gating CI on bundle budget breach",
+  "commands_run": [
+    {"command": "cd site && npm run size-check", "exit_code": 0}
+  ],
+  "files_created": [],
+  "files_modified": [".github/workflows/test.yml", "specs/belt-editor/tasks.md"],
+  "screenshots": [],
+  "mcp_interactions": 1
+}

@@ -334,7 +334,7 @@ Each task implements the workflow exactly as scripted in workflows.md. Task desc
 - [x] **T082** Declare `test:e2e` script in `site/package.json` if not already (it is, but audit; ensure it picks up all workflow tests).
   - Done when: `cd site && npm run test:e2e` runs every workflow test.
 
-- [ ] **T083** [SC-013] Wire `npm run size-check` into CI as a gate.
+- [x] **T083** [SC-013] Wire `npm run size-check` into CI as a gate.
   - Done when: `.github/workflows/test.yml` runs `npm run size-check` and fails the job on budget breach.
 
 - [ ] **T084** [SC-002] Wire `bash scripts/verify-holes.sh` into CI as a gate.

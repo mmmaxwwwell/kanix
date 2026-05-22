@@ -50,6 +50,9 @@ jobs:
       - name: Build site
         run: xvfb-run npm run build
 
+      - name: Size budget check (SC-013)
+        run: npm run size-check
+
       - name: Check links
         run: npm test
 
