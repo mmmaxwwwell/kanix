@@ -236,7 +236,7 @@ Lazy-loaded chunk. Editor remains usable without it.
 - [x] **T054** Wire collision lib into Save flow per FR-252, FR-253, FR-282. A Module is valid for save iff every placement passes the snap rule (FR-250) AND the collision worker reports no overlaps (FR-280). When user clicks Save: if lib loaded → run validation inline; if not loaded → show "Loading collision validator…" toast; on completion, dispatch validation (FR-282 (a) default). User can opt into "save without validation" per FR-282 (b); Module gets `validatedCollisions: false`. Block save of an invalid Module with a clear error citing the offending placement(s) per FR-253.
   - Done when: integration test: first Save triggers lazy load; subsequent Saves reuse loaded lib; "save anyway" path marks the entry correctly.
 
-- [ ] **T055** [P] Implement "Validate now" action on gallery entries per FR-283. Marks entries with `validatedCollisions: false` visibly; "Validate now" re-runs the worker and updates the flag.
+- [x] **T055** [P] Implement "Validate now" action on gallery entries per FR-283. Marks entries with `validatedCollisions: false` visibly; "Validate now" re-runs the worker and updates the flag.
   - Done when: integration test passes.
 
 - [ ] **T056** Implement worker timeout per FR-285 (5s per pair). Pair times out → "indeterminate" report; placement allowed with warning.

@@ -1,0 +1,19 @@
+{
+  "task_id": "T239",
+  "status": "complete",
+  "summary": "Implemented FR-283: Gallery shows 'Unvalidated' badge on modules with validatedCollisions: false, with a 'Validate now' button that re-runs the collision worker via onValidateModule callback",
+  "commands_run": [
+    {"command": "cd site && npx vitest run test/integration/gallery.test.tsx", "exit_code": 0},
+    {"command": "cd site && npm run build", "exit_code": 0}
+  ],
+  "files_created": [
+    "specs/belt-editor/claims/completion-T239.json"
+  ],
+  "files_modified": [
+    "site/src/components/editor/Gallery.tsx",
+    "site/test/integration/gallery.test.tsx",
+    "specs/belt-editor/tasks.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 4
+}

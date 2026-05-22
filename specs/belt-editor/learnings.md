@@ -224,3 +224,7 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **Test fixture alignment**: When constructing test Modules, attachment holes must actually align with mount holes at the specified originCell. An attachment placed at the edge of a plate (e.g. col=2 on a 3-column plate) may have holes that extend beyond the plate bounds, causing snap validation to fail with < 2 aligned bolts.
 - **`collisionsChecked` edge cases**: A module with 0 or 1 attachments should report `collisionsChecked: false` (no pairs to check) but remain `valid: true`. The `saveWithValidation` method skips collision validation entirely for empty-attachment modules.
+
+## T055 — Validate now action on gallery entries (FR-283)
+
+- **Gallery's `onValidateModule` is async**: The callback returns `Promise<boolean>` so the Gallery can show a "Validating…" loading state while the collision worker runs. The `validatingModuleId` signal tracks which module is being validated to disable the button.

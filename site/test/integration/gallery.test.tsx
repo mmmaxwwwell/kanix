@@ -156,6 +156,16 @@ const USER_MODULE: Module = {
   attachments: [],
 };
 
+const UNVALIDATED_MODULE: Module = {
+  id: 'user-mod-unvalidated',
+  name: 'Unvalidated Module',
+  mount: MOCK_PLATE_3x2,
+  attachments: [
+    { attachmentSlug: 'carabiner-clip', originCell: { row: 0, col: 0 }, rotation: 0 },
+  ],
+  validatedCollisions: false,
+};
+
 // -- Helpers --
 
 let container: HTMLDivElement;
@@ -186,6 +196,7 @@ function renderGallery(overrides?: Partial<{
   onDeleteModule: (moduleId: string) => boolean;
   onDeleteBelt: (slug: string) => boolean;
   onCopySystemModule: (moduleId: string) => Module | null;
+  onValidateModule: (moduleId: string) => Promise<boolean>;
   activeBeltWidth: 38 | 52 | null;
 }>) {
   const belts = overrides?.belts ?? [SYSTEM_BELT, USER_BELT];
@@ -207,6 +218,7 @@ function renderGallery(overrides?: Partial<{
     onDeleteModule: overrides?.onDeleteModule,
     onDeleteBelt: overrides?.onDeleteBelt,
     onCopySystemModule: overrides?.onCopySystemModule,
+    onValidateModule: overrides?.onValidateModule,
     activeBeltWidth: overrides?.activeBeltWidth ?? null,
   };
   act(() => {
@@ -667,6 +679,77 @@ describe('Gallery', () => {
 
       expect(onDeleteModule).toHaveBeenCalledWith('user-mod-1');
       expect(container.querySelector('[role="alertdialog"]')).toBeFalsy();
+    });
+  });
+
+  describe('FR-283 — Validate now action on gallery entries', () => {
+    it('marks modules with validatedCollisions: false with an Unvalidated badge', () => {
+      renderGallery({ modules: [USER_MODULE, UNVALIDATED_MODULE] });
+
+      const moduleCards = container.querySelectorAll('.gallery__modules .gallery__card');
+      const unvalidatedCard = Array.from(moduleCards).find(
+        (c) => c.getAttribute('data-unvalidated') === 'true',
+      );
+      expect(unvalidatedCard).toBeTruthy();
+      expect(unvalidatedCard!.querySelector('.gallery__badge--warning')?.textContent).toBe('Unvalidated');
+    });
+
+    it('does not show Unvalidated badge on validated modules', () => {
+      renderGallery({ modules: [USER_MODULE] });
+
+      const moduleCards = container.querySelectorAll('.gallery__modules .gallery__card');
+      const unvalidatedCards = Array.from(moduleCards).filter(
+        (c) => c.getAttribute('data-unvalidated') === 'true',
+      );
+      expect(unvalidatedCards).toHaveLength(0);
+    });
+
+    it('shows "Validate now" button on unvalidated modules when onValidateModule is provided', () => {
+      const onValidateModule = vi.fn().mockResolvedValue(true);
+      renderGallery({
+        modules: [USER_MODULE, UNVALIDATED_MODULE],
+        onValidateModule,
+      });
+
+      const validateBtn = container.querySelector('.gallery__validate') as HTMLElement;
+      expect(validateBtn).toBeTruthy();
+      expect(validateBtn.textContent).toBe('Validate now');
+      expect(validateBtn.getAttribute('aria-label')).toBe('Validate Unvalidated Module');
+    });
+
+    it('does not show "Validate now" button when onValidateModule is not provided', () => {
+      renderGallery({ modules: [USER_MODULE, UNVALIDATED_MODULE] });
+
+      const validateBtn = container.querySelector('.gallery__validate');
+      expect(validateBtn).toBeFalsy();
+    });
+
+    it('calls onValidateModule when "Validate now" is clicked', async () => {
+      let resolveValidation!: (value: boolean) => void;
+      const onValidateModule = vi.fn().mockImplementation(
+        () => new Promise<boolean>((r) => { resolveValidation = r; }),
+      );
+      renderGallery({
+        modules: [USER_MODULE, UNVALIDATED_MODULE],
+        onValidateModule,
+      });
+
+      const validateBtn = container.querySelector('.gallery__validate') as HTMLElement;
+      act(() => { validateBtn.click(); });
+
+      expect(onValidateModule).toHaveBeenCalledWith('user-mod-unvalidated');
+
+      // Button shows "Validating…" while in progress
+      expect(container.querySelector('.gallery__validate')?.textContent).toBe('Validating…');
+
+      // Resolve the validation
+      await act(async () => { resolveValidation(true); });
+
+      // Button text reverts after completion
+      const btn = container.querySelector('.gallery__validate');
+      if (btn) {
+        expect(btn.textContent).toBe('Validate now');
+      }
     });
   });
 

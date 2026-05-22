@@ -37,6 +37,8 @@ export interface GalleryProps {
   onResetPreset?: (slug: string) => boolean;
   /** Check if a system belt has a user-saved override. */
   hasPresetOverride?: (slug: string) => boolean;
+  /** Called when user clicks "Validate now" on an unvalidated module (FR-283). */
+  onValidateModule?: (moduleId: string) => Promise<boolean>;
   /** Currently active belt width (for compatibility filtering in New Module dialog). */
   activeBeltWidth?: 38 | 52 | null;
 }
@@ -83,6 +85,7 @@ export default function Gallery({
   onDeleteModule,
   onDeleteBelt,
   onCopySystemModule,
+  onValidateModule,
   onResetPreset,
   hasPresetOverride,
   activeBeltWidth,
@@ -107,6 +110,17 @@ export default function Gallery({
   const confirmDeleteBelt = useSignal<string | null>(null);
   const confirmDeleteModule = useSignal<string | null>(null);
   const confirmResetPreset = useSignal<string | null>(null);
+  const validatingModuleId = useSignal<string | null>(null);
+
+  async function handleValidateModule(moduleId: string) {
+    if (!onValidateModule || validatingModuleId.value) return;
+    validatingModuleId.value = moduleId;
+    try {
+      await onValidateModule(moduleId);
+    } finally {
+      validatingModuleId.value = null;
+    }
+  }
 
   function handleNewBelt() {
     const belt: Belt = {
@@ -277,14 +291,32 @@ export default function Gallery({
                 type="button"
                 class="gallery__card"
                 data-system={isSystemModule(mod.id) ? 'true' : undefined}
+                data-unvalidated={mod.validatedCollisions === false ? 'true' : undefined}
                 onClick={() => handleOpenModule(mod.id)}
               >
                 <span class="gallery__card-name">{mod.name}</span>
                 {isSystemModule(mod.id) && (
                   <span class="gallery__badge">Preset</span>
                 )}
+                {mod.validatedCollisions === false && (
+                  <span class="gallery__badge gallery__badge--warning">Unvalidated</span>
+                )}
                 <span class="gallery__card-meta">{mod.mount.kind === 'plate' ? 'Plate' : 'Belt Clip'} {mod.mount.grid}</span>
               </button>
+              {mod.validatedCollisions === false && onValidateModule && (
+                <button
+                  type="button"
+                  class="gallery__validate"
+                  aria-label={`Validate ${mod.name}`}
+                  disabled={validatingModuleId.value === mod.id}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleValidateModule(mod.id);
+                  }}
+                >
+                  {validatingModuleId.value === mod.id ? 'Validating…' : 'Validate now'}
+                </button>
+              )}
               {!isSystemModule(mod.id) && (
                 <button
                   type="button"
