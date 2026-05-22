@@ -122,7 +122,7 @@ test.describe("W-USER-3 — Keyboard-only user places an attachment", () => {
     const firstLabel = await page.evaluate(
       () => (document.activeElement as HTMLElement)?.getAttribute("aria-label"),
     );
-    expect(firstLabel).toBeTruthy();
+    expect(firstLabel).toMatch(/at \d+°/);
 
     // Press ArrowDown to navigate to the next slot.
     await page.keyboard.press("ArrowDown");
@@ -131,7 +131,7 @@ test.describe("W-USER-3 — Keyboard-only user places an attachment", () => {
     const secondLabel = await page.evaluate(
       () => (document.activeElement as HTMLElement)?.getAttribute("aria-label"),
     );
-    expect(secondLabel).toBeTruthy();
+    expect(secondLabel).toMatch(/at \d+°/);
 
     // The slot-index data attribute should have changed.
     const firstSlotIndex = await firstSlot.evaluate((el) =>

@@ -224,7 +224,8 @@ test.describe("W-USER-7 — Share a Belt via URL", () => {
       return raw ? JSON.parse(raw) : [];
     });
     const foundMod = savedModules.find((m: { id: string }) => m.id === "share-mod-a");
-    expect(foundMod).toBeTruthy();
+    expect(foundMod).not.toBeNull();
+    expect(foundMod.mount).toHaveProperty("kind");
 
     // Reload and verify belt persists in gallery
     await fp.goto(siteUrl("belt-editor/"), { waitUntil: "load" });
