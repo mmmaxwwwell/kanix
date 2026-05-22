@@ -1,0 +1,10 @@
+{
+  "task_id": "T325",
+  "status": "complete",
+  "summary": "Confirmed T064's W-USER-1 test already includes explicit SC-012 hydration perf budget assertion (expect ≤2000ms with 500ms soft warning); no-op confirmation task.",
+  "commands_run": [],
+  "files_created": [],
+  "files_modified": ["specs/belt-editor/tasks.md"],
+  "screenshots": [],
+  "mcp_interactions": 1
+}
