@@ -1,0 +1,23 @@
+{
+  "task_id": "T257",
+  "status": "complete",
+  "summary": "Wired axe-core WCAG 2.1 AA scan into Playwright for all 6 editor routes (4 loadout presets + belt-editor + belt-editor/new) with CI gate in test.yml",
+  "commands_run": [
+    {"command": "cd site && npm run build", "exit_code": 0},
+    {"command": "cd site && npx playwright test --list tests/e2e/a11y.spec.ts", "exit_code": 0},
+    {"command": "cd site && npm test", "exit_code": 0}
+  ],
+  "files_created": [
+    "site/tests/e2e/a11y.spec.ts",
+    "site/scripts/run-a11y.sh",
+    "specs/belt-editor/claims/completion-T257.json"
+  ],
+  "files_modified": [
+    "site/package.json",
+    ".github/workflows/test.yml",
+    "specs/belt-editor/tasks.md",
+    "specs/belt-editor/learnings.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 2
+}

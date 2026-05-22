@@ -243,3 +243,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **Focus order via DOM order**: FR-756 requires palette → plate → actions. Moving UndoRedoToolbar from the header to after the editor layout fixes tab order without needing tabIndex hacks.
 - **aria-live announcements need `aria-atomic="true"`**: Without it, screen readers may only announce the diff between old and new text, which produces confusing partial reads for placement announcements.
+
+## T059 — SC-009 axe-core scan (W-DEV-5)
+
+- **`@axe-core/playwright` already in devDependencies**: The package was pre-installed; only the test file and CI wiring were needed.
+- **`test:a11y` wrapper script pattern**: Mirrors `run-e2e.sh` — checks Astro server availability before running Playwright. This avoids hard failures when running `npm run test:a11y` without a server (graceful skip instead).
