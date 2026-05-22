@@ -11,6 +11,10 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - `types.ts` already defines `AttachmentCategory` with the same values as what's needed in `attachments.ts`. Both coexist as structurally identical types in different modules; future tasks should reconcile them (import from one source).
 - `loadouts.ts` is a GENERATED file (from `loadouts.md`) — adding local type aliases (`type Module = Attachment`) is cleaner than rewriting all internal references, since the next regeneration would overwrite deep changes anyway.
 
+## T014 — Create belt-clips.ts registry
+
+- Belt clip SCAD naming convention is `belt_clip_<grid>_<beltWidth>mm` per data-model.md line 495, unlike plates which use `kanix_plate_<grid>_<beltHxT>`. Some on-disk SCAD files don't match this convention yet (e.g. `belt_clip_3x3_38mm.scad` for a 3x3 grid that should pair with 52mm belt, and `belt_clip_4x3_52x6.5.scad` with plate-style thickness suffix). The registry references the canonical naming; SCAD files may need renaming when the holes are actually extracted.
+
 ## T001 — Rectangularize kanix_plate
 
 - `kanix_plate` already accepted `plate_w` + `plate_h` as separate params (no `plate_size`); the assert mentioned in the task description did not exist. All 6 non-square fixtures were already wired to `kanix_plate_from_presets` and rendered full hinged clips. Only stale documentation (comments, scad/CLAUDE.md Op 1 status) needed updating.

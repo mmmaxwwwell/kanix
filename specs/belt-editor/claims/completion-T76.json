@@ -1,0 +1,12 @@
+{
+  "task_id": "T76",
+  "status": "complete",
+  "summary": "Created site/src/data/belt-clips.ts registry with 4 BeltClip entries (3x2_38, 4x2_38, 3x3_52, 4x3_52) using same loadHoles inlining pattern as plates.ts",
+  "commands_run": [
+    {"command": "cd site && npm run build", "exit_code": 0}
+  ],
+  "files_created": ["site/src/data/belt-clips.ts"],
+  "files_modified": ["specs/belt-editor/tasks.md"],
+  "screenshots": [],
+  "mcp_interactions": 2
+}

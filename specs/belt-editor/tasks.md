@@ -73,7 +73,7 @@ Migrate `modules.ts` → `attachments.ts` and `loadouts.ts` → emits Belt recor
 - [x] **T013** Create `site/src/data/plates.ts` registry per FR-104, FR-154, FR-904. One entry per editor-supported plate grid × thickness: `3x2_38x5.3`, `4x2_38x5.3`, `3x3_52x6.5`, `3x3_52x12`, `4x3_52x6.5`, `4x3_52x12`. Each entry references its SCAD file and STL file; the `holes` and `beltMountHoles` arrays are inlined at build time from `<model>.holes.json` via a small build helper (`site/src/lib/build/load-holes.ts`). Deprecated `2x2`, `2x3` grids per FR-904 are explicitly NOT registered (SCAD files remain on disk but no editor reference).
   - Done when: `plates.ts` exports a `plates: Plate[]` with 6 entries; `tsc --noEmit` passes; `npm run build` produces correct inlined holes arrays.
 
-- [ ] **T014** [P] Create `site/src/data/belt-clips.ts` registry per FR-105, FR-154. One entry per editor-supported belt-clip grid: `3x2_38`, `4x2_38`, `3x3_52`, `4x3_52`. Same inlining pattern as T013.
+- [x] **T014** [P] Create `site/src/data/belt-clips.ts` registry per FR-105, FR-154. One entry per editor-supported belt-clip grid: `3x2_38`, `4x2_38`, `3x3_52`, `4x3_52`. Same inlining pattern as T013.
   - Done when: `belt-clips.ts` exports `beltClips: BeltClip[]` with 4 entries; `npm run build` succeeds.
 
 - [ ] **T015** Implement legacy Loadout → Belt migrator per FR-900, FR-902. Create `site/scripts/regen-loadouts.mjs` that reads `loadouts.md` (the authoring source) and the existing `loadouts.ts`, and emits a new `loadouts.ts` that exports `belts: Belt[]`. Apply the field mapping in FR-902 exactly. Synthesize Module IDs as `mod-<beltSlug>-<index>`.
