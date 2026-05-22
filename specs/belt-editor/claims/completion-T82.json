@@ -1,0 +1,20 @@
+{
+  "task_id": "T82",
+  "status": "complete",
+  "summary": "Created valibot runtime schemas (schemas.ts) and 51 Vitest unit tests covering every validation rule from data-model.md's Validation rules table",
+  "commands_run": [
+    {"command": "npm install valibot", "exit_code": 0},
+    {"command": "npm run test:unit", "exit_code": 0}
+  ],
+  "files_created": [
+    "site/src/lib/editor/schemas.ts",
+    "site/test/unit/types.test.ts"
+  ],
+  "files_modified": [
+    "site/package.json",
+    "site/package-lock.json",
+    "specs/belt-editor/tasks.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 1
+}

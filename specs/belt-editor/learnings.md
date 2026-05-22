@@ -75,3 +75,7 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - Root `.gitignore` has a bare `build/` pattern (for Flutter) that matches `site/src/lib/build/`. Named the build-helper directory `build-helpers` to avoid the conflict.
 - Current `.holes.json` files only have `bolt_*` anchors (no `belt_*`). The `loadHoles()` helper splits by prefix but `beltMountHoles` will be empty until SCAD sources add belt mount anchors.
 
+## T016 — Vitest unit tests for types/schemas
+
+- `valibot` v1 `pipe()` + `check()` is the right pattern for custom invariants on objects (e.g. `attachments.length >= 1`). The `variant()` function handles discriminated unions like `Mount` and `Slot` cleanly.
+- Site's `vitest.config.ts` expects tests in `test/unit/` and `test/integration/` directories, not alongside source files.

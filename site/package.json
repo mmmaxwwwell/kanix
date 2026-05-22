@@ -24,7 +24,8 @@
     "@tailwindcss/vite": "^4.2.1",
     "astro": "^6.1.6",
     "tailwindcss": "^4.2.1",
-    "three": "^0.172.0"
+    "three": "^0.172.0",
+    "valibot": "^1.4.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.3",

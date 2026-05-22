@@ -79,7 +79,7 @@ Migrate `modules.ts` → `attachments.ts` and `loadouts.ts` → emits Belt recor
 - [x] **T015** Implement legacy Loadout → Belt migrator per FR-900, FR-902. Create `site/scripts/regen-loadouts.mjs` that reads `loadouts.md` (the authoring source) and the existing `loadouts.ts`, and emits a new `loadouts.ts` that exports `belts: Belt[]`. Apply the field mapping in FR-902 exactly. Synthesize Module IDs as `mod-<beltSlug>-<index>`.
   - Done when: running `node site/scripts/regen-loadouts.mjs` produces a new `loadouts.ts` where every existing Loadout entry has an equivalent Belt; `tsc --noEmit` passes; `npm run build` succeeds; existing loadout pages render visually equivalent content (manual smoke test).
 
-- [ ] **T016** [P] [SC-001] Vitest unit tests for types module: schema invariants per data-model.md (e.g. Module.attachments.length >= 1 enforced via valibot at runtime).
+- [x] **T016** [P] [SC-001] Vitest unit tests for types module: schema invariants per data-model.md (e.g. Module.attachments.length >= 1 enforced via valibot at runtime).
   - Done when: `npm run test:unit` passes with tests for every invariant in data-model.md's "Validation rules" table.
 
 - [ ] **T017** [SC-011] Vitest integration test: load the pre-migration `loadouts.ts` snapshot (committed to `test/fixtures/legacy-loadouts-golden.json`), run the migrator, assert every entry becomes an equivalent Belt (same modules at same angles, same variants, same groups).
