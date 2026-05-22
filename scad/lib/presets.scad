@@ -145,44 +145,6 @@ kanix_belt_52x12 = [
 ];
 
 // ============================================================================
-// Legacy combined presets — DEPRECATED, do not use in new code
-// ============================================================================
-// These flatten a grid + belt into one bundle so existing accessory files
-// (clicker_holder_*.scad, wuben-c3-holster.scad, etc.) keep rendering until
-// they're migrated to take just a grid preset. New accessories should take
-// kanix_grid_* directly; new plates use kanix_grid_* + kanix_belt_*.
-
-kanix_preset_38x4 = [
-    ["name",            "38x4"],
-    ["plate_size",      38],
-    ["plate_thickness", 4],
-    ["belt_thickness",  4],
-    ["belt_height",     51],
-    ["hole_cols",       2],
-    ["hole_rows",       2],
-    ["hole_spacing",    kanix_hole_spacing],
-    ["plate_w",         38],
-    ["plate_h",         38],
-    ["pilot_hole_d",    kanix_screw_d],
-    ["screw_length",    3]
-];
-
-kanix_preset_52x65 = [
-    ["name",            "52x6_5"],
-    ["plate_size",      52],
-    ["plate_thickness", 5.5],
-    ["belt_thickness",  6.5],
-    ["belt_height",     51],
-    ["hole_cols",       3],
-    ["hole_rows",       3],
-    ["hole_spacing",    kanix_hole_spacing],
-    ["plate_w",         52],
-    ["plate_h",         52],
-    ["pilot_hole_d",    kanix_screw_d],
-    ["screw_length",    5]
-];
-
-// ============================================================================
 // Accessor
 // ============================================================================
 // Look up a field by key. Errors loudly (undef) if the key is absent so a

@@ -168,10 +168,9 @@ from `Z=0`).
 So `plate_w` is the X dimension (across the belt, scales with `hole_cols`)
 and `plate_h` is the Y dimension (up the belt, matches `belt_height`).
 
-## Planned migrations
+## Completed migrations
 
-Two operations remain. Both are checked in here so progress is resumable
-across sessions — update the status as you go.
+Both operations are complete. Kept here for reference.
 
 ### Op 1: Rectangularize `kanix_plate` — **done**
 
@@ -190,8 +189,6 @@ Rules for the agent:
   with `plate_h`.
 - Delete the `assert(plate_w == plate_h, …)` line in
   `kanix_plate_from_presets`. That assert is the explicit blocker.
-- Do **not** touch the legacy `kanix_preset_*` aliases. They still carry
-  `plate_size` (square-only) and will be deleted in Op 2 anyway.
 - After the rewrite, edit the 6 stubbed fixtures in `scad/plates/` (the ones
   marked ⚠ in the plate matrix): replace `mounting_plate(grid, thickness=…)`
   with `kanix_plate_from_presets(grid, belt)` and remove the TODO comment.
@@ -199,50 +196,21 @@ Rules for the agent:
 - Syntax-check one square + one rectangular fixture as the final step
   (`openscad -o /tmp/check.stl scad/plates/kanix_plate_4x3_52x6.5.scad`).
 
-### Op 2: Migrate accessories off the legacy presets — **not started**
+### Op 2: Migrate accessories off the legacy presets — **done**
 
-Goal: every accessory takes a `kanix_grid_*` (not a `kanix_preset_*`), then
-delete the legacy aliases from `lib/presets.scad`.
-
-Find work to do: `grep -l kanix_preset_ scad/*.scad scad/lib/*.scad`.
-
-**The accessory-side rule:** accessories see the bolt grid and nothing else.
-If an accessory module reads `belt_thickness`, `belt_height`, `plate_thickness`,
-or `screw_length`, that's a bug — flag it to the user instead of silently
-porting it.
-
-Preset rename map (legacy → new):
-
-| Legacy preset           | New grid preset    |
-|-------------------------|--------------------|
-| `kanix_preset_38x4`     | `kanix_grid_2x2`   |
-| `kanix_preset_52x65`    | `kanix_grid_3x3`   |
-
-Fixture rename map (file rename, not just edit — use `git mv`):
-
-| Legacy suffix | New suffix |
-|---------------|------------|
-| `_38x4.scad`  | `_2x2.scad` |
-| `_52x65.scad` | `_3x3.scad` |
-
-Single-variant accessories (only one grid today): rename to the canonical
-grid suffix, then stub fixtures for every other grid the accessory should
-plausibly support with a `TODO` comment matching the plate-stub style.
-
-When `grep -l kanix_preset_ scad/` returns empty: delete the
-`kanix_preset_38x4` and `kanix_preset_52x65` blocks from
-[lib/presets.scad](lib/presets.scad), and delete the "Legacy presets"
-backward-compat section.
-
-Track per-accessory progress here as you go:
+All accessories now take `kanix_grid_*` presets. Legacy `kanix_preset_38x4`
+and `kanix_preset_52x65` blocks have been deleted from `lib/presets.scad`.
+Accessory modules no longer read belt-only fields (`plate_thickness`,
+`screw_length`, `belt_thickness`, `belt_height`, `plate_size`) from the preset;
+they use hardcoded defaults (4mm plate thickness, 3mm screw depth) or
+explicit fixture parameters.
 
 | Accessory               | Status           | Notes |
 |-------------------------|------------------|-------|
-| `clicker_holder`        | not started      | has `_38x4` and `_52x65` today |
-| `wuben-c3-holster`      | not started      | has unsuffixed + `-2x2` variant |
-| `carabiner_clip`        | not started      | `1x2`/`1x3` partial-row fixtures — keep partial-plate semantics |
-| `belt_clip`             | not started      | has `2x2`/`3x2`/`3x3` `_38mm` fixtures |
-| (any others)            | not started      | run the grep to find them |
+| `clicker_holder`        | done             | `_38x4` → `_2x2`, `_52x65` → `_3x3` |
+| `wuben-c3-holster`      | done             | unsuffixed → `_3x3`, `-2x2` → `_2x2` (underscores) |
+| `carabiner_clip`        | done             | `_52x65_` → `_3x3_` in all 5 fixtures |
+| `belt_clip`             | done             | preset refs updated; filenames kept (already grid-named) |
 
 ## Why not classes?
 

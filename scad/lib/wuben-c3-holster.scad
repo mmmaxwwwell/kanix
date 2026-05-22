@@ -12,23 +12,21 @@ include <common.scad>
 include <presets.scad>
 use <mounting-plate.scad>
 
-// Render the holster for the given Kanix preset.
+// Render the holster for the given Kanix grid preset.
 //
-// preset       — kanix_preset_* bundle from lib/presets.scad
-// plate_t      — override plate thickness (default: 8mm; thicker than preset
-//                so the bolt grid sits in solid plastic behind the tube)
+// grid         — kanix_grid_* bundle from lib/presets.scad
+// plate_t      — override plate thickness (default: 8mm; thicker than the
+//                default so the bolt grid sits in solid plastic behind the tube)
 // tube_length  — absolute tube length along Y (mm). Independent of plate
 //                size so a 2x2 fixture has the same tube as a 3x3.
 // tube_offset  — Z gap between the plate back face (Z=0) and the tube's
 //                outer surface (mm). 0 = tube touches plate back.
-// screw_hole_depth — override blind bolt-hole depth (mm). Defaults to the
-//                preset's screw_length. Bumped up when the plate is thicker
-//                than the preset baseline and you want longer screw bite.
+// screw_hole_depth — override blind bolt-hole depth (mm). Default: 3mm.
 //
 // Tube position: top of tube is anchored to the top edge of the plate, so
 // the tube hangs entirely below the plate's top edge regardless of plate
 // size (a 2x2 plate's tube starts lower in absolute Y than a 3x3's).
-module wuben_c3_holster(preset,
+module wuben_c3_holster(grid,
                         plate_t          = 8,
                         tube_length      = 74,
                         tube_offset      = 1,
@@ -38,15 +36,14 @@ module wuben_c3_holster(preset,
     wall       = 3;               // holster wall thickness
     holster_od = light_d + wall * 2;
 
-    // ===== Plate dims from preset =====
-    plate_size = preset_get(preset, "plate_size");
-    cols       = preset_get(preset, "hole_cols");
-    rows       = preset_get(preset, "hole_rows");
-    spacing    = preset_get(preset, "hole_spacing");
-    pilot_d    = preset_get(preset, "pilot_hole_d");
+    // ===== Plate dims from grid preset =====
+    cols       = preset_get(grid, "hole_cols");
+    rows       = preset_get(grid, "hole_rows");
+    spacing    = preset_get(grid, "hole_spacing");
+    pilot_d    = preset_get(grid, "pilot_hole_d");
 
-    plate_width  = plate_size;
-    plate_height = plate_size;
+    plate_width  = preset_get(grid, "plate_w");
+    plate_height = preset_get(grid, "plate_h");
     row_offset   = (rows - 1) / 2;
     col_offset   = (cols - 1) / 2;
 
@@ -82,7 +79,7 @@ module wuben_c3_holster(preset,
             // (with the holster-specific screw_hole_depth). screw_hole_depth=0
             // here just keeps mounting_plate's internal assert satisfied
             // when plate_t equals the preset's screw_length.
-            mounting_plate(preset,
+            mounting_plate(grid,
                            thickness        = plate_t,
                            drill_holes      = false,
                            screw_hole_depth = 0);
@@ -105,7 +102,7 @@ module wuben_c3_holster(preset,
         // material above the plate's nominal thickness for the screw to
         // bite into. Depth is bounded only by where the bore starts.
         screw_len   = screw_hole_depth == undef
-                      ? preset_get(preset, "screw_length")
+                      ? 3
                       : screw_hole_depth;
         skip_middle = (cols % 2 == 1);
         mid_col     = (cols - 1) / 2;

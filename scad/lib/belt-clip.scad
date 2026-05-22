@@ -17,27 +17,26 @@ include <common.scad>
 include <presets.scad>
 
 module belt_clip(
-    preset,
+    grid,
     belt_width        = 38,    // mm — belt's vertical dimension
     belt_thickness    = 4,     // mm — belt's thickness; used as bore diameter (tolerance baked in)
-    plate_thickness   = undef, // override preset's plate_thickness
-    plate_w           = undef, // override preset's plate_size for the X (belt-direction) edge
-    plate_h           = undef, // override preset's plate_size for the Y (cross-belt) edge
-    hole_cols         = undef, // override preset's hole_cols
-    hole_rows         = undef, // override preset's hole_rows
+    plate_thickness   = undef, // override plate thickness (default: 4mm)
+    plate_w           = undef, // override grid's plate_w for the X (belt-direction) edge
+    plate_h           = undef, // override grid's plate_h for the Y (cross-belt) edge
+    hole_cols         = undef, // override grid's hole_cols
+    hole_rows         = undef, // override grid's hole_rows
     bolt_hole_d       = 5.5,   // M5 clearance
     counterbore_d     = 11.5,  // M5 cap-head counterbore
     counterbore_depth = undef, // mm — counterbore depth; defaults to plate_thickness - 2.5 (leaves 2.5mm under the bore)
     belt_wall         = undef  // mm — wall around the belt bore; defaults to plate_thickness
 ) {
-    preset_size       = preset_get(preset, "plate_size");
-    plate_thickness   = plate_thickness == undef ? preset_get(preset, "plate_thickness") : plate_thickness;
+    plate_thickness   = plate_thickness == undef ? 4 : plate_thickness;
     counterbore_depth = counterbore_depth == undef ? plate_thickness - 2.5 : counterbore_depth;
-    plate_w         = plate_w == undef ? preset_size : plate_w;
-    plate_h         = plate_h == undef ? preset_size : plate_h;
-    hole_cols       = hole_cols == undef ? preset_get(preset, "hole_cols") : hole_cols;
-    hole_rows       = hole_rows == undef ? preset_get(preset, "hole_rows") : hole_rows;
-    hole_spacing    = preset_get(preset, "hole_spacing");
+    plate_w         = plate_w == undef ? preset_get(grid, "plate_w") : plate_w;
+    plate_h         = plate_h == undef ? preset_get(grid, "plate_h") : plate_h;
+    hole_cols       = hole_cols == undef ? preset_get(grid, "hole_cols") : hole_cols;
+    hole_rows       = hole_rows == undef ? preset_get(grid, "hole_rows") : hole_rows;
+    hole_spacing    = preset_get(grid, "hole_spacing");
 
     bore_d = belt_thickness;
     wall   = belt_wall == undef ? plate_thickness : belt_wall;

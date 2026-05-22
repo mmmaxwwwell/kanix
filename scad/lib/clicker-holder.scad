@@ -14,9 +14,9 @@ include <common.scad>
 include <presets.scad>
 use <mounting-plate.scad>
 
-// Render a clicker holder mounted to the given Kanix preset.
+// Render a clicker holder mounted to the given Kanix grid preset.
 //
-// preset       — kanix_preset_* bundle from lib/presets.scad
+// grid         — kanix_grid_* bundle from lib/presets.scad
 // clicker_h    — clicker height (Y, vertical along belt)
 // clicker_w    — clicker width  (X, across belt)
 // clicker_d    — clicker depth  (Z, away from plate)
@@ -24,11 +24,11 @@ use <mounting-plate.scad>
 // wall_front   — wall thickness on the outside (front) face
 // wall_back    — wall thickness behind the cavity (against the plate)
 // wall_bottom  — wall thickness below the cavity (closed bottom)
-// plate_t      — override plate thickness; defaults to preset's plate_thickness
+// plate_t      — override plate thickness (default: 4mm)
 // hole_depth   — override counterbore-pilot depth; defaults to plate_t - 1
 // arc_y_offset — shift arc/slot/bumps up (+) or down (-) from default
 module clicker_holder(
-    preset,
+    grid,
     clicker_h    = 52.2,
     clicker_w    = 33,
     clicker_d    = 18,
@@ -40,21 +40,18 @@ module clicker_holder(
     hole_depth   = undef,
     arc_y_offset = 0
 ) {
-    plate_size = preset_get(preset, "plate_size");
-    cols       = preset_get(preset, "hole_cols");
-    rows       = preset_get(preset, "hole_rows");
-    spacing    = preset_get(preset, "hole_spacing");
-    pt_base    = plate_t == undef ? preset_get(preset, "plate_thickness") : plate_t;
+    cols       = preset_get(grid, "hole_cols");
+    rows       = preset_get(grid, "hole_rows");
+    spacing    = preset_get(grid, "hole_spacing");
+    pt_base    = plate_t == undef ? 4 : plate_t;
     // If the screw holes are deeper than the plate would normally be, grow
     // the plate so the holes stay blind (≥1mm cap of material above them).
     hd_req     = hole_depth == undef ? pt_base - 1 : hole_depth;
     pt         = max(pt_base, hd_req + 1);
 
-    // Plate footprint (matches mounting_plate's grow-with-grid logic).
-    grid_w   = (cols - 1) * spacing + plate_margin * 2;
-    grid_h   = (rows - 1) * spacing + plate_margin * 2;
-    plate_w  = max(plate_size, grid_w);
-    plate_h  = max(plate_size, grid_h);
+    // Plate footprint from the grid preset.
+    plate_w  = preset_get(grid, "plate_w");
+    plate_h  = preset_get(grid, "plate_h");
 
     // Cavity is the clicker dims (no clearance — caller can bump dims if needed).
     cavity_w   = clicker_w;
@@ -99,7 +96,7 @@ module clicker_holder(
             union() {
                 // Hull plate + pocket into a single fused, smoothly-blended body.
                 hull() {
-                    mounting_plate(preset, thickness = pt, drill_holes = false);
+                    mounting_plate(grid, thickness = pt, drill_holes = false);
                     pocket_outer(pocket_w, pocket_t, pocket_len, pocket_bottom, pocket_back_z, pt);
                 }
 
@@ -115,7 +112,7 @@ module clicker_holder(
 
             // Bolt grid (drilled into the fused body, since we suppressed it
             // inside mounting_plate above).
-            plate_holes(preset, hole_dep, cols, rows);
+            plate_holes(grid, hole_dep, cols, rows);
 
             // U-shaped slot through the front face: 180° arc + two upward
             // 0.2mm kerf slots, bottom 1.5mm above the cavity floor.

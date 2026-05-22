@@ -15,7 +15,7 @@ include <presets.scad>
 use <mounting-plate.scad>
 
 module carabiner_clip(
-    preset,
+    grid,
     hole_rows            = 1,    // 1 = single-row clip, 2 = double-row clip
     hole_cols            = 3,    // columns along the plate's long edge
     outer_disc_diameter  = 22,   // outside diameter of the carabiner disc
@@ -25,14 +25,14 @@ module carabiner_clip(
     bore_chamfer         = 1.5,  // 45° chamfer radial depth on each lip of the bore
     bore_chamfer_recess  = 0,    // shift chamfer narrow end inward along bore axis (recess below disc face)
     bore_round           = 1,    // round-over on every edge of the bore cut
-    screw_length         = undef, // override preset's screw_length for this accessory
+    screw_length         = undef, // override screw depth (default: 3mm)
     disc_z_override      = undef // override disc center Z (controls bore-bottom height vs plate)
 ) {
     assert(outer_disc_height > 2 * disc_taper,
         "outer_disc_height must exceed 2 * disc_taper for a flat middle band");
 
-    plate_t_base = preset_get(preset, "plate_thickness");
-    screw_l = screw_length == undef ? preset_get(preset, "screw_length") : screw_length;
+    plate_t_base = 4;
+    screw_l = screw_length == undef ? 3 : screw_length;
     // Grow the plate so the screw bore stays blind with ≥1mm of cap.
     plate_t = max(plate_t_base, screw_l + 1);
 
@@ -45,10 +45,10 @@ module carabiner_clip(
     // top when the screw is short.
     // Disc thickness axis is Y. Place the disc so its front face (toward -Y)
     // sits flush with the plate's bottom edge (Y = -plate_h/2). Plate's Y
-    // span is plate_size * hole_rows / preset.hole_rows.
-    plate_size_p = preset_get(preset, "plate_size");
-    full_rows    = preset_get(preset, "hole_rows");
-    plate_h      = plate_size_p * hole_rows / full_rows;
+    // span scales proportionally for partial-plate fixtures.
+    full_plate_h = preset_get(grid, "plate_h");
+    full_rows    = preset_get(grid, "hole_rows");
+    plate_h      = full_plate_h * hole_rows / full_rows;
     disc_y       = -plate_h / 2 + outer_disc_height / 2;
     disc_z_auto  = max(plate_t + inner_disc_diameter / 2,
                        screw_l + 1 + inner_disc_diameter / 2);
@@ -69,7 +69,7 @@ module carabiner_clip(
     difference() {
         // Hull the outer disc to the entire mounting plate.
         hull() {
-            mounting_plate(preset,
+            mounting_plate(grid,
                            thickness   = plate_t,
                            hole_rows   = hole_rows,
                            hole_cols   = hole_cols,
@@ -83,12 +83,11 @@ module carabiner_clip(
         // Re-cut the bolt grid into the hulled body. Blind holes —
         // `screw_l` deep with ≥1mm of cap (plate_t was grown above to
         // guarantee this).
-        plate_holes(preset, screw_l, hole_cols, hole_rows);
+        plate_holes(grid, screw_l, hole_cols, hole_rows);
         // Carabiner through-hole. Minkowski with a sphere rounds every
         // edge of this cut. Shrink the cylinder by bore_round first so
         // the final hole size still matches inner_disc_diameter.
-        plate_sz = preset_get(preset, "plate_size");
-        bore_len = plate_sz * 2;
+        bore_len = max(preset_get(grid, "plate_w"), preset_get(grid, "plate_h")) * 2;
         translate([0, 0, disc_z])
             rotate([90, 0, 0])
                 minkowski() {

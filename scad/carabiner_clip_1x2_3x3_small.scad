@@ -2,7 +2,7 @@
 // Licensed under CC BY-NC-ND 4.0, https://creativecommons.org/licenses/by-nc-nd/4.0/
 // Free for personal use. Commercial use requires a separate license.
 //
-// Render fixture: 1x2 carabiner clip on the 52x6.5 preset.
+// Render fixture: 1x2 carabiner clip on the 3x3 grid.
 
 include <lib/presets.scad>
 use <lib/carabiner-clip.scad>
@@ -10,7 +10,7 @@ use <lib/carabiner-clip.scad>
 $fn = 64;
 
 rotate([90,0,0])
-carabiner_clip(kanix_preset_52x65,
+carabiner_clip(kanix_grid_3x3,
     hole_rows           = 1,    // 1 = single-row clip, 2 = double-row clip
     hole_cols           = 2,    // columns along the plate's long edge
     outer_disc_diameter = 32,   // outside diameter of the carabiner disc

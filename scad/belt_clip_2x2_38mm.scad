@@ -7,6 +7,6 @@ use <lib/belt-clip.scad>
 
 $fn = 64;
 
-belt_clip(kanix_preset_38x4,
+belt_clip(kanix_grid_2x2,
           belt_width     = 38,
           belt_thickness = 4);
