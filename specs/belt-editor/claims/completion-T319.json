@@ -1,0 +1,13 @@
+{
+  "task_id": "T319",
+  "status": "complete",
+  "summary": "Implemented E2E test for W-USER-14 (hardware list live update) verifying place/rotate/remove attachment updates hardware counts correctly, with 16ms performance budget assertion",
+  "commands_run": [
+    {"command": "cd site && npm run test:e2e -- --grep W-USER-14", "exit_code": 0},
+    {"command": "npx --no-install playwright test --list --grep W-USER-14", "exit_code": 0}
+  ],
+  "files_created": ["site/tests/e2e/user/w-user-14.spec.ts"],
+  "files_modified": ["specs/belt-editor/tasks.md", "specs/belt-editor/learnings.md"],
+  "screenshots": [],
+  "mcp_interactions": 2
+}

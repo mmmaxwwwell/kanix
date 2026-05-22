@@ -316,7 +316,7 @@ Each task implements the workflow exactly as scripted in workflows.md. Task desc
 - [x] **T076** [SC-009] Implement E2E for W-USER-13 (axe scan); covered by T059's `test:a11y` script. This task wires it into the workflow-tagged suite.
   - Done when: `npm run test:e2e -- --grep W-USER-13` runs the axe scan.
 
-- [ ] **T077** Implement E2E for W-USER-14 (hardware list live update).
+- [x] **T077** Implement E2E for W-USER-14 (hardware list live update).
   - Done when: Playwright test passes.
 
 - [ ] **T078** [SC-011] Implement E2E for W-USER-15 (migration golden snapshot).

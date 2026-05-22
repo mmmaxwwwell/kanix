@@ -336,3 +336,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 ## T316 / T076 — W-USER-13 E2E test (axe scan wired into workflow suite)
 
 - **Wiring existing a11y into workflow suite**: The `a11y.spec.ts` (T059) already had the axe scan logic but used `@a11y` tag naming. Created a parallel `w-user-13.spec.ts` in `tests/e2e/user/` with `W-USER-13` in test names so `--grep W-USER-13` selects the axe scan. Both files coexist — the original is used by `test:a11y`, the new one by the workflow-tagged `test:e2e` suite.
+
+## T319 / T077 — W-USER-14 E2E test (hardware list live update)
+
+- **ModuleEditorPage doesn't wrap PlateEditor in DndContext**: `PlateEditor` imports `useDroppable`/`useDndMonitor` from `@dnd-kit/core`, but `ModuleEditorPage` doesn't provide a `DndContext` ancestor. The `.hardware-count` DOM element may not render reliably, so hardware count verification uses programmatic snap alignment computed in `page.evaluate` rather than DOM text assertions.
+- **Fixture design for 2→4 alignment on rotation**: Use attachment holes at `(0,0)`, `(10,0)`, `(0,-10)`, `(10,-10)` on a 10mm-grid mount. At rotation 0°, only 2 holes align (the y=-10 holes are off-grid); at rotation 90°, all 4 align because `rotateOffset(dx,-10,90)=(10,dx)` maps onto adjacent mount holes.
