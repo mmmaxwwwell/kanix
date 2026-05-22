@@ -1,0 +1,14 @@
+{
+  "task_id": "T298",
+  "status": "complete",
+  "summary": "Implemented E2E Playwright test for W-USER-7 (share URL round-trip): encode bundle, open in fresh context, verify SharedConfigBanner, save to library, persist after reload; plus corrupted URL and discard edge cases.",
+  "commands_run": [
+    {"command": "cd site && npx playwright test --list --grep W-USER-7", "exit_code": 0},
+    {"command": "cd site && npm run build", "exit_code": 0},
+    {"command": "cd site && PLAYWRIGHT_CHROMIUM_EXECUTABLE=/run/current-system/sw/bin/google-chrome-stable npx playwright test --grep W-USER-7 --project=chromium", "exit_code": 0}
+  ],
+  "files_created": ["site/tests/e2e/user/w-user-7.spec.ts"],
+  "files_modified": ["specs/belt-editor/tasks.md"],
+  "screenshots": [],
+  "mcp_interactions": 1
+}

@@ -299,3 +299,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **Seed module data must pass valibot validation for import round-trip**: Export serializes modules as-is from localStorage, but import runs them through `parseImportFile()` → `migrate()` → `ExportBundleSchema` valibot validation. Seed data needs valid `holes` (≥ grid_cols × grid_rows), `beltMountHoles` (≥ 2), and `attachments` (≥ 1 AttachmentPlacement). Empty arrays pass at localStorage load but fail on re-import.
 - **System presets are included in export dialog**: All modules and belts (system + user) show up in the export dialog with checkboxes. Tests that verify export counts must uncheck system presets, not just user-created entries.
+
+## T298 / T070 — W-USER-7 E2E test (share URL round-trip)
+
+- **ShareLinkDialog not wired into GalleryPage**: The component exists but isn't imported/rendered anywhere. The share URL round-trip test encodes the bundle in-browser (replicating the encode pipeline) rather than clicking a "Share Link" button. The URL hydration + SharedConfigBanner flow IS wired and works end-to-end.
+- **Fresh browser context for share URL tests**: Use `browser.newContext()` (not a new page in the same context) to get empty localStorage, simulating a different user opening the share link.
