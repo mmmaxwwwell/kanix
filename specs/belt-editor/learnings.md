@@ -392,3 +392,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - **JS-disabled mode for stable VR screenshots**: `EditorIsland` hides `.belt-layout-panel` after hydration via `display: none`. Disabling JavaScript (`javaScriptEnabled: false` on `browser.newContext()`) keeps the static SSG content visible and eliminates all hydration timing variance, producing perfectly stable screenshots.
 - **Element screenshots unstable for tall pages**: Playwright's `toHaveScreenshot` on a tall `main` element times out on the "waiting for element to be stable" check (pro page). Viewport-level `page.toHaveScreenshot()` is faster and stable because the viewport size is fixed.
 - **h1 hidden below fixed nav**: The loadout pages have a `position: fixed` nav bar. The `h1` is in the DOM but not "visible" in Playwright's sense because it's behind the nav at viewport top. Use `state: "attached"` instead of `state: "visible"` for the readiness wait.
+
+## T367 / T091 — Final pre-PR CI gate run
+
+- **`IN_NIX_SHELL=1` for ci-local.sh**: When already inside a nix devshell (tools on PATH), `scripts/ci-local.sh` still tries to re-exec under `nix develop` unless `IN_NIX_SHELL` or `CI_LOCAL_INSIDE_NIX` is set. Export `IN_NIX_SHELL=1` to skip the re-exec.
+- **E2E skipped in pre-pr when Astro not running**: `npm run test:e2e` gracefully skips with "E2E skipped: Astro not running on http://127.0.0.1:4321" — this is expected for offline CI gates.

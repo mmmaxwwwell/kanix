@@ -1,0 +1,13 @@
+{
+  "task_id": "T367",
+  "status": "complete",
+  "summary": "All CI gates pass: npm run pre-pr exits 0, scripts/ci-local.sh --fast passes all 3 jobs (api, scad, site). No fixes needed.",
+  "commands_run": [
+    {"command": "cd site && npm run pre-pr", "exit_code": 0},
+    {"command": "IN_NIX_SHELL=1 scripts/ci-local.sh --fast", "exit_code": 0}
+  ],
+  "files_created": [],
+  "files_modified": ["specs/belt-editor/tasks.md"],
+  "screenshots": [],
+  "mcp_interactions": 1
+}
