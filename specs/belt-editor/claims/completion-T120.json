@@ -1,0 +1,19 @@
+{
+  "task_id": "T120",
+  "status": "complete",
+  "summary": "Implemented EditorStore class with Preact signals, action dispatching, undo/redo, debounced autosave, manual save, bundled preset loading (FR-502), localStorage precedence (FR-503), and 23 integration tests",
+  "commands_run": [
+    {"command": "cd /home/max/git/kanix/site && npx vitest run test/integration/store.test.ts", "exit_code": 0},
+    {"command": "cd /home/max/git/kanix/site && npx vitest run", "exit_code": 0}
+  ],
+  "files_created": [
+    "site/src/lib/editor/store.ts",
+    "site/test/integration/store.test.ts"
+  ],
+  "files_modified": [
+    "specs/belt-editor/tasks.md",
+    "specs/belt-editor/learnings.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 2
+}

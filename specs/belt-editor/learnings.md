@@ -118,3 +118,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 ## T117 — persistence.ts (KV wrapper)
 
 - Vitest runs with jsdom environment by default in this project, so `localStorage` is available. The mock storage still needed for simulating quota errors and disabled storage.
+
+## T120 — EditorStore (store.ts)
+
+- Preact `computed()` signals don't react to mutations of plain arrays/objects — to track undo/redo stack lengths reactively, use dedicated `Signal<number>` counters updated on every push/pop rather than trying to close over `array.length`.
+- `loadouts.ts` exports both `belts` (Belt[]) and `beltModules` (Module[]) in its generated section — these are the system presets that EditorStore uses directly. No need to re-derive modules from belt slots.
