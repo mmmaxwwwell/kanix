@@ -1,5 +1,7 @@
 import { useMemo } from 'preact/hooks';
+import { useSignal } from '@preact/signals';
 import type { Plate, BeltClip } from '../../lib/editor/types';
+import type { Action } from '../../lib/editor/actions';
 import { EditorStore } from '../../lib/editor/store';
 import { useUrlHydration } from '../../lib/share/url-hydration';
 import Gallery from './Gallery';
@@ -17,6 +19,9 @@ export interface GalleryPageProps {
  * Creates an EditorStore and wires Gallery callbacks to it.
  * Navigation to the module editor is via URL (belt-editor/new?moduleId=…).
  *
+ * When a belt is opened (via gallery card or "New Belt"), switches to the
+ * belt editor view (FR-400..FR-405) with module library and angle scale.
+ *
  * FR-603: If ?config= is present, decodes via decode.ts and shows
  * a prompt to save (NOT auto-saving).
  * FR-604: If decoding fails, shows a corruption banner with "Clear" action.
@@ -24,6 +29,67 @@ export interface GalleryPageProps {
 export default function GalleryPage({ plates, beltClips }: GalleryPageProps) {
   const store = useMemo(() => new EditorStore(), []);
   const { state: hydrationState, clearConfigParam } = useUrlHydration();
+
+  /** Slug of the belt currently open in the editor (null = gallery view). */
+  const activeBeltSlug = useSignal<string | null>(null);
+  /** Belt name being edited in the belt editor view. */
+  const beltName = useSignal('');
+  /** Toast message shown after save. */
+  const toast = useSignal<string | null>(null);
+  /** Lazily loaded BeltEditor component. */
+  const BeltEditorComponent = useSignal<typeof import('./BeltEditor').default | null>(null);
+  /** Render counter to force re-render after dispatch. */
+  const renderTick = useSignal(0);
+
+  // Check URL for ?belt= param on first render
+  if (activeBeltSlug.value === null) {
+    const url = new URL(window.location.href);
+    const slug = url.searchParams.get('belt');
+    if (slug && store.loadBelt(slug)) {
+      activeBeltSlug.value = slug;
+      beltName.value = store.state.value.belt.name;
+      if (!BeltEditorComponent.value) {
+        import('./BeltEditor').then((mod) => { BeltEditorComponent.value = mod.default; });
+      }
+    }
+  }
+
+  function openBeltEditor(slug: string) {
+    const url = new URL(window.location.href);
+    url.searchParams.set('belt', slug);
+    window.history.replaceState(null, '', url.toString());
+    store.loadBelt(slug);
+    activeBeltSlug.value = slug;
+    beltName.value = store.state.value.belt.name;
+    if (!BeltEditorComponent.value) {
+      import('./BeltEditor').then((mod) => { BeltEditorComponent.value = mod.default; });
+    }
+  }
+
+  function handleBackToGallery() {
+    const url = new URL(window.location.href);
+    url.searchParams.delete('belt');
+    window.history.replaceState(null, '', url.toString());
+    activeBeltSlug.value = null;
+  }
+
+  function handleSaveBelt() {
+    const currentBelt = store.state.value.belt;
+    if (currentBelt.name !== beltName.value) {
+      store.state.value = {
+        ...store.state.value,
+        belt: { ...currentBelt, name: beltName.value },
+      };
+    }
+    store.save();
+    toast.value = 'Belt saved';
+    setTimeout(() => { toast.value = null; }, 3000);
+  }
+
+  function handleDispatch(action: Action) {
+    store.dispatch(action);
+    renderTick.value += 1;
+  }
 
   function handleSaveSharedConfig() {
     if (hydrationState.status !== 'success') return;
@@ -39,6 +105,62 @@ export default function GalleryPage({ plates, beltClips }: GalleryPageProps) {
 
   function handleDiscardSharedConfig() {
     clearConfigParam();
+  }
+
+  // Belt editor view (FR-400..FR-405)
+  if (activeBeltSlug.value !== null) {
+    const Editor = BeltEditorComponent.value;
+    // Force read of renderTick to subscribe to dispatch updates
+    void renderTick.value;
+    const belt = store.state.value.belt;
+    const allModules = store.allModules.value;
+
+    return (
+      <div class="belt-editor-view" data-belt-editor-view>
+        <div class="belt-editor-view__header">
+          <button
+            type="button"
+            class="belt-editor-view__back"
+            onClick={handleBackToGallery}
+          >
+            Back to Gallery
+          </button>
+          <div class="belt-editor-view__name-field">
+            <label htmlFor="belt-name-input" class="sr-only">Belt name</label>
+            <input
+              id="belt-name-input"
+              type="text"
+              class="belt-editor-view__name-input"
+              value={beltName.value}
+              onInput={(e) => { beltName.value = (e.target as HTMLInputElement).value; }}
+              placeholder="Belt name"
+            />
+          </div>
+          <span class="belt-editor-view__width-badge">{belt.width}mm</span>
+          <button
+            type="button"
+            class="belt-editor-view__save"
+            onClick={handleSaveBelt}
+          >
+            Save Belt
+          </button>
+        </div>
+        {toast.value && (
+          <div class="belt-editor-view__toast" role="status">
+            {toast.value}
+          </div>
+        )}
+        {Editor ? (
+          <Editor
+            belt={belt}
+            modules={allModules}
+            dispatch={handleDispatch}
+          />
+        ) : (
+          <div class="belt-editor-view__loading">Loading editor…</div>
+        )}
+      </div>
+    );
   }
 
   return (
@@ -66,24 +188,17 @@ export default function GalleryPage({ plates, beltClips }: GalleryPageProps) {
         allModules={store.allModules}
         isSystemBelt={(slug) => store.isSystemBelt(slug)}
         isSystemModule={(id) => store.isSystemModule(id)}
-        onOpenBelt={(slug) => {
-          // Store the belt slug in the URL for refresh persistence
-          const url = new URL(window.location.href);
-          url.searchParams.set('belt', slug);
-          window.history.replaceState(null, '', url.toString());
-          store.loadBelt(slug);
-        }}
+        onOpenBelt={(slug) => openBeltEditor(slug)}
         onOpenModule={(moduleId) => {
-          // Navigate to the module editor page
           const base = import.meta.env.BASE_URL;
           window.location.href = `${base}belt-editor/new/?moduleId=${encodeURIComponent(moduleId)}`;
         }}
         onNewBelt={(belt) => {
           store.saveBelt(belt);
+          openBeltEditor(belt.slug);
         }}
         onNewModule={(module) => {
           store.saveModule(module);
-          // Navigate to edit the new module
           const base = import.meta.env.BASE_URL;
           window.location.href = `${base}belt-editor/new/?moduleId=${encodeURIComponent(module.id)}`;
         }}

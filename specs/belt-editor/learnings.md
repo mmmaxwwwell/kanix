@@ -289,3 +289,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **W-USER-3 workflow describes keyboard DnD (Space to grab/drop) that isn't implemented**: The actual Palette uses ArrowDown + Enter to select, not Space-to-grab. The loadout page has BeltEditor with slot buttons navigable via ArrowDown/ArrowUp and focusable via Tab. Tests cover actual keyboard behavior: Tab navigation, focus indicators, arrow key slot traversal, aria-live announcer, and no-focus-trap.
 - **Belt slot keyboard navigation uses `onFocus` + `data-slot-index` + programmatic `el?.focus()`**: ArrowDown/ArrowUp in `handleSlotKeyDown` computes the next slot index from angular order, then calls `document.querySelector('[data-slot-index="N"]')?.focus()`. The `onFocus` handler updates `focusedSlotIndex` signal which controls `--focused` CSS class and action button visibility.
+
+## T068 / T292 — W-USER-5 E2E test (compose Belt)
+
+- **GalleryPage had no belt editor view**: The gallery page only showed the Gallery component. When a belt was opened/created, `store.loadBelt()` was called but nothing rendered a BeltEditor. Added a conditional belt editor view to GalleryPage that shows when `activeBeltSlug` is set, with lazy-loaded BeltEditor, belt name input, Save Belt button, and Back to Gallery. This was a prerequisite for the E2E test.
+- **BeltEditor `modules` prop must be ALL available modules, not just belt-referenced ones**: `store.loadBelt()` only sets `state.modules` to modules referenced by existing slots. For the library panel to show draggable modules, pass `store.allModules.value` instead.
