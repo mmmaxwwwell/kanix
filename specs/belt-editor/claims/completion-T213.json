@@ -1,0 +1,12 @@
+{
+  "task_id": "T213",
+  "status": "complete",
+  "summary": "Added Vitest integration test for full export/import round-trip with 5 test cases: all-entry round-trip, selective export, selective import checkboxes, schemaVersion preservation, and conflict detection.",
+  "commands_run": [
+    {"command": "cd site && npx vitest run test/integration/export-import-round-trip.test.ts", "exit_code": 0}
+  ],
+  "files_created": ["site/test/integration/export-import-round-trip.test.ts"],
+  "files_modified": ["specs/belt-editor/tasks.md"],
+  "screenshots": [],
+  "mcp_interactions": 2
+}

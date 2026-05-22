@@ -210,10 +210,10 @@ Pure TypeScript: snap math, hardware list, print list, BOM, action algebra, pers
 - [x] **T048** [US-6] Implement URL hydration [consumes: IC-004]: on page load, if `?config=` present, decode via decode.ts; render in editor with prompt to save per FR-603. Corruption: banner + "Clear" action per FR-604.
   - Done when: integration test: load page with `?config=<known-good>`, assert state matches; load with bit-flipped, assert corruption banner.
 
-- [ ] **T049** [SC-005] [P] Vitest integration: full export → import round-trip. Save 2 Modules + 1 Belt → export with all checked → clear → import → assert deep-equal restoration. Then export with selective checkboxes → import → assert only selected entries restore.
+- [x] **T049** [SC-005] [P] Vitest integration: full export → import round-trip. Save 2 Modules + 1 Belt → export with all checked → clear → import → assert deep-equal restoration. Then export with selective checkboxes → import → assert only selected entries restore.
   - Done when: test passes.
 
-- [ ] **T050** [SC-006] [P] Vitest integration: share URL round-trip. Encode a Belt → URL string → decode → assert deep-equal. Tampered URL → throws EncodingError. Oversized payload → encode refuses.
+- [x] **T050** [SC-006] [P] Vitest integration: share URL round-trip. Encode a Belt → URL string → decode → assert deep-equal. Tampered URL → throws EncodingError. Oversized payload → encode refuses.
   - Done when: test passes.
 
 **Phase 8 checkpoint**: Bundle import/export works; share URLs work. US-5, US-6, SC-005, SC-006 complete.
