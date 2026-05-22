@@ -135,7 +135,7 @@ Pure TypeScript: snap math, hardware list, print list, BOM, action algebra, pers
 
 ## Phase 5: Palette + Plate Editor UI (US-3, FR-300, FR-330, FR-350 series)
 
-- [ ] **T030** [US-3, US-2] Implement `site/src/components/editor/Palette.tsx` per FR-300, FR-301, FR-751. ARIA `role="listbox"` of `role="option"` children (FR-751); options grouped by category (FR-301). Searchable filter input. Each AttachmentVariant is its own option (FR-300). Uses `useSignal` for filter state.
+- [x] **T030** [US-3, US-2] Implement `site/src/components/editor/Palette.tsx` per FR-300, FR-301, FR-751. ARIA `role="listbox"` of `role="option"` children (FR-751); options grouped by category (FR-301). Searchable filter input. Each AttachmentVariant is its own option (FR-300). Uses `useSignal` for filter state.
   - Done when: unit tests pass: rendering with empty/full attachment set; keyboard navigation between options (Tab/arrow keys); filter input narrows visible options.
 
 - [ ] **T031** [US-3] Implement `site/src/components/editor/PlateEditor.tsx` per FR-302, FR-303, FR-304, FR-305, FR-350, FR-351, FR-352, FR-752. Renders a Mount's grid as ARIA `role="grid"` with `role="gridcell"` cells (FR-752). Shows bolt-hole circles per Mount hole (FR-350). Wires dnd-kit `useDroppable` per cell with sensors for mouse (FR-302), touch with 400ms long-press (FR-303), and keyboard (FR-304). Hit targets are ≥44×44 CSS pixels (FR-305). On drag-over, computes live alignment preview (green/red dots per FR-251, FR-351). On drop, dispatches `placeAttachment` action; placement is added to `Module.attachments[]` with declared rotation (FR-352).
