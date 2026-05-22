@@ -8,9 +8,7 @@ include <common.scad>
 include <presets.scad>
 
 // Preset-driven entry point. Plates in scad/plates/ call this.
-// Only handles square grids today (2x2, 3x3); rectangular grids (3x2, 4x2,
-// 4x3) will fail the assert below until kanix_plate is reworked to support
-// non-square plates.
+// Supports all grid × belt combinations (square and rectangular).
 module kanix_plate_from_presets(grid, belt, view = "open") {
     // plate_w is derived from the bolt grid (kanix_grid_plate_w in common.scad).
     // plate_h is the belt height. Both are owned by the plate module here, not

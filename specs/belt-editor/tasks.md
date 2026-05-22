@@ -18,7 +18,7 @@
 
 These BLOCK all editor work. The editor can't render correct geometry until plate fixtures are real (not stubs) and BOSL2 anchors exist on every model.
 
-- [ ] **T001** Rectangularize `kanix_plate` per PREREQ-1 / scad/CLAUDE.md Op 1. Modify `scad/lib/kanix-plate.scad` to accept `plate_w` + `plate_h` instead of `plate_size`. Update the 6 stubbed fixtures in `scad/plates/` to call `kanix_plate_from_presets(grid, belt)`. Delete `assert(plate_w == plate_h, …)`.
+- [x] **T001** Rectangularize `kanix_plate` per PREREQ-1 / scad/CLAUDE.md Op 1. Modify `scad/lib/kanix-plate.scad` to accept `plate_w` + `plate_h` instead of `plate_size`. Update the 6 stubbed fixtures in `scad/plates/` to call `kanix_plate_from_presets(grid, belt)`. Delete `assert(plate_w == plate_h, …)`.
   - Done when: `openscad -o /tmp/check.stl scad/plates/kanix_plate_4x3_52x12.scad` succeeds and the output STL is a full hinged clip (not a placeholder); same for `3x2_38x5.3`, `4x2_38x5.3`, `2x3_52x6.5`, `2x3_52x12`, `4x3_52x6.5`. `scad/CLAUDE.md` plate matrix tables have ✓ for all 6 entries (no ⚠).
 
 - [ ] **T002** Migrate accessories off legacy presets per PREREQ-2 / scad/CLAUDE.md Op 2. For each accessory (`clicker_holder`, `wuben-c3-holster`, `carabiner_clip`, `belt_clip`, others surfaced by `grep -l kanix_preset_ scad/`): rename the accessory's primary module to take `kanix_grid_*`, rename render fixtures (use `git mv`) per the suffix map in scad/CLAUDE.md. When all done, delete `kanix_preset_38x4` and `kanix_preset_52x65` blocks from `scad/lib/presets.scad`.

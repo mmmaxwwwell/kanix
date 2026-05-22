@@ -1,0 +1,18 @@
+{
+  "task_id": "T21",
+  "status": "complete",
+  "summary": "Rectangularize kanix_plate was already done — code already uses plate_w/plate_h, no assert blocking non-square, all 6 non-square fixtures already call kanix_plate_from_presets and render full hinged clips. Updated stale docs (scad/CLAUDE.md Op 1 status, removed square-only comments).",
+  "commands_run": [
+    {"command": "openscad -o /tmp/check_4x3_52x6.5.stl scad/plates/kanix_plate_4x3_52x6.5.scad", "exit_code": 0},
+    {"command": "openscad -o /tmp/check_3x2_38x5.3.stl scad/plates/kanix_plate_3x2_38x5.3.scad", "exit_code": 0},
+    {"command": "openscad -o /tmp/check_4x2.stl scad/plates/kanix_plate_4x2_38x5.3.scad", "exit_code": 0},
+    {"command": "openscad -o /tmp/check_2x3_52x6.5.stl scad/plates/kanix_plate_2x3_52x6.5.scad", "exit_code": 0},
+    {"command": "openscad -o /tmp/check_2x3_52x12.stl scad/plates/kanix_plate_2x3_52x12.scad", "exit_code": 0},
+    {"command": "openscad -o /tmp/check_4x3_52x12.stl scad/plates/kanix_plate_4x3_52x12.scad", "exit_code": 0},
+    {"command": "openscad -o /tmp/check_3x3.stl scad/plates/kanix_plate_3x3_52x6.5.scad", "exit_code": 0}
+  ],
+  "files_created": ["specs/belt-editor/claims/completion-T21.json"],
+  "files_modified": ["scad/CLAUDE.md", "scad/lib/kanix-plate.scad", "specs/belt-editor/tasks.md"],
+  "screenshots": [],
+  "mcp_interactions": 1
+}

@@ -155,9 +155,8 @@ Clip plates (`scad/plates/kanix_plate_*.scad`) call the wrapper
 `kanix_plate_from_presets(grid, belt)`. This is a thin shim over the original
 positional `kanix_plate(...)` module.
 
-**Current limitation:** `kanix_plate` only supports **square** plates (2x2,
-3x3). The 6 non-square fixtures render only a placeholder back plate until
-`kanix_plate` is rewritten — see "Planned migrations" below.
+All 9 plate fixtures render full hinged clips for both square and rectangular
+grid × belt combinations.
 
 ## Coordinate convention
 
@@ -174,7 +173,7 @@ and `plate_h` is the Y dimension (up the belt, matches `belt_height`).
 Two operations remain. Both are checked in here so progress is resumable
 across sessions — update the status as you go.
 
-### Op 1: Rectangularize `kanix_plate` — **not started**
+### Op 1: Rectangularize `kanix_plate` — **done**
 
 Goal: drop the square-only restriction so the 6 stubbed plate fixtures render
 real clips.
