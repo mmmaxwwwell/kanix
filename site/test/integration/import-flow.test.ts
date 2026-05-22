@@ -127,7 +127,7 @@ describe('Import flow (FR-552..FR-556)', () => {
       const result = parseImportFile(JSON.stringify(bad));
       expect(result.success).toBe(false);
       if (!result.success) {
-        expect(result.error.length).toBeGreaterThan(0);
+        expect(result.error).toContain('Schema validation failed');
       }
     });
   });

@@ -88,7 +88,7 @@ describe('ShareLinkDialog — share URL generation (FR-600..FR-605)', () => {
       const bundle = buildShareBundle(belt1, [mod1, mod2]);
       const result = await tryEncode(bundle);
 
-      expect(result.encoded).toBeTruthy();
+      expect(result.encoded).toMatch(/^[A-Za-z0-9_-]+$/);
       expect(result.oversized).toBe(false);
       expect(result.error).toBeNull();
     });
@@ -97,7 +97,6 @@ describe('ShareLinkDialog — share URL generation (FR-600..FR-605)', () => {
       const bundle = buildShareBundle(belt1, [mod1]);
       const result = await tryEncode(bundle);
 
-      expect(result.encoded).toBeTruthy();
       // base64url: only [A-Za-z0-9_-]
       expect(result.encoded).toMatch(/^[A-Za-z0-9_-]+$/);
 
