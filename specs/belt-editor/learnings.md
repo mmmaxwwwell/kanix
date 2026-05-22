@@ -209,3 +209,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **GalleryPage is the hydration point**: The `/belt-editor/` page uses `GalleryPage` as a `client:only="preact"` island. URL hydration hooks into GalleryPage since it already owns the `EditorStore` instance.
 - **FR-603 requires explicit save, not auto-save**: The `useUrlHydration` hook decodes and provides the bundle, but the GalleryPage shows a `SharedConfigBanner` with Save/Discard buttons rather than auto-persisting to localStorage.
+
+## T051 — Collision worker (FR-280, FR-284, FR-285)
+
+- **three-mesh-bvh `intersectsGeometry(otherGeo, matrix)` takes a matrix from other-geo's local space to this-BVH's local space**: i.e. `inverseA * matB`. Not a world-to-world transform. The geometry must also have `boundsTree` assigned.
+- **`STLLoader.parse(ArrayBuffer)` works in Workers**: No DOM needed. Use `fetch()` → `response.arrayBuffer()` → `loader.parse(buffer)` for the worker context (no XHR/FileLoader).

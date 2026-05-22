@@ -1,0 +1,13 @@
+{
+  "task_id": "T227",
+  "status": "complete",
+  "summary": "Implemented site/src/lib/collision/worker.ts — Web Worker entry for collision detection using Three.js + three-mesh-bvh + STLLoader per IC-003, FR-280, FR-284, FR-285",
+  "commands_run": [
+    {"command": "npm install three-mesh-bvh", "exit_code": 0},
+    {"command": "npm run build", "exit_code": 0}
+  ],
+  "files_created": ["site/src/lib/collision/worker.ts"],
+  "files_modified": ["site/package.json", "site/package-lock.json", "specs/belt-editor/tasks.md"],
+  "screenshots": [],
+  "mcp_interactions": 2
+}

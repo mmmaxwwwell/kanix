@@ -30,6 +30,7 @@
     "preact": "^10.29.2",
     "tailwindcss": "^4.2.1",
     "three": "^0.172.0",
+    "three-mesh-bvh": "^0.9.10",
     "valibot": "^1.4.0"
   },
   "devDependencies": {
