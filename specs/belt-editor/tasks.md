@@ -319,7 +319,7 @@ Each task implements the workflow exactly as scripted in workflows.md. Task desc
 - [x] **T077** Implement E2E for W-USER-14 (hardware list live update).
   - Done when: Playwright test passes.
 
-- [ ] **T078** [SC-011] Implement E2E for W-USER-15 (migration golden snapshot).
+- [x] **T078** [SC-011] Implement E2E for W-USER-15 (migration golden snapshot).
   - Done when: Playwright test passes for every preset.
 
 - [ ] **T079** [SC-012] Implement E2E for W-USER-16 (hydration perf budget). Covered by T064's CDP measurement; this is a no-op confirmation task.

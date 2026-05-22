@@ -1,0 +1,13 @@
+{
+  "task_id": "T322",
+  "status": "complete",
+  "summary": "Implemented E2E test for W-USER-15 (migration golden snapshot) that verifies every preset belt matches the legacy-loadouts-golden.json fixture exactly — same slugs, angles, variants, and groups.",
+  "commands_run": [
+    {"command": "cd site && npm run build", "exit_code": 0},
+    {"command": "npx playwright test --grep W-USER-15 --project chromium", "exit_code": 0}
+  ],
+  "files_created": ["site/tests/e2e/user/w-user-15.spec.ts"],
+  "files_modified": ["specs/belt-editor/tasks.md", "specs/belt-editor/learnings.md"],
+  "screenshots": [],
+  "mcp_interactions": 2
+}

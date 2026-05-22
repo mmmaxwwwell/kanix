@@ -341,3 +341,9 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **ModuleEditorPage doesn't wrap PlateEditor in DndContext**: `PlateEditor` imports `useDroppable`/`useDndMonitor` from `@dnd-kit/core`, but `ModuleEditorPage` doesn't provide a `DndContext` ancestor. The `.hardware-count` DOM element may not render reliably, so hardware count verification uses programmatic snap alignment computed in `page.evaluate` rather than DOM text assertions.
 - **Fixture design for 2→4 alignment on rotation**: Use attachment holes at `(0,0)`, `(10,0)`, `(0,-10)`, `(10,-10)` on a 10mm-grid mount. At rotation 0°, only 2 holes align (the y=-10 holes are off-grid); at rotation 90°, all 4 align because `rotateOffset(dx,-10,90)=(10,dx)` maps onto adjacent mount holes.
+
+## T322 / T078 — W-USER-15 E2E test (migration golden snapshot)
+
+- **`__editorStore` only on ModuleEditorPage**: The `GalleryPage` creates an `EditorStore` but doesn't expose it on `window`. To access `systemBelts` and `allModules` in E2E, navigate to the module editor page (`belt-editor/new/?moduleId=…`) which sets `window.__editorStore` in a `useEffect`.
+- **Angle normalization**: The migration normalizes negative angles to `[0, 360)` — golden fixture has `-45` but the Belt record stores `315`. Tests must normalize both sides before comparing.
+- **Multi-attachment variant mapping**: When a `beltModule` has multiple attachments (e.g. two carabiner clips sharing a plate), the variant is an array of `variantId` values, matching the golden fixture's `variant: ["small", "small"]` format.
