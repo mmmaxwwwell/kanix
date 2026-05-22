@@ -274,7 +274,7 @@ Each task implements the workflow exactly as scripted in workflows.md. Task desc
 - [x] **T062** [P] Implement E2E for W-SYS-1, W-SYS-2, W-SYS-3, W-SYS-4 (one Playwright test case per workflow, grouped under `test/e2e/sys/*.spec.ts`).
   - Done when: `npm run test:e2e -- --grep "W-SYS-"` passes (4 tests, one per workflow id W-SYS-1 through W-SYS-4); individual `--grep "W-SYS-3"` (and every other id) selects exactly one test.
 
-- [ ] **T063** [P] [US-1, SC-007] Implement E2E for W-ANON-1, W-ANON-2, W-ANON-3 (JS-disabled / crawler).
+- [x] **T063** [P] [US-1, SC-007] Implement E2E for W-ANON-1, W-ANON-2, W-ANON-3 (JS-disabled / crawler).
   - Done when: `npm run test:e2e -- --grep "W-ANON-"` passes (3 tests).
 
 - [ ] **T064** [US-2, SC-004, SC-012] Implement E2E for W-USER-1 (hydrate + edit + save + reload). Includes hydration perf measurement per SC-012 using CDP perf trace.

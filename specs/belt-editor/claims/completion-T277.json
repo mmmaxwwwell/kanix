@@ -1,0 +1,13 @@
+{
+  "task_id": "T277",
+  "status": "complete",
+  "summary": "Implemented E2E tests for W-ANON-1, W-ANON-2, W-ANON-3 (JS-disabled crawler workflows) and added noscript SSR fallback to belt-editor page",
+  "commands_run": [
+    {"command": "cd site && npm run build", "exit_code": 0},
+    {"command": "npx playwright test --grep \"W-ANON-\"", "exit_code": 0}
+  ],
+  "files_created": ["site/tests/e2e/anon/anon-workflows.spec.ts"],
+  "files_modified": ["site/src/pages/belt-editor/index.astro", "specs/belt-editor/tasks.md", "specs/belt-editor/learnings.md"],
+  "screenshots": [],
+  "mcp_interactions": 1
+}

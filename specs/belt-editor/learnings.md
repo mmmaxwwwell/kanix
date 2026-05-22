@@ -260,3 +260,9 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - **Headless Chrome + Tailwind preflight = zero-height h2**: All `<h2>` elements render with `offsetHeight: 0` in headless Chrome despite having valid font-size/line-height. Use `toBeAttached()` + `toContainText()` instead of `toBeVisible()` for heading assertions.
 - **Astro base URL `/kanix/`**: All E2E test routes must include the `/kanix/` prefix. The Playwright config's `baseURL` is `http://127.0.0.1:4321` (no path), so `page.goto("/kanix/loadouts/trainer/")` is correct.
 - **ESM context**: Playwright test files run as ESM — `__dirname` is not available. Use `fileURLToPath(import.meta.url)` + `path.dirname()` for filesystem paths.
+
+## T063 — W-ANON-1..W-ANON-3 JS-disabled E2E tests
+
+- **Playwright `javaScriptEnabled: false`**: Use `test.use({ javaScriptEnabled: false })` at the describe level — this disables JS for the entire context, unlike the non-existent `page.setJavaScriptEnabled()`.
+- **`client:only` requires `<noscript>` fallback**: Astro's `client:only="preact"` renders nothing at build time. For SC-007/FR-653 compliance, add a `<noscript>` section with static SSG content for crawlers.
+- **Nix Playwright browsers**: Chromium is at `/nix/store/…-playwright-chromium/chrome-linux64/chrome` — set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` env var. The Playwright config already reads this.
