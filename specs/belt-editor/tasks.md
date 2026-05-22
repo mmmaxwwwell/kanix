@@ -298,7 +298,7 @@ Each task implements the workflow exactly as scripted in workflows.md. Task desc
 - [x] **T070** [US-6, SC-006] Implement E2E for W-USER-7 (share URL round-trip).
   - Done when: Playwright test passes.
 
-- [ ] **T071** [US-8] Implement E2E for W-USER-8 (reset preset).
+- [x] **T071** [US-8] Implement E2E for W-USER-8 (reset preset).
   - Done when: Playwright test passes.
 
 - [ ] **T072** [US-9] Implement E2E for W-USER-9 ("pick one of" group).

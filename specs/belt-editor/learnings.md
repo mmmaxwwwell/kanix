@@ -304,3 +304,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **ShareLinkDialog not wired into GalleryPage**: The component exists but isn't imported/rendered anywhere. The share URL round-trip test encodes the bundle in-browser (replicating the encode pipeline) rather than clicking a "Share Link" button. The URL hydration + SharedConfigBanner flow IS wired and works end-to-end.
 - **Fresh browser context for share URL tests**: Use `browser.newContext()` (not a new page in the same context) to get empty localStorage, simulating a different user opening the share link.
+
+## T301 / T071 — W-USER-8 E2E test (reset preset)
+
+- **Preset override detection**: `hasPresetOverride(slug)` returns true only when a user-saved belt in `kanix.belts.v1` has the same slug as a bundled system belt. The `allBelts` computed merges user overrides over system belts, so the overridden name (not the original) is used in `aria-label` attributes.
+- **No toast on reset**: The workflow spec mentions a toast "Restored to original." but the implementation doesn't show one — `onResetPreset` calls `store.resetPreset()` without setting `toast.value`. The confirm dialog and localStorage removal work correctly.
