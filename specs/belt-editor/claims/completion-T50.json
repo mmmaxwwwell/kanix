@@ -1,0 +1,12 @@
+{
+  "task_id": "T50",
+  "status": "complete",
+  "summary": "Created site/scripts/verify-holes.sh per FR-203 — iterates models from attachments.ts/plates.ts/belt-clips.ts, asserts .holes.json exists with non-empty anchors[], exits non-zero on first failure",
+  "commands_run": [
+    {"command": "bash site/scripts/verify-holes.sh", "exit_code": 1}
+  ],
+  "files_created": ["site/scripts/verify-holes.sh"],
+  "files_modified": ["specs/belt-editor/tasks.md"],
+  "screenshots": [],
+  "mcp_interactions": 2
+}
