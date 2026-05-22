@@ -102,3 +102,10 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - Each output module (`hardware-list.ts`, `print-list.ts`, `bom.ts`) defines its own minimal `AttachmentRegistry` type alias since each needs different fields (`holes` vs `stlFile` vs `products`). This is intentional — avoids coupling them to the full Attachment type.
 - Group slot aggregation for print/BOM uses `Math.max(qty)` across candidates (not sum), since only one candidate is chosen at runtime. The hardware list (FR-703) picks the single worst-case candidate instead.
 - The `Product` type lives in `site/src/data/attachments.ts` — `bom.ts` imports from there while `print-list.ts` only needs `types.ts`.
+
+---
+
+## T023 — Implement actions.ts (action algebra)
+
+- Action inversion for positional operations (place/remove) requires carrying index info in both directions. Using `atIndex` on place actions and `index: -1` (meaning "last") on remove actions keeps `invert` pure (no state dependency) while supporting round-trip correctness.
+- `createGroup`/`dissolveGroup` are mutual inverses but need `originalIndices` to restore slots at their original positions, not just appended.
