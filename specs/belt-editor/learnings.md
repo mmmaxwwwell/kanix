@@ -163,3 +163,9 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **EditorStore already had `save()` but it saves entire active state**: For FR-333/FR-334 standalone save actions, dedicated `saveModule()`/`saveBelt()` methods were needed to save individual items to localStorage without touching the active editor state.
 - **Copy-on-edit for system modules**: The `handleOpenModule` handler in Gallery checks `isSystemModule` and calls `onCopySystemModule` before `onOpenModule`, passing the copy's id so the editor opens the new user entry, not the read-only preset.
+
+## T035 — Astro belt-editor routes
+
+- **`client:only="preact"` not `client:load`**: Editor components use `localStorage` (via `EditorStore`) which doesn't exist during Astro SSR. `client:only="preact"` skips SSR entirely, avoiding the crash. Use this for any island that touches browser-only APIs at init.
+- **Gallery cannot import `plates.ts`/`belt-clips.ts` in client bundle**: Those data modules use `loadHoles` → `node:fs` (server-only). Fix: pass the data as serializable props from the Astro frontmatter (server context) through the wrapper component.
+- **Several `.holes.json` sidecars are missing**: `belt_clip_4x2_38mm`, `belt_clip_3x3_52mm`, `belt_clip_4x3_52mm`, and several plate variants. Made `loadHoles` graceful (returns empty arrays + console.warn) so the build doesn't crash. These need to be generated via `extract-holes.sh`.

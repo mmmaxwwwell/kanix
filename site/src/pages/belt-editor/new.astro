@@ -1,0 +1,21 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import ModuleEditorPage from "../../components/editor/ModuleEditorPage";
+---
+
+<Base
+  title="Module Editor - Kanix™ Belt Editor"
+  description="Edit a module in the Kanix™ Belt Editor. Place attachments on a plate or belt clip grid."
+>
+  <Header activePath="belt-editor" />
+
+  <main id="main" class="pt-20 pb-16 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <ModuleEditorPage client:only="preact" />
+    </div>
+  </main>
+
+  <Footer />
+</Base>

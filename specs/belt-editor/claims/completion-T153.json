@@ -1,0 +1,25 @@
+{
+  "task_id": "T153",
+  "status": "complete",
+  "summary": "Created Astro routes belt-editor/index.astro and belt-editor/new.astro with client:only Preact islands; refactored Gallery to accept plates/beltClips as props to avoid Node.js fs in client bundles; made loadHoles graceful for missing sidecar files",
+  "commands_run": [
+    {"command": "npm run build", "exit_code": 0},
+    {"command": "npx vitest run", "exit_code": 0},
+    {"command": "npm test", "exit_code": 0}
+  ],
+  "files_created": [
+    "site/src/components/editor/GalleryPage.tsx",
+    "site/src/components/editor/ModuleEditorPage.tsx",
+    "site/src/pages/belt-editor/index.astro",
+    "site/src/pages/belt-editor/new.astro"
+  ],
+  "files_modified": [
+    "site/src/components/editor/Gallery.tsx",
+    "site/src/lib/build-helpers/load-holes.ts",
+    "site/test/integration/gallery.test.tsx",
+    "specs/belt-editor/tasks.md",
+    "specs/belt-editor/learnings.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 2
+}

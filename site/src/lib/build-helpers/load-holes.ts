@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
 import type { HoleSpec } from '../editor/types';
@@ -22,6 +22,7 @@ interface HolesFile {
  *  - `beltMountHoles`: anchors whose name starts with `belt_` (belt-securing holes)
  *
  * Called at build time (Astro SSG) — never at runtime in the browser.
+ * Returns empty arrays if the sidecar file hasn't been generated yet.
  */
 export function loadHoles(holesJsonPath: string): {
   holes: HoleSpec[];
@@ -30,6 +31,12 @@ export function loadHoles(holesJsonPath: string): {
   const thisDir = dirname(fileURLToPath(import.meta.url));
   const repoRoot = resolve(thisDir, '..', '..', '..', '..');
   const abs = resolve(repoRoot, holesJsonPath);
+
+  if (!existsSync(abs)) {
+    console.warn(`[load-holes] Missing sidecar: ${holesJsonPath} — returning empty holes`);
+    return { holes: [], beltMountHoles: [] };
+  }
+
   const raw: HolesFile = JSON.parse(readFileSync(abs, 'utf-8'));
 
   const holes: HoleSpec[] = [];

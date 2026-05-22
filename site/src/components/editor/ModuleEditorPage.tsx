@@ -1,0 +1,81 @@
+import { useMemo, useEffect } from 'preact/hooks';
+import { useSignal } from '@preact/signals';
+import { EditorStore } from '../../lib/editor/store';
+import Palette from './Palette';
+import PlateEditor from './PlateEditor';
+import type { Module } from '../../lib/editor/types';
+
+/**
+ * Top-level Preact island for /belt-editor/new/.
+ * Reads `moduleId` from URL search params to load an existing module
+ * for editing. If no moduleId, shows a placeholder message directing
+ * the user back to the gallery.
+ */
+export default function ModuleEditorPage() {
+  const store = useMemo(() => new EditorStore(), []);
+  const activeModule = useSignal<Module | null>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const moduleId = params.get('moduleId');
+    if (moduleId) {
+      const mod = store.allModules.value.find((m) => m.id === moduleId);
+      if (mod) {
+        activeModule.value = mod;
+      }
+    }
+  }, []);
+
+  const mod = activeModule.value;
+
+  if (!mod) {
+    return (
+      <div class="module-editor-page module-editor-page--empty">
+        <p>No module selected.</p>
+        <a href={`${import.meta.env.BASE_URL}belt-editor/`}>
+          &larr; Back to Gallery
+        </a>
+      </div>
+    );
+  }
+
+  return (
+    <div class="module-editor-page">
+      <div class="module-editor-page__header">
+        <a href={`${import.meta.env.BASE_URL}belt-editor/`}>
+          &larr; Back to Gallery
+        </a>
+        <h2>{mod.name}</h2>
+        <span>
+          {mod.mount.kind === 'plate' ? 'Plate' : 'Belt Clip'} {mod.mount.grid}
+        </span>
+      </div>
+      <div class="module-editor-page__layout">
+        <aside class="module-editor-page__palette">
+          <Palette
+            attachments={[]}
+            onSelect={(slug, variantId) => {
+              store.dispatch({
+                type: 'placeAttachment',
+                moduleId: mod.id,
+                attachmentSlug: slug,
+                variantId: variantId ?? null,
+                cell: { row: 0, col: 0 },
+                rotation: 0,
+              });
+            }}
+          />
+        </aside>
+        <main class="module-editor-page__editor">
+          <PlateEditor
+            mount={mod.mount}
+            moduleId={mod.id}
+            attachments={[]}
+            placements={mod.attachments}
+            dispatch={(action) => store.dispatch(action)}
+          />
+        </main>
+      </div>
+    </div>
+  );
+}

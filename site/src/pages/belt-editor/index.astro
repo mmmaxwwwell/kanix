@@ -1,0 +1,25 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import GalleryPage from "../../components/editor/GalleryPage";
+import { plates } from "../../data/plates";
+import { beltClips } from "../../data/belt-clips";
+---
+
+<Base
+  title="Belt Editor - Kanix™"
+  description="Design custom tool belts and modules with the Kanix™ Belt Editor."
+>
+  <Header activePath="belt-editor" />
+
+  <main id="main" class="pt-20 pb-16 px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2">Belt Editor</h1>
+      <p class="text-neutral-400 mb-8">Browse presets or create your own modules and belts.</p>
+      <GalleryPage client:only="preact" plates={plates} beltClips={beltClips} />
+    </div>
+  </main>
+
+  <Footer />
+</Base>

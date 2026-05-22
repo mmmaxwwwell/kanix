@@ -1,10 +1,12 @@
 import { useSignal } from '@preact/signals';
 import type { ReadonlySignal } from '@preact/signals';
 import type { Belt, Module, Mount, Plate, BeltClip } from '../../lib/editor/types';
-import { plates } from '../../data/plates';
-import { beltClips } from '../../data/belt-clips';
 
 export interface GalleryProps {
+  /** Plate registry (resolved server-side; node:fs cannot run in client bundles). */
+  plates: Plate[];
+  /** Belt-clip registry (resolved server-side; node:fs cannot run in client bundles). */
+  beltClips: BeltClip[];
   /** All belts (user + system merged). */
   allBelts: ReadonlySignal<Belt[]>;
   /** All modules (user + system merged). */
@@ -56,23 +58,14 @@ function beltWidthForGrid(grid: Grid): 38 | 52 {
   return grid.endsWith('2') ? 38 : 52;
 }
 
-/** Find the matching plate from the registry. */
-function findPlate(grid: Grid, thickness: number): Plate | undefined {
-  return plates.find((p) => p.grid === grid && p.thickness === thickness);
-}
-
-/** Find the matching belt clip from the registry. */
-function findBeltClip(grid: Grid): BeltClip | undefined {
-  const bw = beltWidthForGrid(grid);
-  return beltClips.find((c) => c.grid === grid && c.beltWidth === bw);
-}
-
 /** Generate a simple unique id. */
 function generateId(): string {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 }
 
 export default function Gallery({
+  plates,
+  beltClips,
   allBelts,
   allModules,
   isSystemBelt,
@@ -88,6 +81,17 @@ export default function Gallery({
   onCopySystemModule,
   activeBeltWidth,
 }: GalleryProps) {
+  /** Find the matching plate from the registry. */
+  function findPlate(grid: Grid, thickness: number): Plate | undefined {
+    return plates.find((p) => p.grid === grid && p.thickness === thickness);
+  }
+
+  /** Find the matching belt clip from the registry. */
+  function findBeltClip(grid: Grid): BeltClip | undefined {
+    const bw = beltWidthForGrid(grid);
+    return beltClips.find((c) => c.grid === grid && c.beltWidth === bw);
+  }
+
   const showNewBeltDialog = useSignal(false);
   const showNewModuleDialog = useSignal(false);
   const newBeltWidth = useSignal<38 | 52>(38);

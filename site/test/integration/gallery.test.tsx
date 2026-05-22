@@ -106,30 +106,23 @@ const MOCK_CLIP_4x3: BeltClip = {
   grid: '4x3',
 };
 
-vi.mock('../../src/data/plates', () => ({
-  plates: [
-    MOCK_PLATE_3x2,
-    MOCK_PLATE_4x2,
-    MOCK_PLATE_3x3_65,
-    MOCK_PLATE_3x3_12,
-    MOCK_PLATE_4x3_65,
-    MOCK_PLATE_4x3_12,
-  ],
-}));
+import Gallery from '../../src/components/editor/Gallery';
 
-vi.mock('../../src/data/belt-clips', () => ({
-  beltClips: [
-    MOCK_CLIP_3x2,
-    MOCK_CLIP_4x2,
-    MOCK_CLIP_3x3,
-    MOCK_CLIP_4x3,
-  ],
-}));
+const MOCK_PLATES = [
+  MOCK_PLATE_3x2,
+  MOCK_PLATE_4x2,
+  MOCK_PLATE_3x3_65,
+  MOCK_PLATE_3x3_12,
+  MOCK_PLATE_4x3_65,
+  MOCK_PLATE_4x3_12,
+];
 
-// Import after mocks
-const { default: Gallery } = await import(
-  '../../src/components/editor/Gallery'
-);
+const MOCK_BELT_CLIPS = [
+  MOCK_CLIP_3x2,
+  MOCK_CLIP_4x2,
+  MOCK_CLIP_3x3,
+  MOCK_CLIP_4x3,
+];
 
 // -- Test fixtures --
 
@@ -199,6 +192,8 @@ function renderGallery(overrides?: Partial<{
   const modules = overrides?.modules ?? [SYSTEM_MODULE, USER_MODULE];
 
   const props = {
+    plates: MOCK_PLATES,
+    beltClips: MOCK_BELT_CLIPS,
     allBelts: signal(belts) as any,
     allModules: signal(modules) as any,
     isSystemBelt: overrides?.isSystemBelt ?? ((slug: string) => slug === 'walker'),
