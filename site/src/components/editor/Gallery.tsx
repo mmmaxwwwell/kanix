@@ -21,6 +21,16 @@ export interface GalleryProps {
   onNewBelt?: (belt: Belt) => void;
   /** Called when user creates a new module via the "New Module" action. */
   onNewModule?: (module: Module) => void;
+  /** Save a module to localStorage (FR-333). */
+  onSaveModule?: (module: Module) => void;
+  /** Save a belt to localStorage (FR-334). */
+  onSaveBelt?: (belt: Belt) => void;
+  /** Delete a user-saved module (FR-335). Returns true if deleted. */
+  onDeleteModule?: (moduleId: string) => boolean;
+  /** Delete a user-saved belt (FR-335). Returns true if deleted. */
+  onDeleteBelt?: (slug: string) => boolean;
+  /** Create a copy of a system module for editing (FR-336). Returns the copy's id. */
+  onCopySystemModule?: (moduleId: string) => Module | null;
   /** Currently active belt width (for compatibility filtering in New Module dialog). */
   activeBeltWidth?: 38 | 52 | null;
 }
@@ -71,6 +81,11 @@ export default function Gallery({
   onOpenModule,
   onNewBelt,
   onNewModule,
+  onSaveModule,
+  onSaveBelt,
+  onDeleteModule,
+  onDeleteBelt,
+  onCopySystemModule,
   activeBeltWidth,
 }: GalleryProps) {
   const showNewBeltDialog = useSignal(false);
@@ -79,6 +94,8 @@ export default function Gallery({
   const newModuleMountKind = useSignal<MountKind>('plate');
   const newModuleGrid = useSignal<Grid>('3x2');
   const newModuleThickness = useSignal<number>(5.3);
+  const confirmDeleteBelt = useSignal<string | null>(null);
+  const confirmDeleteModule = useSignal<string | null>(null);
 
   function handleNewBelt() {
     const belt: Belt = {
@@ -111,6 +128,27 @@ export default function Gallery({
     };
     onNewModule?.(module);
     showNewModuleDialog.value = false;
+  }
+
+  function handleDeleteBelt(slug: string) {
+    onDeleteBelt?.(slug);
+    confirmDeleteBelt.value = null;
+  }
+
+  function handleDeleteModule(moduleId: string) {
+    onDeleteModule?.(moduleId);
+    confirmDeleteModule.value = null;
+  }
+
+  function handleOpenModule(moduleId: string) {
+    if (isSystemModule(moduleId) && onCopySystemModule) {
+      const copy = onCopySystemModule(moduleId);
+      if (copy) {
+        onOpenModule?.(copy.id);
+        return;
+      }
+    }
+    onOpenModule?.(moduleId);
   }
 
   const grids = compatibleGrids(activeBeltWidth);
@@ -176,6 +214,19 @@ export default function Gallery({
                 )}
                 <span class="gallery__card-meta">{belt.width}mm · {belt.slots.length} module{belt.slots.length !== 1 ? 's' : ''}</span>
               </button>
+              {!isSystemBelt(belt.slug) && (
+                <button
+                  type="button"
+                  class="gallery__delete"
+                  aria-label={`Delete ${belt.name}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    confirmDeleteBelt.value = belt.slug;
+                  }}
+                >
+                  Delete
+                </button>
+              )}
             </li>
           ))}
         </ul>
@@ -197,7 +248,7 @@ export default function Gallery({
                 type="button"
                 class="gallery__card"
                 data-system={isSystemModule(mod.id) ? 'true' : undefined}
-                onClick={() => onOpenModule?.(mod.id)}
+                onClick={() => handleOpenModule(mod.id)}
               >
                 <span class="gallery__card-name">{mod.name}</span>
                 {isSystemModule(mod.id) && (
@@ -205,6 +256,19 @@ export default function Gallery({
                 )}
                 <span class="gallery__card-meta">{mod.mount.kind === 'plate' ? 'Plate' : 'Belt Clip'} {mod.mount.grid}</span>
               </button>
+              {!isSystemModule(mod.id) && (
+                <button
+                  type="button"
+                  class="gallery__delete"
+                  aria-label={`Delete ${mod.name}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    confirmDeleteModule.value = mod.id;
+                  }}
+                >
+                  Delete
+                </button>
+              )}
             </li>
           ))}
         </ul>
@@ -288,6 +352,32 @@ export default function Gallery({
             <div class="gallery__dialog-actions">
               <button type="button" onClick={handleNewModule}>Create</button>
               <button type="button" onClick={() => { showNewModuleDialog.value = false; }}>Cancel</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {confirmDeleteBelt.value !== null && (
+        <div class="gallery__dialog-backdrop" role="presentation">
+          <div role="alertdialog" aria-label="Confirm Delete Belt" class="gallery__dialog">
+            <h3>Delete Belt</h3>
+            <p>Are you sure you want to delete this belt? This cannot be undone.</p>
+            <div class="gallery__dialog-actions">
+              <button type="button" onClick={() => handleDeleteBelt(confirmDeleteBelt.value!)}>Delete</button>
+              <button type="button" onClick={() => { confirmDeleteBelt.value = null; }}>Cancel</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {confirmDeleteModule.value !== null && (
+        <div class="gallery__dialog-backdrop" role="presentation">
+          <div role="alertdialog" aria-label="Confirm Delete Module" class="gallery__dialog">
+            <h3>Delete Module</h3>
+            <p>Are you sure you want to delete this module? This cannot be undone.</p>
+            <div class="gallery__dialog-actions">
+              <button type="button" onClick={() => handleDeleteModule(confirmDeleteModule.value!)}>Delete</button>
+              <button type="button" onClick={() => { confirmDeleteModule.value = null; }}>Cancel</button>
             </div>
           </div>
         </div>

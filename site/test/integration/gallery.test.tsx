@@ -188,6 +188,11 @@ function renderGallery(overrides?: Partial<{
   onOpenModule: (id: string) => void;
   onNewBelt: (belt: Belt) => void;
   onNewModule: (module: Module) => void;
+  onSaveModule: (module: Module) => void;
+  onSaveBelt: (belt: Belt) => void;
+  onDeleteModule: (moduleId: string) => boolean;
+  onDeleteBelt: (slug: string) => boolean;
+  onCopySystemModule: (moduleId: string) => Module | null;
   activeBeltWidth: 38 | 52 | null;
 }>) {
   const belts = overrides?.belts ?? [SYSTEM_BELT, USER_BELT];
@@ -202,6 +207,11 @@ function renderGallery(overrides?: Partial<{
     onOpenModule: overrides?.onOpenModule ?? vi.fn(),
     onNewBelt: overrides?.onNewBelt ?? vi.fn(),
     onNewModule: overrides?.onNewModule ?? vi.fn(),
+    onSaveModule: overrides?.onSaveModule,
+    onSaveBelt: overrides?.onSaveBelt,
+    onDeleteModule: overrides?.onDeleteModule,
+    onDeleteBelt: overrides?.onDeleteBelt,
+    onCopySystemModule: overrides?.onCopySystemModule,
     activeBeltWidth: overrides?.activeBeltWidth ?? null,
   };
   act(() => {
@@ -560,6 +570,154 @@ describe('Gallery', () => {
       act(() => { cancelBtn.click(); });
 
       expect(container.querySelector('[role="dialog"]')).toBeFalsy();
+    });
+  });
+
+  describe('FR-335 — Delete actions', () => {
+    it('shows Delete button for user-saved belts but not system belts', () => {
+      renderGallery();
+      const beltItems = container.querySelectorAll('.gallery__belts .gallery__item');
+
+      // System belt (walker) should NOT have delete button
+      const systemItem = Array.from(beltItems).find((li) =>
+        li.querySelector('[data-system="true"]'),
+      );
+      expect(systemItem?.querySelector('.gallery__delete')).toBeFalsy();
+
+      // User belt should have delete button
+      const userItem = Array.from(beltItems).find((li) =>
+        !li.querySelector('[data-system="true"]'),
+      );
+      expect(userItem?.querySelector('.gallery__delete')).toBeTruthy();
+    });
+
+    it('shows Delete button for user-saved modules but not system modules', () => {
+      renderGallery();
+      const moduleItems = container.querySelectorAll('.gallery__modules .gallery__item');
+
+      const systemItem = Array.from(moduleItems).find((li) =>
+        li.querySelector('[data-system="true"]'),
+      );
+      expect(systemItem?.querySelector('.gallery__delete')).toBeFalsy();
+
+      const userItem = Array.from(moduleItems).find((li) =>
+        !li.querySelector('[data-system="true"]'),
+      );
+      expect(userItem?.querySelector('.gallery__delete')).toBeTruthy();
+    });
+
+    it('opens confirmation dialog and calls onDeleteBelt on confirm', () => {
+      const onDeleteBelt = vi.fn().mockReturnValue(true);
+      renderGallery({ onDeleteBelt });
+
+      // Click the Delete button on user belt
+      const userBeltItem = Array.from(
+        container.querySelectorAll('.gallery__belts .gallery__item'),
+      ).find((li) => !li.querySelector('[data-system="true"]'));
+      const deleteBtn = userBeltItem?.querySelector('.gallery__delete') as HTMLElement;
+      act(() => { deleteBtn.click(); });
+
+      // Confirmation dialog should appear
+      const dialog = container.querySelector('[role="alertdialog"][aria-label="Confirm Delete Belt"]');
+      expect(dialog).toBeTruthy();
+
+      // Click Delete in the confirmation dialog
+      const confirmBtn = Array.from(dialog!.querySelectorAll('button')).find(
+        (b) => b.textContent === 'Delete',
+      ) as HTMLElement;
+      act(() => { confirmBtn.click(); });
+
+      expect(onDeleteBelt).toHaveBeenCalledWith('my-custom-belt');
+      // Dialog should close
+      expect(container.querySelector('[role="alertdialog"]')).toBeFalsy();
+    });
+
+    it('cancels delete confirmation without calling onDeleteBelt', () => {
+      const onDeleteBelt = vi.fn();
+      renderGallery({ onDeleteBelt });
+
+      const userBeltItem = Array.from(
+        container.querySelectorAll('.gallery__belts .gallery__item'),
+      ).find((li) => !li.querySelector('[data-system="true"]'));
+      const deleteBtn = userBeltItem?.querySelector('.gallery__delete') as HTMLElement;
+      act(() => { deleteBtn.click(); });
+
+      const dialog = container.querySelector('[role="alertdialog"][aria-label="Confirm Delete Belt"]');
+      const cancelBtn = Array.from(dialog!.querySelectorAll('button')).find(
+        (b) => b.textContent === 'Cancel',
+      ) as HTMLElement;
+      act(() => { cancelBtn.click(); });
+
+      expect(onDeleteBelt).not.toHaveBeenCalled();
+      expect(container.querySelector('[role="alertdialog"]')).toBeFalsy();
+    });
+
+    it('opens confirmation dialog and calls onDeleteModule on confirm', () => {
+      const onDeleteModule = vi.fn().mockReturnValue(true);
+      renderGallery({ onDeleteModule });
+
+      const userModuleItem = Array.from(
+        container.querySelectorAll('.gallery__modules .gallery__item'),
+      ).find((li) => !li.querySelector('[data-system="true"]'));
+      const deleteBtn = userModuleItem?.querySelector('.gallery__delete') as HTMLElement;
+      act(() => { deleteBtn.click(); });
+
+      const dialog = container.querySelector('[role="alertdialog"][aria-label="Confirm Delete Module"]');
+      expect(dialog).toBeTruthy();
+
+      const confirmBtn = Array.from(dialog!.querySelectorAll('button')).find(
+        (b) => b.textContent === 'Delete',
+      ) as HTMLElement;
+      act(() => { confirmBtn.click(); });
+
+      expect(onDeleteModule).toHaveBeenCalledWith('user-mod-1');
+      expect(container.querySelector('[role="alertdialog"]')).toBeFalsy();
+    });
+  });
+
+  describe('FR-336 — Edit-in-place with copy-on-edit for presets', () => {
+    it('opens user module directly via onOpenModule', () => {
+      const onOpenModule = vi.fn();
+      renderGallery({ onOpenModule });
+
+      const userModuleCard = Array.from(
+        container.querySelectorAll('.gallery__modules .gallery__card'),
+      ).find((c) => !c.getAttribute('data-system')) as HTMLElement;
+      act(() => { userModuleCard.click(); });
+
+      expect(onOpenModule).toHaveBeenCalledWith('user-mod-1');
+    });
+
+    it('creates a copy when opening a system module for editing', () => {
+      const onOpenModule = vi.fn();
+      const copiedModule: Module = {
+        id: 'copy-123',
+        name: 'Carabiner Module (copy)',
+        mount: MOCK_PLATE_3x2,
+        attachments: [],
+      };
+      const onCopySystemModule = vi.fn().mockReturnValue(copiedModule);
+      renderGallery({ onOpenModule, onCopySystemModule });
+
+      const systemModuleCard = Array.from(
+        container.querySelectorAll('.gallery__modules .gallery__card'),
+      ).find((c) => c.getAttribute('data-system') === 'true') as HTMLElement;
+      act(() => { systemModuleCard.click(); });
+
+      expect(onCopySystemModule).toHaveBeenCalledWith('mod-walker-0');
+      expect(onOpenModule).toHaveBeenCalledWith('copy-123');
+    });
+
+    it('falls back to direct open when onCopySystemModule is not provided', () => {
+      const onOpenModule = vi.fn();
+      renderGallery({ onOpenModule });
+
+      const systemModuleCard = Array.from(
+        container.querySelectorAll('.gallery__modules .gallery__card'),
+      ).find((c) => c.getAttribute('data-system') === 'true') as HTMLElement;
+      act(() => { systemModuleCard.click(); });
+
+      expect(onOpenModule).toHaveBeenCalledWith('mod-walker-0');
     });
   });
 });

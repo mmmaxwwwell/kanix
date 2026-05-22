@@ -158,3 +158,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **Mock plates/belt-clips in tests**: `plates.ts` and `belt-clips.ts` use `loadHoles()` which calls `readFileSync` at import time. Tests must `vi.mock()` both modules before importing Gallery, providing mock Plate/BeltClip objects with inline holes.
 - **Grid→beltWidth derivation**: 2-row grids (3x2, 4x2) → 38mm; 3-row grids (3x3, 4x3) → 52mm. The `grid.endsWith('2')` check is the simplest way to derive this without duplicating the mapping table.
+
+## T034 — Save Module/Belt + Delete + Copy-on-edit
+
+- **EditorStore already had `save()` but it saves entire active state**: For FR-333/FR-334 standalone save actions, dedicated `saveModule()`/`saveBelt()` methods were needed to save individual items to localStorage without touching the active editor state.
+- **Copy-on-edit for system modules**: The `handleOpenModule` handler in Gallery checks `isSystemModule` and calls `onCopySystemModule` before `onOpenModule`, passing the copy's id so the editor opens the new user entry, not the read-only preset.

@@ -147,7 +147,7 @@ Pure TypeScript: snap math, hardware list, print list, BOM, action algebra, pers
 - [x] **T033** [US-3] Implement `site/src/components/editor/Gallery.tsx` for `/belt-editor/`. Lists bundled Belt presets + user-saved Modules + user-saved Belts (FR-330). "New Module" button per FR-332 opens a dialog (Mount kind + grid + thickness picker, compatibility-filtered per FR-150, FR-151, FR-152). "New Belt" button per FR-331.
   - Done when: integration test passes for opening each dialog and creating fresh entries.
 
-- [ ] **T034** [US-3] Implement Save Module + Save Belt + Delete actions per FR-333, FR-334, FR-335. Re-open / edit-in-place existing entries per FR-336 (bundled preset edit creates a `<name> (copy)` user entry).
+- [x] **T034** [US-3] Implement Save Module + Save Belt + Delete actions per FR-333, FR-334, FR-335. Re-open / edit-in-place existing entries per FR-336 (bundled preset edit creates a `<name> (copy)` user entry).
   - Done when: integration test passes; localStorage `kanix.modules.v1` / `kanix.belts.v1` reflect the saved entries.
 
 - [ ] **T035** [P] [US-3] Astro route `site/src/pages/belt-editor/index.astro` and `site/src/pages/belt-editor/new.astro`. Routes render the Gallery / new-entry editor with `client:load` directives.

@@ -1,0 +1,22 @@
+{
+  "task_id": "T150",
+  "status": "complete",
+  "summary": "Implement Save Module (FR-333), Save Belt (FR-334), Delete with confirmation (FR-335), and copy-on-edit for bundled presets (FR-336) in Gallery.tsx and EditorStore",
+  "commands_run": [
+    {"command": "cd /home/max/git/kanix/site && npx vitest run test/integration/store.test.ts test/integration/gallery.test.tsx", "exit_code": 0},
+    {"command": "cd /home/max/git/kanix/site && npm run build", "exit_code": 0}
+  ],
+  "files_created": [
+    "specs/belt-editor/claims/completion-T150.json"
+  ],
+  "files_modified": [
+    "site/src/components/editor/Gallery.tsx",
+    "site/src/lib/editor/store.ts",
+    "site/test/integration/gallery.test.tsx",
+    "site/test/integration/store.test.ts",
+    "specs/belt-editor/tasks.md",
+    "specs/belt-editor/learnings.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 4
+}

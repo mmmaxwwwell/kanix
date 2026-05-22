@@ -278,6 +278,57 @@ export class EditorStore {
     return true;
   }
 
+  /**
+   * Save a single module to the user library (FR-333).
+   * If the module already exists (by id), it is replaced; otherwise appended.
+   */
+  saveModule(module: Module): void {
+    const modules = [...this.userModules.value];
+    const idx = modules.findIndex((m) => m.id === module.id);
+    const withTimestamp = { ...module, updatedAt: new Date().toISOString() };
+    if (idx >= 0) {
+      modules[idx] = withTimestamp;
+    } else {
+      modules.push(withTimestamp);
+    }
+    this.userModules.value = modules;
+    this.modulesKV.write(modules);
+  }
+
+  /**
+   * Save a single belt to the user library (FR-334).
+   * If the belt already exists (by slug), it is replaced; otherwise appended.
+   */
+  saveBelt(belt: Belt): void {
+    const belts = [...this.userBelts.value];
+    const idx = belts.findIndex((b) => b.slug === belt.slug);
+    const withTimestamp = { ...belt, updatedAt: new Date().toISOString() };
+    if (idx >= 0) {
+      belts[idx] = withTimestamp;
+    } else {
+      belts.push(withTimestamp);
+    }
+    this.userBelts.value = belts;
+    this.beltsKV.write(belts);
+  }
+
+  /**
+   * Create a user copy of a system module for edit-in-place (FR-336).
+   * Returns the new module with a fresh id and " (copy)" suffix.
+   */
+  copySystemModule(moduleId: string): Module | null {
+    const original = this.allModules.value.find((m) => m.id === moduleId);
+    if (!original) return null;
+
+    const copy: Module = {
+      ...original,
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
+      name: `${original.name} (copy)`,
+    };
+    this.saveModule(copy);
+    return copy;
+  }
+
   /** Delete a user-saved module (not a system module). */
   deleteUserModule(moduleId: string): boolean {
     if (this.isSystemModule(moduleId)) return false;

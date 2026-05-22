@@ -414,6 +414,107 @@ describe('EditorStore', () => {
     });
   });
 
+  describe('saveModule (FR-333)', () => {
+    it('saves a new module to localStorage', () => {
+      const store = new EditorStore({ disableAutosave: true });
+      const mod = makeModule('save-single-mod', 'Single Save');
+
+      store.saveModule(mod);
+
+      expect(store.userModules.value.some((m) => m.id === 'save-single-mod')).toBe(true);
+      const persisted = JSON.parse(
+        mockStorage._getRaw(STORAGE_KEYS.modules) ?? '[]',
+      );
+      expect(persisted.some((m: Module) => m.id === 'save-single-mod')).toBe(true);
+      expect(persisted[0].updatedAt).toBeDefined();
+
+      store.dispose();
+    });
+
+    it('updates an existing module in-place', () => {
+      const mod = makeModule('upd-mod', 'Original');
+      mockStorage._setRaw(STORAGE_KEYS.modules, JSON.stringify([mod]));
+
+      const store = new EditorStore({ disableAutosave: true });
+      store.saveModule({ ...mod, name: 'Updated' });
+
+      expect(store.userModules.value).toHaveLength(1);
+      expect(store.userModules.value[0].name).toBe('Updated');
+
+      const persisted = JSON.parse(
+        mockStorage._getRaw(STORAGE_KEYS.modules) ?? '[]',
+      );
+      expect(persisted).toHaveLength(1);
+      expect(persisted[0].name).toBe('Updated');
+
+      store.dispose();
+    });
+  });
+
+  describe('saveBelt (FR-334)', () => {
+    it('saves a new belt to localStorage', () => {
+      const store = new EditorStore({ disableAutosave: true });
+      const belt = makeBelt('save-single-belt', 'Single Belt', []);
+
+      store.saveBelt(belt);
+
+      expect(store.userBelts.value.some((b) => b.slug === 'save-single-belt')).toBe(true);
+      const persisted = JSON.parse(
+        mockStorage._getRaw(STORAGE_KEYS.belts) ?? '[]',
+      );
+      expect(persisted.some((b: Belt) => b.slug === 'save-single-belt')).toBe(true);
+      expect(persisted[0].updatedAt).toBeDefined();
+
+      store.dispose();
+    });
+
+    it('updates an existing belt in-place', () => {
+      const belt = makeBelt('upd-belt', 'Original Belt', []);
+      mockStorage._setRaw(STORAGE_KEYS.belts, JSON.stringify([belt]));
+
+      const store = new EditorStore({ disableAutosave: true });
+      store.saveBelt({ ...belt, name: 'Updated Belt' });
+
+      expect(store.userBelts.value).toHaveLength(1);
+      expect(store.userBelts.value[0].name).toBe('Updated Belt');
+
+      store.dispose();
+    });
+  });
+
+  describe('copySystemModule (FR-336)', () => {
+    it('creates a user copy with (copy) suffix and new id', () => {
+      const store = new EditorStore({ disableAutosave: true });
+      const systemId = bundledModules[0].id;
+
+      const copy = store.copySystemModule(systemId);
+
+      expect(copy).not.toBeNull();
+      expect(copy!.id).not.toBe(systemId);
+      expect(copy!.name).toBe(`${bundledModules[0].name} (copy)`);
+
+      // Should be in user modules
+      expect(store.userModules.value.some((m) => m.id === copy!.id)).toBe(true);
+
+      // Should be persisted to localStorage
+      const persisted = JSON.parse(
+        mockStorage._getRaw(STORAGE_KEYS.modules) ?? '[]',
+      );
+      expect(persisted.some((m: Module) => m.id === copy!.id)).toBe(true);
+
+      // Original system module should still exist
+      expect(store.allModules.value.some((m) => m.id === systemId)).toBe(true);
+
+      store.dispose();
+    });
+
+    it('returns null for non-existent module', () => {
+      const store = new EditorStore({ disableAutosave: true });
+      expect(store.copySystemModule('does-not-exist')).toBeNull();
+      store.dispose();
+    });
+  });
+
   describe('resetPreset (FR-504)', () => {
     it('removes user override and reverts to bundled default', () => {
       const overrideBelt: Belt = {
