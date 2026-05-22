@@ -33,6 +33,10 @@ export interface GalleryProps {
   onDeleteBelt?: (slug: string) => boolean;
   /** Create a copy of a system module for editing (FR-336). Returns the copy's id. */
   onCopySystemModule?: (moduleId: string) => Module | null;
+  /** Reset a preset belt to its bundled default (FR-504). */
+  onResetPreset?: (slug: string) => boolean;
+  /** Check if a system belt has a user-saved override. */
+  hasPresetOverride?: (slug: string) => boolean;
   /** Currently active belt width (for compatibility filtering in New Module dialog). */
   activeBeltWidth?: 38 | 52 | null;
 }
@@ -79,6 +83,8 @@ export default function Gallery({
   onDeleteModule,
   onDeleteBelt,
   onCopySystemModule,
+  onResetPreset,
+  hasPresetOverride,
   activeBeltWidth,
 }: GalleryProps) {
   /** Find the matching plate from the registry. */
@@ -100,6 +106,7 @@ export default function Gallery({
   const newModuleThickness = useSignal<number>(5.3);
   const confirmDeleteBelt = useSignal<string | null>(null);
   const confirmDeleteModule = useSignal<string | null>(null);
+  const confirmResetPreset = useSignal<string | null>(null);
 
   function handleNewBelt() {
     const belt: Belt = {
@@ -142,6 +149,11 @@ export default function Gallery({
   function handleDeleteModule(moduleId: string) {
     onDeleteModule?.(moduleId);
     confirmDeleteModule.value = null;
+  }
+
+  function handleResetPreset(slug: string) {
+    onResetPreset?.(slug);
+    confirmResetPreset.value = null;
   }
 
   function handleOpenModule(moduleId: string) {
@@ -229,6 +241,19 @@ export default function Gallery({
                   }}
                 >
                   Delete
+                </button>
+              )}
+              {hasPresetOverride?.(belt.slug) && (
+                <button
+                  type="button"
+                  class="gallery__reset"
+                  aria-label={`Reset ${belt.name} to original`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    confirmResetPreset.value = belt.slug;
+                  }}
+                >
+                  Reset to Original
                 </button>
               )}
             </li>
@@ -382,6 +407,19 @@ export default function Gallery({
             <div class="gallery__dialog-actions">
               <button type="button" onClick={() => handleDeleteModule(confirmDeleteModule.value!)}>Delete</button>
               <button type="button" onClick={() => { confirmDeleteModule.value = null; }}>Cancel</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {confirmResetPreset.value !== null && (
+        <div class="gallery__dialog-backdrop" role="presentation">
+          <div role="alertdialog" aria-label="Confirm Reset to Original" class="gallery__dialog">
+            <h3>Reset to Original</h3>
+            <p>This will discard your changes and restore the bundled default. This cannot be undone.</p>
+            <div class="gallery__dialog-actions">
+              <button type="button" onClick={() => handleResetPreset(confirmResetPreset.value!)}>Reset</button>
+              <button type="button" onClick={() => { confirmResetPreset.value = null; }}>Cancel</button>
             </div>
           </div>
         </div>

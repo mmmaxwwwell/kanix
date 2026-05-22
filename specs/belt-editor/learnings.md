@@ -175,3 +175,7 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **DndKit SSR incompatibility**: `@dnd-kit/core`'s `DndContext` fails with `preact-render-to-string` ("not a valid HTML tag name"). EditorIsland must render an empty placeholder on the server and lazy-import `BeltEditor` on the client only.
 - **Loadout→Belt bridge needed**: The old `Loadout` type is fundamentally different from the editor `Belt` type (slug-based module refs vs. id-based, plate strings vs. Mount objects). A `loadoutToBelt()` bridge in `loadout-bridge.ts` creates synthetic Module stubs and a `displayMap` for page links/STL previews.
+
+## T042 — Reset to Original (FR-504)
+
+- **Store method `resetPreset` was pre-built**: The data layer (`resetPreset`) and its unit tests already existed from T041. T042 only needed to add `hasPresetOverride` to detect overrides and wire the UI (button + confirmation dialog in Gallery).

@@ -52,6 +52,8 @@ export default function GalleryPage({ plates, beltClips }: GalleryPageProps) {
       onDeleteModule={(id) => store.deleteUserModule(id)}
       onDeleteBelt={(slug) => store.deleteUserBelt(slug)}
       onCopySystemModule={(id) => store.copySystemModule(id)}
+      onResetPreset={(slug) => store.resetPreset(slug)}
+      hasPresetOverride={(slug) => store.hasPresetOverride(slug)}
     />
   );
 }

@@ -183,7 +183,7 @@ Pure TypeScript: snap math, hardware list, print list, BOM, action algebra, pers
 - [x] **T041** Wire `EditorStore` to persistence (T025). Autosave on every action with a 500ms debounce; explicit Save commits immediately. Preset-override resolution per FR-503 (localStorage wins over bundled when slugs match).
   - Done when: integration test: edit → wait 500ms → reload → state restored; manual save commits within 50ms.
 
-- [ ] **T042** Implement "Reset to Original" per FR-504. Confirmation dialog; on confirm, remove localStorage entry; reload renders bundled default.
+- [x] **T042** Implement "Reset to Original" per FR-504. Confirmation dialog; on confirm, remove localStorage entry; reload renders bundled default.
   - Done when: W-USER-8 e2e test (Phase 11) passes.
 
 - [ ] **T043** Wire keyboard shortcuts for undo/redo per FR-801. Global handler at the editor root: Ctrl-Z / Cmd-Z → undo; Ctrl-Shift-Z / Cmd-Shift-Z → redo. On-screen buttons mirror.

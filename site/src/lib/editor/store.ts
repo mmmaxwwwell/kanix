@@ -250,6 +250,11 @@ export class EditorStore {
     return bundledBelts.some((b) => b.slug === slug);
   }
 
+  /** Check if a system belt has a user-saved override in localStorage. */
+  hasPresetOverride(slug: string): boolean {
+    return this.isSystemBelt(slug) && this.userBelts.value.some((b) => b.slug === slug);
+  }
+
   /**
    * Reset a preset belt to its bundled default (FR-504).
    * Removes the localStorage override for the given slug.

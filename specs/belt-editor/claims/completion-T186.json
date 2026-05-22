@@ -1,0 +1,20 @@
+{
+  "task_id": "T186",
+  "status": "complete",
+  "summary": "Implement Reset to Original per FR-504: added hasPresetOverride() to EditorStore, wired Reset to Original button with confirmation dialog in Gallery/GalleryPage, added integration tests for override detection and full reset→reload round-trip",
+  "commands_run": [
+    {"command": "cd site && npx vitest run test/integration/store.test.ts", "exit_code": 0},
+    {"command": "cd site && npm run build", "exit_code": 0}
+  ],
+  "files_created": ["specs/belt-editor/claims/completion-T186.json"],
+  "files_modified": [
+    "site/src/lib/editor/store.ts",
+    "site/src/components/editor/Gallery.tsx",
+    "site/src/components/editor/GalleryPage.tsx",
+    "site/test/integration/store.test.ts",
+    "specs/belt-editor/tasks.md",
+    "specs/belt-editor/learnings.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 3
+}

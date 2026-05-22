@@ -597,5 +597,57 @@ describe('EditorStore', () => {
       expect(store.resetPreset('not-a-preset')).toBe(false);
       store.dispose();
     });
+
+    it('hasPresetOverride detects user override of system belt', () => {
+      const overrideBelt: Belt = {
+        ...bundledBelts[0],
+        name: 'Customized',
+      };
+      mockStorage._setRaw(STORAGE_KEYS.belts, JSON.stringify([overrideBelt]));
+
+      const store = new EditorStore({ disableAutosave: true });
+
+      expect(store.hasPresetOverride(bundledBelts[0].slug)).toBe(true);
+      expect(store.hasPresetOverride('user-custom-belt')).toBe(false);
+
+      store.dispose();
+    });
+
+    it('reset removes localStorage entry; reload renders bundled default (T042)', () => {
+      const slug = bundledBelts[0].slug;
+      const overrideBelt: Belt = {
+        ...bundledBelts[0],
+        name: 'User Modified Belt',
+        slots: [],
+      };
+      mockStorage._setRaw(STORAGE_KEYS.belts, JSON.stringify([overrideBelt]));
+
+      const store1 = new EditorStore({ disableAutosave: true });
+
+      // Override is active
+      expect(store1.hasPresetOverride(slug)).toBe(true);
+      expect(store1.allBelts.value.find((b) => b.slug === slug)?.name).toBe('User Modified Belt');
+
+      // Reset to original
+      expect(store1.resetPreset(slug)).toBe(true);
+      expect(store1.hasPresetOverride(slug)).toBe(false);
+
+      // localStorage should no longer contain the override
+      const persisted = JSON.parse(mockStorage._getRaw(STORAGE_KEYS.belts) ?? '[]');
+      expect(persisted.some((b: Belt) => b.slug === slug)).toBe(false);
+
+      store1.dispose();
+
+      // Simulate reload — new store reads from localStorage
+      const store2 = new EditorStore({ disableAutosave: true });
+
+      // Should render bundled default, not the override
+      const reloadedBelt = store2.allBelts.value.find((b) => b.slug === slug);
+      expect(reloadedBelt?.name).toBe(bundledBelts[0].name);
+      expect(reloadedBelt?.slots).toEqual(bundledBelts[0].slots);
+      expect(store2.hasPresetOverride(slug)).toBe(false);
+
+      store2.dispose();
+    });
   });
 });
