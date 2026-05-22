@@ -1,0 +1,21 @@
+{
+  "task_id": "T129",
+  "status": "complete",
+  "summary": "Added security limits to valibot schemas: 1KB max string length on all string fields via str1KB() helper, 256KB max bundle size check on ExportBundleSchema, plus 26 unit tests covering valid parse, oversized string rejection, and over-quota bundle rejection.",
+  "commands_run": [
+    {"command": "npx vitest run test/unit/schemas.test.ts", "exit_code": 0},
+    {"command": "npx vitest run test/unit/share-encode-decode.test.ts", "exit_code": 0},
+    {"command": "npx vitest run", "exit_code": 0}
+  ],
+  "files_created": [
+    "site/test/unit/schemas.test.ts",
+    "specs/belt-editor/claims/completion-T129.json"
+  ],
+  "files_modified": [
+    "site/src/lib/editor/schemas.ts",
+    "specs/belt-editor/tasks.md",
+    "specs/belt-editor/learnings.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 2
+}

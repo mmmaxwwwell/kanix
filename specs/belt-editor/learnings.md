@@ -128,3 +128,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - Node.js `DecompressionStream` emits errors on an internal zlib stream that can surface as unhandled rejections. Fix: chain `writer.write()` + `writer.close()` into a single promise with `.catch(() => {})` to suppress the writer-side error; the reader-side `reader.read()` will still reject and be caught by the outer try/catch.
 - `ExportBundleSchema` already exists in `schemas.ts` (created by a prior task T029 predecessor or concurrent); the decode step can import and use it directly via `v.safeParse`.
+
+## T129 — valibot schemas security limits
+
+- The schemas file already existed with all structural schemas; T129 only needed to add security limits (`v.maxLength(1024)` on strings, 256KB bundle size check via `TextEncoder` + `JSON.stringify`).
+- A `str1KB()` helper keeps the repeated `v.pipe(v.string(), v.maxLength(1024))` DRY across ~30 string fields.

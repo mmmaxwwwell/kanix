@@ -3,27 +3,40 @@
  *
  * These schemas enforce the invariants from data-model.md's
  * "Validation rules" table at runtime (save, import, load).
+ *
+ * Security limits (Enterprise Infrastructure spec):
+ *   - Max string length per field: 1KB (1024 chars)
+ *   - Max bundle size after decompression: 256KB (262144 bytes)
  */
 import * as v from 'valibot';
+
+/** Max characters for any single string field (1KB). */
+const MAX_STRING_LENGTH = 1024;
+
+/** Max byte size of a serialized ExportBundle (256KB). */
+const MAX_BUNDLE_BYTES = 262144;
+
+/** Bounded string: rejects values longer than 1KB. */
+const str1KB = () => v.pipe(v.string(), v.maxLength(MAX_STRING_LENGTH));
 
 // -- HoleSpec --
 
 export const HoleSpecSchema = v.object({
-  name: v.string(),
+  name: str1KB(),
   x: v.number(),
   y: v.number(),
   z: v.number(),
   normal: v.pipe(
     v.tuple([v.number(), v.number(), v.number()]),
   ),
-  boltSize: v.string(),
+  boltSize: str1KB(),
 });
 
 // -- Product (from attachments.ts) --
 
 export const ProductSchema = v.object({
-  name: v.string(),
-  url: v.string(),
+  name: str1KB(),
+  url: str1KB(),
   required: v.optional(v.boolean()),
   recommended: v.optional(v.boolean()),
   costCents: v.optional(v.number()),
@@ -32,9 +45,9 @@ export const ProductSchema = v.object({
 // -- AttachmentVariant --
 
 export const AttachmentVariantSchema = v.object({
-  id: v.string(),
-  label: v.string(),
-  stlFile: v.string(),
+  id: str1KB(),
+  label: str1KB(),
+  stlFile: str1KB(),
   holes: v.array(HoleSpecSchema),
   products: v.optional(v.array(ProductSchema)),
 });
@@ -57,12 +70,12 @@ export const AttachmentCategorySchema = v.union([
 
 export const AttachmentSchema = v.pipe(
   v.object({
-    slug: v.string(),
-    name: v.string(),
-    description: v.string(),
+    slug: str1KB(),
+    name: str1KB(),
+    description: str1KB(),
     category: AttachmentCategorySchema,
-    scadFile: v.string(),
-    stlFile: v.string(),
+    scadFile: str1KB(),
+    stlFile: str1KB(),
     holes: v.array(HoleSpecSchema),
     variants: v.optional(v.array(AttachmentVariantSchema)),
     products: v.array(ProductSchema),
@@ -96,13 +109,13 @@ const gridMinHoles: Record<string, number> = {
 export const PlateSchema = v.pipe(
   v.object({
     kind: v.literal('plate'),
-    slug: v.string(),
-    name: v.string(),
+    slug: str1KB(),
+    name: str1KB(),
     grid: GridSchema,
     thickness: v.union([v.literal(5.3), v.literal(6.5), v.literal(12)]),
     beltWidth: v.union([v.literal(38), v.literal(52)]),
-    scadFile: v.string(),
-    stlFile: v.string(),
+    scadFile: str1KB(),
+    stlFile: str1KB(),
     holes: v.array(HoleSpecSchema),
     beltMountHoles: v.array(HoleSpecSchema),
   }),
@@ -122,12 +135,12 @@ export const PlateSchema = v.pipe(
 export const BeltClipSchema = v.pipe(
   v.object({
     kind: v.literal('belt-clip'),
-    slug: v.string(),
-    name: v.string(),
+    slug: str1KB(),
+    name: str1KB(),
     grid: GridSchema,
     beltWidth: v.union([v.literal(38), v.literal(52)]),
-    scadFile: v.string(),
-    stlFile: v.string(),
+    scadFile: str1KB(),
+    stlFile: str1KB(),
     holes: v.array(HoleSpecSchema),
     beltMountHoles: v.array(HoleSpecSchema),
   }),
@@ -144,8 +157,8 @@ export const MountSchema = v.variant('kind', [PlateSchema, BeltClipSchema]);
 // -- AttachmentPlacement --
 
 export const AttachmentPlacementSchema = v.object({
-  attachmentSlug: v.string(),
-  variantId: v.optional(v.string()),
+  attachmentSlug: str1KB(),
+  variantId: v.optional(str1KB()),
   originCell: v.object({
     row: v.number(),
     col: v.number(),
@@ -163,12 +176,12 @@ export const AttachmentPlacementSchema = v.object({
 
 export const ModuleSchema = v.pipe(
   v.object({
-    id: v.string(),
-    name: v.string(),
+    id: str1KB(),
+    name: str1KB(),
     mount: MountSchema,
     attachments: v.array(AttachmentPlacementSchema),
     validatedCollisions: v.optional(v.literal(false)),
-    updatedAt: v.optional(v.string()),
+    updatedAt: v.optional(str1KB()),
   }),
   v.check(
     (m) => m.attachments.length >= 1,
@@ -182,7 +195,7 @@ export const ModuleSchema = v.pipe(
 export const SingleSlotSchema = v.pipe(
   v.object({
     kind: v.literal('single'),
-    moduleId: v.string(),
+    moduleId: str1KB(),
     angleDeg: v.number(),
   }),
   v.check(
@@ -197,9 +210,9 @@ export const SingleSlotSchema = v.pipe(
 export const GroupSlotSchema = v.pipe(
   v.object({
     kind: v.literal('group'),
-    label: v.string(),
-    groupDescription: v.optional(v.string()),
-    candidateModuleIds: v.array(v.string()),
+    label: str1KB(),
+    groupDescription: v.optional(str1KB()),
+    candidateModuleIds: v.array(str1KB()),
     angleDeg: v.number(),
   }),
   v.check(
@@ -223,18 +236,19 @@ export const SlotSchema = v.variant('kind', [
 // Invariant: width === 38 or width === 52
 
 export const BeltSchema = v.object({
-  slug: v.string(),
-  name: v.string(),
-  tagline: v.optional(v.string()),
-  description: v.optional(v.string()),
+  slug: str1KB(),
+  name: str1KB(),
+  tagline: v.optional(str1KB()),
+  description: v.optional(str1KB()),
   width: v.union([v.literal(38), v.literal(52)]),
   beltProducts: v.optional(v.array(ProductSchema)),
   slots: v.array(SlotSchema),
-  updatedAt: v.optional(v.string()),
+  updatedAt: v.optional(str1KB()),
 });
 
 // -- ExportBundle --
 // Invariant: schemaVersion is a known version (currently only 1)
+// Security: serialized size must be <= 256KB
 
 export const ExportBundleSchema = v.pipe(
   v.object({
@@ -245,5 +259,9 @@ export const ExportBundleSchema = v.pipe(
   v.check(
     (b) => b.schemaVersion === 1,
     'ExportBundle.schemaVersion must be a known version (currently 1)',
+  ),
+  v.check(
+    (b) => new TextEncoder().encode(JSON.stringify(b)).byteLength <= MAX_BUNDLE_BYTES,
+    `ExportBundle exceeds maximum size of ${MAX_BUNDLE_BYTES} bytes (256KB) after decompression`,
   ),
 );

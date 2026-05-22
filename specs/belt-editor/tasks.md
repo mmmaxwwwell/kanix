@@ -126,7 +126,7 @@ Pure TypeScript: snap math, hardware list, print list, BOM, action algebra, pers
 - [x] **T028** [P] Implement `site/src/lib/share/encode.ts` and `decode.ts` per FR-601, FR-604 [produces: IC-004]. Encode: `JSON.stringify` → `CompressionStream('gzip')` → `base64url`. Decode: reverse + valibot validate. Max 8KB encoded; throws `EncodingError` if exceeded.
   - Done when: unit tests pass: round-trip preserves data; bit-flipped payload throws EncodingError; >8KB payload throws sized error.
 
-- [ ] **T029** Define valibot schemas for `Attachment`, `Module`, `Belt`, `ExportBundle` in `site/src/lib/editor/schemas.ts`. Includes the security limits from spec Enterprise Infrastructure: max string length per field 1KB; max bundle size after decompression 256KB.
+- [x] **T029** Define valibot schemas for `Attachment`, `Module`, `Belt`, `ExportBundle` in `site/src/lib/editor/schemas.ts`. Includes the security limits from spec Enterprise Infrastructure: max string length per field 1KB; max bundle size after decompression 256KB.
   - Done when: unit tests pass: valid bundles parse; oversized strings reject; over-quota bundles reject.
 
 **Phase 4 checkpoint**: Editor core compiles and is unit-tested. No UI yet — every public API has a test. SC-003 and SC-010 land here.
