@@ -279,3 +279,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - **CDP perf trace via `page.context().newCDPSession(page)`**: Playwright's CDPSession gives access to `Performance.enable` / `Performance.getMetrics` for precise hydration timing. Use W3C `PerformanceNavigationTiming.responseStart` as the baseline for hydration measurement.
 - **Loadout page editor has no toolbar/save**: The `/loadouts/trainer/` EditorIsland renders BeltEditor with module slots but no Export/Save/Share toolbar — those are in Gallery at `/belt-editor/`. The Palette (role="listbox" aria-label="Attachments") is in ModuleEditorPage at `/belt-editor/new/`, not on the loadout page.
 - **User E2E tests go in `site/tests/e2e/user/`**: Following the existing pattern of `dev/`, `sys/`, `anon/` subdirectories.
+
+## T065 / T283 — W-USER-2 E2E test (touch drag on phone emulation)
+
+- **Mobile project uses `devices["iPhone 14"]`**: Added a `mobile` Playwright project with iPhone 14 config. The `test:e2e:mobile` script passes `--project mobile` to run-e2e.sh which forwards via `"$@"`.
+- **W-USER-2 workflow references Palette `role="option"` but loadout page has ModuleLibraryPanel**: The workflow spec describes "Palette" drag-to-plate-cell, but `/loadouts/trainer/` renders BeltEditor with ModuleLibraryPanel (draggable modules via dnd-kit `useDraggable`) and belt canvas. Test adapted to match actual page structure.

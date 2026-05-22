@@ -37,5 +37,18 @@ export default defineConfig({
           : {}),
       },
     },
+    {
+      name: "mobile",
+      use: {
+        ...devices["iPhone 14"],
+        ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE
+          ? {
+              launchOptions: {
+                executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
+              },
+            }
+          : {}),
+      },
+    },
   ],
 });

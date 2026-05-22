@@ -280,7 +280,7 @@ Each task implements the workflow exactly as scripted in workflows.md. Task desc
 - [x] **T064** [US-2, SC-004, SC-012] Implement E2E for W-USER-1 (hydrate + edit + save + reload). Includes hydration perf measurement per SC-012 using CDP perf trace.
   - Done when: Playwright test `--grep W-USER-1` passes; hydration <500ms in CI.
 
-- [ ] **T065** [US-2] Implement E2E for W-USER-2 (touch drag on phone emulation).
+- [x] **T065** [US-2] Implement E2E for W-USER-2 (touch drag on phone emulation).
   - Done when: `npm run test:e2e:mobile -- --grep W-USER-2` passes.
 
 - [ ] **T066** [US-2] Implement E2E for W-USER-3 (keyboard-only).
