@@ -114,3 +114,7 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - `dissolveGroup.apply` had a bug: it used a single `splice(index, 1, ...replacements)` which placed all replacements contiguously at the group's position. When the original slots were at non-contiguous indices (e.g. [0, 2]), the inverse couldn't restore them correctly. Fixed to use `originalIndices` for per-slot re-insertion in ascending order.
 - Vitest's `toEqual` treats `{variantId: undefined}` as equal to `{}` (missing key) — this does NOT cause assertion failures, contrary to what the diff output suggests.
+
+## T117 — persistence.ts (KV wrapper)
+
+- Vitest runs with jsdom environment by default in this project, so `localStorage` is available. The mock storage still needed for simulating quota errors and disabled storage.

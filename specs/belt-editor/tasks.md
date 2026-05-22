@@ -114,7 +114,7 @@ Pure TypeScript: snap math, hardware list, print list, BOM, action algebra, pers
 - [x] **T024** [SC-010] Vitest unit test: 50-step random action sequence (seeded RNG) applied forward, then undone via inverse chain, then redone — final state byte-equals direct application.
   - Done when: `test/unit/undo-redo.test.ts` passes for 100+ seeded runs.
 
-- [ ] **T025** Implement `site/src/lib/editor/persistence.ts` per FR-500, FR-501, FR-505 [produces: IC-002]. `KV<T>` wrapper around localStorage with try/catch on read/write, typed errors (`StorageError`).
+- [x] **T025** Implement `site/src/lib/editor/persistence.ts` per FR-500, FR-501, FR-505 [produces: IC-002]. `KV<T>` wrapper around localStorage with try/catch on read/write, typed errors (`StorageError`).
   - Done when: unit tests pass: read of corrupted JSON returns null + logs warning; write that exceeds quota throws StorageError; safe-mode disables writes entirely.
 
 - [ ] **T026** Implement `site/src/lib/editor/store.ts` — top-level `EditorStore` class exposing signals for state [FR-502, FR-503]. Subscribes to action dispatches; updates signals reactively; orchestrates persistence (debounced save on every action via configurable autosave; manual save commits immediately). System-supplied presets MUST be available without any localStorage entry (loaded from bundled `loadouts.ts` at init time, per FR-502). System Modules are derived from bundled Belt presets — any Module referenced by a bundled Belt is in the library as read-only.
