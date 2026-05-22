@@ -284,3 +284,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **Mobile project uses `devices["iPhone 14"]`**: Added a `mobile` Playwright project with iPhone 14 config. The `test:e2e:mobile` script passes `--project mobile` to run-e2e.sh which forwards via `"$@"`.
 - **W-USER-2 workflow references Palette `role="option"` but loadout page has ModuleLibraryPanel**: The workflow spec describes "Palette" drag-to-plate-cell, but `/loadouts/trainer/` renders BeltEditor with ModuleLibraryPanel (draggable modules via dnd-kit `useDraggable`) and belt canvas. Test adapted to match actual page structure.
+
+## T066 / T286 — W-USER-3 E2E test (keyboard-only)
+
+- **W-USER-3 workflow describes keyboard DnD (Space to grab/drop) that isn't implemented**: The actual Palette uses ArrowDown + Enter to select, not Space-to-grab. The loadout page has BeltEditor with slot buttons navigable via ArrowDown/ArrowUp and focusable via Tab. Tests cover actual keyboard behavior: Tab navigation, focus indicators, arrow key slot traversal, aria-live announcer, and no-focus-trap.
+- **Belt slot keyboard navigation uses `onFocus` + `data-slot-index` + programmatic `el?.focus()`**: ArrowDown/ArrowUp in `handleSlotKeyDown` computes the next slot index from angular order, then calls `document.querySelector('[data-slot-index="N"]')?.focus()`. The `onFocus` handler updates `focusedSlotIndex` signal which controls `--focused` CSS class and action button visibility.

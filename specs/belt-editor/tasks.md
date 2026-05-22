@@ -283,7 +283,7 @@ Each task implements the workflow exactly as scripted in workflows.md. Task desc
 - [x] **T065** [US-2] Implement E2E for W-USER-2 (touch drag on phone emulation).
   - Done when: `npm run test:e2e:mobile -- --grep W-USER-2` passes.
 
-- [ ] **T066** [US-2] Implement E2E for W-USER-3 (keyboard-only).
+- [x] **T066** [US-2] Implement E2E for W-USER-3 (keyboard-only).
   - Done when: Playwright test passes.
 
 - [ ] **T067** [US-3] Implement E2E for W-USER-4 (create Module from scratch).
