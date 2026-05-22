@@ -359,3 +359,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - **Astro `_` page prefix exclusion**: Pages starting with `_` in `src/pages/` are excluded from the build by Astro's convention (used for partials). The workflow spec references `_test-embed.astro` but the actual page must be named `test-embed.astro` to be built.
 - **BeltLayoutPanel is visual-only**: The component only renders the belt diagram (SVG + module bubbles). The "module list" and "hardware list" sections are in the `[slug].astro` page template, not in BeltLayoutPanel. The embed page only contains the belt visual.
 - **404 console errors for STL models**: The preview server may log `Failed to load resource: 404` for STL model files that aren't present locally. These are filtered out in the test since they're not application errors.
+
+## T343 / T085 — Wire test:scad-round-trip into CI
+
+- **SCAD round-trip needs xvfb-run in CI**: The test spawns OpenSCAD subprocesses which require a display server. The `test-site` job already has xvfb installed, so use `xvfb-run npm run test:scad-round-trip`.
+- **Placement in CI pipeline**: The round-trip test runs after `npm run build` (needs `.holes.json` files generated during render) and before the link/size checks.

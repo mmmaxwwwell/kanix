@@ -53,6 +53,9 @@ jobs:
       - name: Verify .holes.json files (SC-002)
         run: bash scripts/verify-holes.sh
 
+      - name: SCAD round-trip test (SC-003)
+        run: xvfb-run npm run test:scad-round-trip
+
       - name: Size budget check (SC-013)
         run: npm run size-check
 

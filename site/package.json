@@ -15,6 +15,7 @@
     "test": "bash scripts/check-links.sh && bash scripts/test-checkout.sh",
     "test:unit": "vitest run --reporter=verbose --passWithNoTests",
     "test:integration": "vitest run --reporter=verbose test/integration/",
+    "test:scad-round-trip": "vitest run --reporter=verbose test/integration/scad-round-trip.test.ts",
     "test:a11y": "bash scripts/run-a11y.sh",
     "test:e2e": "bash scripts/run-e2e.sh",
     "test:e2e:mobile": "bash scripts/run-e2e.sh --project mobile",

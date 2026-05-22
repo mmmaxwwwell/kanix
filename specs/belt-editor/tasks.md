@@ -340,7 +340,7 @@ Each task implements the workflow exactly as scripted in workflows.md. Task desc
 - [x] **T084** [SC-002] Wire `bash scripts/verify-holes.sh` into CI as a gate.
   - Done when: CI workflow runs verify-holes; fails on missing/empty `.holes.json`.
 
-- [ ] **T085** [SC-003] Wire `npm run test:scad-round-trip` into CI as a gate.
+- [x] **T085** [SC-003] Wire `npm run test:scad-round-trip` into CI as a gate.
   - Done when: CI workflow runs the round-trip test; fails on any mismatch.
 
 - [ ] **T086** Author and ship `npm run pre-pr` per plan Pre-PR gate. Runs typecheck → lint → test:unit → test:scad-round-trip → verify-holes → build → test:e2e → size-check in sequence.

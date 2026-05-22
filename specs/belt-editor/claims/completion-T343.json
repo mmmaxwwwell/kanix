@@ -1,0 +1,16 @@
+{
+  "task_id": "T343",
+  "status": "complete",
+  "summary": "Added test:scad-round-trip npm script and wired it into CI test.yml as a gating step",
+  "commands_run": [
+    {"command": "cd site && npm run test:scad-round-trip", "exit_code": 0}
+  ],
+  "files_created": ["specs/belt-editor/claims/completion-T343.json"],
+  "files_modified": [
+    "site/package.json",
+    ".github/workflows/test.yml",
+    "specs/belt-editor/tasks.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 1
+}
