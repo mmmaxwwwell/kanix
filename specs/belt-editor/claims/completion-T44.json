@@ -1,0 +1,14 @@
+{
+  "task_id": "T44",
+  "status": "complete",
+  "summary": "Installed @axe-core/playwright as devDep and added npm run test:a11y script with @a11y grep filter",
+  "commands_run": [
+    {"command": "cd site && npm install", "exit_code": 0},
+    {"command": "cd site && npm run test:a11y", "exit_code": 0},
+    {"command": "node -e \"require('@axe-core/playwright'); console.log('import OK')\"", "exit_code": 0}
+  ],
+  "files_created": [],
+  "files_modified": ["site/package.json", "site/package-lock.json", "specs/belt-editor/tasks.md"],
+  "screenshots": [],
+  "mcp_interactions": 1
+}
