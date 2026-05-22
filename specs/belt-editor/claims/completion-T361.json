@@ -1,0 +1,12 @@
+{
+  "task_id": "T361",
+  "status": "complete",
+  "summary": "Updated loadouts.md Instructions for Claude section to document Belt + Module record generation alongside legacy Loadout[], with angle normalization, module ID conventions, mount parsing, and updated attachments.ts references.",
+  "commands_run": [
+    {"command": "git diff loadouts.md", "exit_code": 0}
+  ],
+  "files_created": ["specs/belt-editor/claims/completion-T361.json"],
+  "files_modified": ["loadouts.md", "specs/belt-editor/tasks.md", "specs/belt-editor/learnings.md"],
+  "screenshots": [],
+  "mcp_interactions": 1
+}

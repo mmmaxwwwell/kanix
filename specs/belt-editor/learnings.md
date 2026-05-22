@@ -381,3 +381,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **`modules.ts` → `attachments.ts` rename**: The old `site/src/data/modules.ts` no longer exists. `loadouts.ts` imports from `attachments.ts` with backward-compatible aliases (`const modules = attachments`). CLAUDE.md had stale references to `modules.ts` in four places (loadouts section, adding-new-module checklist, pre-push checklist, tech stack).
 - **Dual schema in `loadouts.ts`**: The file now exports both legacy `Loadout[]` (for detail pages/products/pricing) and editor `Belt[]` + `Module[]` (for `/belt-editor/`). Both are generated from `loadouts.md`; the "Instructions for Claude" section in `loadouts.md` is the regeneration protocol.
+
+## T361 / T089 — loadouts.md regeneration instructions for Belt + Module
+
+- **Angle normalization**: The markdown uses signed angles (`-45`, `-90`) but Belt `angleDeg` fields must be in `[0, 360)`. The regeneration protocol now documents this normalization rule explicitly.
+- **Module ID counter includes group expansion**: A "pick one of" group with 3 candidates consumes 3 sequential module IDs. The counter increments across all expanded candidates, not just the number of module lines in the markdown.

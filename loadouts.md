@@ -16,12 +16,25 @@ When the user asks to "regenerate the loadouts" (or similar), do this:
 
 1. **Read this file end-to-end first** — every section below is part of one
    coherent dataset.
-2. **Validate module slugs against [site/src/data/modules.ts](site/src/data/modules.ts).**
-   Every slug listed under a loadout's "Modules" must exist in the `modules`
-   export. If one is missing, stop and ask — don't invent or fuzzy-match.
+2. **Validate attachment slugs against
+   [site/src/data/attachments.ts](site/src/data/attachments.ts).** Every
+   slug listed under a loadout's "Modules" must exist in the `attachments`
+   export (or `comingSoonAttachments`). If one is missing, stop and ask —
+   don't invent or fuzzy-match.
 3. **Generate `loadouts.ts`** by translating each `## Loadout: …` section
-   into a `Loadout` object. Preserve order — the order in this file is the
-   order of the cards on the homepage.
+   into **two parallel shapes**:
+   - A **legacy `Loadout` object** (powers `/loadouts/<slug>/` detail pages,
+     print lists, product sections, kit pricing).
+   - A set of **editor `Belt` + `Module` records** (powers the interactive
+     belt editor at `/belt-editor/` — top-down belt visualization, snap
+     math, collision detection). Types are defined in
+     `site/src/lib/editor/types.ts`.
+
+   Preserve order — the order in this file is the order of the cards on the
+   homepage and the order of presets in the belt editor gallery.
+
+### Part A — Legacy `Loadout[]`
+
 4. **Map fields exactly:**
    - `### Slug` → `slug`
    - `### Name` → `name`
@@ -40,7 +53,7 @@ When the user asks to "regenerate the loadouts" (or similar), do this:
      Each line becomes `{ slug, plate, variant, note }`. The `[…]` block is
      the mount STL filename (a plate or belt clip — see *Mount references*
      below). The `{variant=id}` block is optional and references a
-     `VariantOption.id` under the module's `genericVariants` (e.g. the
+     `VariantOption.id` under the attachment's variants (e.g. the
      carabiner-clip's `small` / `large` / `strong`).
      - For **multiple module instances on one plate** (e.g. two carabiner
        clips on a 2×3 plate), use a comma-separated list:
@@ -82,7 +95,70 @@ When the user asks to "regenerate the loadouts" (or similar), do this:
      print list (the user picks one). All candidate modules' products
      surface in the bottom "Products for this loadout" section as a
      "Pick one of" cluster.
-5. **Mount references.** The bracketed filename must be one of the
+
+### Part B — Editor `Belt[]` + `Module[]`
+
+5. **Generate `beltModules: EditorModule[]`** — one `Module` record per
+   module line in every loadout. For "pick one of" groups, emit one
+   `Module` per candidate slug (each with the group's shared mount).
+
+   **ID convention:** `mod-<beltSlug>-<index>` where `<index>` is a
+   zero-based counter across all modules in the loadout (including
+   expanded group candidates). Example: the Pro loadout's first module
+   is `mod-pro-0`, and a group with three candidates at index 3 produces
+   `mod-pro-3`, `mod-pro-4`, `mod-pro-5`.
+
+   **Field mapping per Module:**
+   - `id` — `mod-<beltSlug>-<index>` (see above).
+   - `name` — the attachment slug, optionally suffixed with variant info
+     in parentheses. Single variant: `"flashlight-holster-c3 (38mm)"`.
+     Multi-variant (comma-separated): `"carabiner-clip (small, small)"`.
+     No variant: just `"waste-bag-dispenser"`.
+   - `mount` — a `Plate` or `BeltClip` object derived from the bracketed
+     STL path. Parse the filename to extract `grid`, `beltWidth`, and
+     `thickness` (see *Mount references* below). Set `kind: 'plate'` for
+     `plates/…` paths, `kind: 'belt-clip'` for `belt_clip_…` paths. Set
+     `slug` to a kebab-cased short form (e.g. `"plate-3x2-38x5.3"`).
+     Leave `name`, `scadFile` as empty strings and `holes`,
+     `beltMountHoles` as empty arrays — the editor populates these at
+     runtime from the attachment registry.
+     For entries with **no mount** (e.g. `noModel: true` items), set
+     `mount: null as any`.
+   - `attachments` — an `AttachmentPlacement[]`. For a single-variant
+     or no-variant entry, emit one placement:
+     `{ attachmentSlug, variantId?, originCell: { row: 0, col: 0 }, rotation: 0 }`.
+     For a multi-variant entry (`{variant=small,small}`), emit one
+     placement per variant value, incrementing `col`:
+     ```
+     { attachmentSlug: "carabiner-clip", variantId: "small", originCell: { row: 0, col: 0 }, rotation: 0 },
+     { attachmentSlug: "carabiner-clip", variantId: "small", originCell: { row: 0, col: 1 }, rotation: 0 },
+     ```
+
+6. **Generate `belts: Belt[]`** — one `Belt` record per `## Loadout: …`
+   section.
+
+   **Field mapping per Belt:**
+   - `slug` — from `### Slug`.
+   - `name` — from `### Name`.
+   - `tagline` — from `### Tagline`.
+   - `description` — from `### Description`.
+   - `width` — `38` if `### Belt` is `1.5"`, `52` if `2"`.
+   - `beltProducts` — `[{ name, url }]` from `### Belt product` (omit
+     if no belt product).
+   - `slots` — one `Slot` per module line (not per expanded group
+     candidate). For a normal module line, emit a `SingleSlot`:
+     `{ kind: 'single', moduleId: "mod-<slug>-<N>", angleDeg }`.
+     For a "pick one of" group, emit a `GroupSlot`:
+     `{ kind: 'group', label, groupDescription?, candidateModuleIds: [...], angleDeg }`.
+
+   **Angle normalization:** negative angles from the markdown must be
+   normalized to `[0, 360)` for the `angleDeg` field. Examples:
+   `-45` → `315`, `-90` → `270`, `-135` → `225`. Entries without an
+   `{angle=…}` block get `angleDeg: 0`.
+
+### Part C — Imports, helpers, and validation
+
+7. **Mount references.** The bracketed filename must be one of the
    already-generated STL paths under `site/public/models/`. A module's
    "mount" is the plate or belt clip it bolts to.
    - Plates (under `plates/`):
@@ -101,15 +177,31 @@ When the user asks to "regenerate the loadouts" (or similar), do this:
      - `belt_clip_3x3_38mm.stl`
    Validate every bracketed value against this list before writing
    `loadouts.ts`. If a value isn't on the list, stop and ask.
-6. **Keep the `resolveLoadout()` helper and `ResolvedLoadoutModule` type
+8. **Keep the `resolveLoadout()` helper and `ResolvedLoadoutModule` type
    in `loadouts.ts` unchanged** — they're consumed by the page template.
-7. **Do not modify [site/src/data/modules.ts](site/src/data/modules.ts)**
-   during a regeneration. Loadout slugs may reference entries in either
-   `modules` (the printable list) or `comingSoonModules` (e.g. the e-collar
-   mounts). `resolveLoadout` falls back to `comingSoonModules` and the page
-   renders those entries with a "Coming Soon" badge.
-8. **Run `cd site && npm run build`** (inside `nix develop`) after writing
-   `loadouts.ts` to verify the loadout pages still build.
+9. **Keep all other helpers unchanged** — `summarizeLoadoutPrintList()`,
+   `totalLoadoutScrews()`, `collectLoadoutProducts()`, `plateLabel()`,
+   `priceLoadout()`, and their associated types are consumed by page
+   templates and must not be modified during a regeneration.
+10. **Do not modify
+   [site/src/data/attachments.ts](site/src/data/attachments.ts)** during a
+   regeneration. Loadout slugs may reference entries in either
+   `attachments` (the printable list) or `comingSoonAttachments` (e.g. the
+   e-collar mounts). `resolveLoadout` falls back to `comingSoonAttachments`
+   and the page renders those entries with a "Coming Soon" badge.
+11. **Imports.** The file must import:
+   - From `./attachments`: `attachments`, `comingSoonAttachments`, `type
+     Attachment`, `type ComingSoonAttachment`.
+   - From `../lib/editor/types`: `type Belt`, `type Module as
+     EditorModule`, `type Slot`, `type SingleSlot`, `type GroupSlot`,
+     `type Mount`, `type Plate`, `type BeltClip`, `type
+     AttachmentPlacement`.
+   It also defines backward-compatible aliases (`const modules =
+   attachments; const comingSoonModules = comingSoonAttachments`) used by
+   the legacy helpers.
+12. **Run `cd site && npm run build`** (inside `nix develop`) after writing
+   `loadouts.ts` to verify both the loadout detail pages and the belt
+   editor build correctly.
 
 ### What does *not* belong in a loadout's module list
 

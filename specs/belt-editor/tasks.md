@@ -358,7 +358,7 @@ Each task implements the workflow exactly as scripted in workflows.md. Task desc
 - [x] **T088** Update [CLAUDE.md](../../CLAUDE.md) with editor-relevant agent guidance (e.g. "When adding a new attachment: 1) author SCAD with BOSL2 anchors, 2) add entry to attachments.ts, 3) run npm run render, 4) editor picks it up automatically"). Replace the "Loadouts: edit the markdown, not the TypeScript" section with the new authoring instructions (loadouts.md still the source; new schema documented).
   - Done when: CLAUDE.md reflects the new model; the existing "Loadouts: edit the markdown" section is updated for the new shape.
 
-- [ ] **T089** [P] Update [loadouts.md](../../loadouts.md) "Instructions for Claude" section to emit Belt + Module records per the new schema (instead of LoadoutModule).
+- [x] **T089** [P] Update [loadouts.md](../../loadouts.md) "Instructions for Claude" section to emit Belt + Module records per the new schema (instead of LoadoutModule).
   - Done when: a Claude agent reading loadouts.md can regenerate `loadouts.ts` to the new shape without losing fidelity.
 
 - [ ] **T090** Visual-regression smoke test: load every preset before + after editor work; compare screenshots; flag pixel diffs >5%.
