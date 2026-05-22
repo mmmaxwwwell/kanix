@@ -1,0 +1,22 @@
+{
+  "task_id": "T236",
+  "status": "complete",
+  "summary": "Wire collision lib into Save flow: added save-validation.ts orchestrator (FR-252/253/282) and saveWithValidation() on EditorStore with snap+collision checks, skip-validation flag, loading callback, and error formatting; 9 integration tests pass",
+  "commands_run": [
+    {"command": "cd /home/max/git/kanix/site && npx vitest run test/integration/save-validation.test.ts", "exit_code": 0},
+    {"command": "cd /home/max/git/kanix/site && npm run build", "exit_code": 0},
+    {"command": "cd /home/max/git/kanix/site && npx vitest run", "exit_code": 0}
+  ],
+  "files_created": [
+    "site/src/lib/editor/save-validation.ts",
+    "site/test/integration/save-validation.test.ts",
+    "specs/belt-editor/claims/completion-T236.json"
+  ],
+  "files_modified": [
+    "site/src/lib/editor/store.ts",
+    "specs/belt-editor/tasks.md",
+    "specs/belt-editor/learnings.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 4
+}

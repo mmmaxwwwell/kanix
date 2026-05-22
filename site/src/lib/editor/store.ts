@@ -18,6 +18,12 @@ import type { Belt, Module, ImportSelection, ImportEntryResult } from './types';
 import { type Action, type EditorState, apply, invert } from './actions';
 import { KV, STORAGE_KEYS, type KVOptions } from './persistence';
 import { belts as bundledBelts, beltModules as bundledModules } from '../../data/loadouts';
+import {
+  validateModuleForSave,
+  formatValidationErrors,
+  type AttachmentLookup,
+  type SaveValidationResult,
+} from './save-validation';
 
 export interface EditorStoreOptions {
   /** Debounce interval for autosave in ms. Default: 500. */
@@ -238,6 +244,80 @@ export class EditorStore {
     this.modulesKV.write(existingModules);
 
     this.dirty.value = false;
+  }
+
+  /**
+   * Validated save: run snap + collision checks before persisting (FR-252, FR-253, FR-282).
+   *
+   * @param lookup        Resolves attachmentSlug → Attachment for snap/collision math.
+   * @param skipCollisions If true, skip collision check; saved Modules get `validatedCollisions: false` (FR-282 b).
+   * @param onLoadingCollisions Optional callback invoked when the collision worker is being lazy-loaded (FR-282 a toast).
+   * @returns Validation result. If `valid`, the save was committed; otherwise it was blocked.
+   */
+  async saveWithValidation(
+    lookup: AttachmentLookup,
+    skipCollisions = false,
+    onLoadingCollisions?: () => void,
+  ): Promise<SaveValidationResult> {
+    const { modules } = this.state.value;
+
+    // Notify caller that collision worker is loading (for toast UI)
+    if (!skipCollisions && onLoadingCollisions) {
+      onLoadingCollisions();
+    }
+
+    // Validate every module in the active editor state
+    const allResults: SaveValidationResult[] = [];
+    for (const mod of modules) {
+      if (mod.attachments.length === 0) continue;
+      const result = await validateModuleForSave(mod, lookup, skipCollisions);
+      allResults.push(result);
+    }
+
+    // Merge results
+    const merged: SaveValidationResult = {
+      valid: allResults.every((r) => r.valid),
+      snapErrors: allResults.flatMap((r) => r.snapErrors),
+      collisionErrors: allResults.flatMap((r) => r.collisionErrors),
+      collisionsChecked: allResults.every((r) => r.collisionsChecked),
+    };
+
+    if (!merged.valid) {
+      // Block save — return errors for UI to display (FR-253)
+      return merged;
+    }
+
+    // If collisions were skipped, mark modules with validatedCollisions: false (FR-282 b)
+    if (skipCollisions) {
+      const updatedModules = modules.map((mod) =>
+        mod.attachments.length > 0
+          ? { ...mod, validatedCollisions: false as const }
+          : mod,
+      );
+      this.state.value = { ...this.state.value, modules: updatedModules };
+    } else {
+      // Collision validation passed — remove the flag if it was set previously
+      const updatedModules = modules.map((mod) => {
+        if ('validatedCollisions' in mod) {
+          const { validatedCollisions: _, ...rest } = mod;
+          return rest as Module;
+        }
+        return mod;
+      });
+      this.state.value = { ...this.state.value, modules: updatedModules };
+    }
+
+    // Commit to persistence
+    this.save();
+
+    return merged;
+  }
+
+  /**
+   * Build a human-readable error string from a failed validation (FR-253).
+   */
+  static formatValidationErrors(result: SaveValidationResult): string {
+    return formatValidationErrors(result);
   }
 
   /** Check if a module id belongs to the system (bundled) set. */

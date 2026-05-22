@@ -219,3 +219,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **Vite `manualChunks` in `astro.config.mjs`** is needed to create named chunks (e.g. `editor-core`) for size-limit tracking. Without it, Astro/Vite uses hash-only names that don't match size-limit globs.
 - **Worker chunks aren't built until referenced**: The collision worker only appears in the build output when T053's lazy-loader references it via `new Worker(new URL(...))`. The `collision-lib` size-limit entry should be added then.
+
+## T054 — Wire collision lib into Save flow
+
+- **Test fixture alignment**: When constructing test Modules, attachment holes must actually align with mount holes at the specified originCell. An attachment placed at the edge of a plate (e.g. col=2 on a 3-column plate) may have holes that extend beyond the plate bounds, causing snap validation to fail with < 2 aligned bolts.
+- **`collisionsChecked` edge cases**: A module with 0 or 1 attachments should report `collisionsChecked: false` (no pairs to check) but remain `valid: true`. The `saveWithValidation` method skips collision validation entirely for empty-attachment modules.
