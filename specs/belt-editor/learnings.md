@@ -24,3 +24,9 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - Fix: `vitest.integration.config.ts` now includes no files when DATABASE_URL is absent (vitest exits 0 via "no test files found"); `test:watch` falls back to `vitest run` when stdin is not a TTY; `site/scripts/run-e2e.sh` checks service availability before launching Playwright.
 - The test-reporter's vacuous-run guard (exit 1 on 0 pass + 0 fail) does NOT fire when vitest has zero included files — vitest exits before the reporter's `onFinished` hook.
 
+## Runner-verify fix — phase1-scad-prerequisites-p (RV attempt #2)
+
+- Attempt #1's env-var-presence check for `test:integration` fails when DATABASE_URL is set in `.env` but Postgres isn't running. Fix: wrapper script (`api/scripts/run-integration.sh`) probes actual DB connectivity via `pg_isready` / `nc` / `/dev/tcp` before running vitest.
+- Attempt #1's TTY detection (`test -t 0`) for `test:watch` fails when the runner provides a pseudo-TTY. Fix: changed `test:watch` to always run `vitest run` — watch mode is for interactive developer use only.
+- The runner's environment likely sources `.env` or inherits DATABASE_URL from the parent process. Guards based on env var absence are unreliable; always probe the actual service.
+
