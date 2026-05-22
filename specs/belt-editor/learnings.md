@@ -266,3 +266,10 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - **Playwright `javaScriptEnabled: false`**: Use `test.use({ javaScriptEnabled: false })` at the describe level — this disables JS for the entire context, unlike the non-existent `page.setJavaScriptEnabled()`.
 - **`client:only` requires `<noscript>` fallback**: Astro's `client:only="preact"` renders nothing at build time. For SC-007/FR-653 compliance, add a `<noscript>` section with static SSG content for crawlers.
 - **Nix Playwright browsers**: Chromium is at `/nix/store/…-playwright-chromium/chrome-linux64/chrome` — set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` env var. The Playwright config already reads this.
+
+## T060 — W-DEV-1 E2E test (cold dev start → working editor)
+
+- **`requestIdleCallback` never fires in headless Chrome**: Astro's `client:idle` directive relies on `requestIdleCallback`, which is indefinitely delayed in headless Chromium. Fix: use `page.addInitScript()` to shim `requestIdleCallback` with an immediate `requestAnimationFrame` wrapper BEFORE `page.goto()`. The shim must run before page scripts load — `page.evaluate()` is too late.
+- **`waitForSelector` defaults to `state: "visible"`**: The `[data-editor-hydrated]` attribute is set on `.editor-island`, which can have zero dimensions (hidden). Use `state: "attached"` to detect attribute presence regardless of visibility.
+- **BeltLayoutPanel hidden after hydration**: EditorIsland sets `.belt-layout-panel { display: none }` via `requestAnimationFrame` after BeltEditor lazy-loads. Use `toBeAttached()` not `toBeVisible()` for belt panel assertions.
+- **HMR test targets `[slug].astro`**: Palette.tsx is not rendered on the loadout page (only in the editor gallery). Modify the Astro page template itself to test HMR — inject a `data-hmr-test` attribute on the `<h1>` heading.

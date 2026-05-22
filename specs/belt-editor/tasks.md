@@ -265,7 +265,7 @@ Lazy-loaded chunk. Editor remains usable without it.
 
 Each task implements the workflow exactly as scripted in workflows.md. Task description references the workflow ID; the workflow file is the spec.
 
-- [ ] **T060** [P] Implement E2E for W-DEV-1 per workflows.md. `npm run dev` produces working editor; HMR works.
+- [x] **T060** [P] Implement E2E for W-DEV-1 per workflows.md. `npm run dev` produces working editor; HMR works.
   - Done when: Playwright test `--grep W-DEV-1` passes.
 
 - [x] **T061** [P] Implement E2E for W-DEV-2, W-DEV-3, W-DEV-4, W-DEV-5, W-DEV-6, W-DEV-7, W-DEV-8 (one Playwright test case per workflow, grouped under `test/e2e/dev/*.spec.ts`). Each workflow becomes one test case; the test's name includes the workflow id so `--grep "W-DEV-N"` selects it.
