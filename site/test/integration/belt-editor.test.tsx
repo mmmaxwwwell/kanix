@@ -3,21 +3,63 @@ import { render } from 'preact';
 import { act } from 'preact/test-utils';
 import type { Belt, Module, SingleSlot } from '../../src/lib/editor/types';
 import type { Action } from '../../src/lib/editor/actions';
-import BeltEditor from '../../src/components/editor/BeltEditor';
+
+/**
+ * dnd-kit hooks rely on DOM measurement (getBoundingClientRect) which
+ * returns zeros in jsdom. We mock DndContext, useDroppable, useDraggable,
+ * and useDndMonitor to:
+ *   1. verify the component wires hooks correctly,
+ *   2. capture the onDragEnd handler so we can invoke it with mock events,
+ *   3. avoid real DndContext dependency in the test harness.
+ */
+let capturedMonitorHandlers: Record<string, Function> = {};
+const registeredDroppables: Array<{ id: string; data: any }> = [];
+const registeredDraggables: Array<{ id: string; data: any; disabled?: boolean }> = [];
+
+vi.mock('@dnd-kit/core', () => ({
+  DndContext: ({ children }: { children: any }) => children,
+  useDroppable: ({ id, data }: { id: string; data: any }) => {
+    registeredDroppables.push({ id, data });
+    return {
+      setNodeRef: () => {},
+      isOver: false,
+      active: null,
+      over: null,
+    };
+  },
+  useDraggable: ({ id, data, disabled }: { id: string; data: any; disabled?: boolean }) => {
+    registeredDraggables.push({ id, data, disabled });
+    return {
+      attributes: { role: 'button', tabIndex: 0 },
+      listeners: {},
+      setNodeRef: () => {},
+      isDragging: false,
+      transform: null,
+    };
+  },
+  useDndMonitor: (handlers: Record<string, Function>) => {
+    capturedMonitorHandlers = handlers;
+  },
+}));
+
+// Import after mock so the mock is in place
+const { default: BeltEditor } = await import(
+  '../../src/components/editor/BeltEditor'
+);
 
 // -- Test fixtures --
 
-function makeModule(id: string, name: string): Module {
+function makeModule(id: string, name: string, beltWidth: 38 | 52 = 52): Module {
   return {
     id,
     name,
     mount: {
       kind: 'plate',
-      slug: 'plate-3x2-52x12',
+      slug: `plate-3x2-${beltWidth}x12`,
       name: 'Test Plate',
       grid: '3x2',
       thickness: 12,
-      beltWidth: 52,
+      beltWidth,
       scadFile: 'scad/plate.scad',
       stlFile: 'plate.stl',
       holes: [],
@@ -55,6 +97,9 @@ let container: HTMLDivElement;
 function setup() {
   container = document.createElement('div');
   document.body.appendChild(container);
+  capturedMonitorHandlers = {};
+  registeredDroppables.length = 0;
+  registeredDraggables.length = 0;
 }
 
 function teardown() {
@@ -179,9 +224,8 @@ describe('BeltEditor', () => {
 
     it('slots group has aria-label "Belt slots"', () => {
       renderBeltEditor();
-      const group = container.querySelector('[role="group"]');
+      const group = container.querySelector('[aria-label="Belt slots"]');
       expect(group).toBeTruthy();
-      expect(group!.getAttribute('aria-label')).toBe('Belt slots');
     });
   });
 
@@ -314,6 +358,193 @@ describe('BeltEditor', () => {
 
       const buttons = container.querySelectorAll('.belt-slot');
       expect(buttons).toHaveLength(0);
+    });
+  });
+
+  describe('Module library panel (FR-401)', () => {
+    it('renders the module library panel', () => {
+      renderBeltEditor();
+      const panel = container.querySelector('.module-library-panel');
+      expect(panel).toBeTruthy();
+    });
+
+    it('lists all modules by name', () => {
+      renderBeltEditor();
+      const items = container.querySelectorAll('.module-library-item');
+      expect(items).toHaveLength(3);
+      const names = Array.from(items).map(
+        (el) => el.querySelector('.module-library-item__name')?.textContent
+      );
+      expect(names).toContain('Leash Holder');
+      expect(names).toContain('Treat Pouch');
+      expect(names).toContain('Clicker Mount');
+    });
+
+    it('has a search/filter input', () => {
+      renderBeltEditor();
+      const input = container.querySelector('#module-library-filter');
+      expect(input).toBeTruthy();
+      expect(input!.getAttribute('type')).toBe('search');
+    });
+
+    it('each module item has a drag grip', () => {
+      renderBeltEditor();
+      const grips = container.querySelectorAll('.module-library-item__grip');
+      expect(grips).toHaveLength(3);
+    });
+
+    it('registers a useDraggable for each module', () => {
+      renderBeltEditor();
+      const moduleDraggables = registeredDraggables.filter(
+        (d) => d.data?.type === 'module'
+      );
+      expect(moduleDraggables).toHaveLength(3);
+      const ids = moduleDraggables.map((d) => d.data.moduleId);
+      expect(ids).toContain('mod-a');
+      expect(ids).toContain('mod-b');
+      expect(ids).toContain('mod-c');
+    });
+  });
+
+  describe('belt canvas drop target', () => {
+    it('registers belt-canvas as a droppable', () => {
+      renderBeltEditor();
+      const beltDroppable = registeredDroppables.find(
+        (d) => d.id === 'belt-canvas'
+      );
+      expect(beltDroppable).toBeTruthy();
+      expect(beltDroppable!.data.type).toBe('belt-canvas');
+    });
+  });
+
+  describe('drag Module from library, drop at 90° (FR-402)', () => {
+    it('shows angle prompt on drop, then dispatches placeSlot at confirmed angle', () => {
+      const dispatch = vi.fn();
+      renderBeltEditor({ belt: makeBelt([]), dispatch });
+
+      // Simulate dnd-kit onDragEnd: module dropped onto belt canvas
+      act(() => {
+        capturedMonitorHandlers.onDragEnd?.({
+          active: { id: 'module-mod-a', data: { current: { type: 'module', moduleId: 'mod-a' } } },
+          over: { id: 'belt-canvas', data: { current: { type: 'belt-canvas' } } },
+        });
+      });
+
+      // Angle prompt should appear
+      const prompt = container.querySelector('.angle-prompt');
+      expect(prompt).toBeTruthy();
+
+      // Set angle to 90° by clicking the 90° snap button
+      const snapButtons = container.querySelectorAll('.angle-prompt__snap');
+      const snap90 = Array.from(snapButtons).find((b) => b.textContent === '90°');
+      expect(snap90).toBeTruthy();
+      act(() => {
+        (snap90 as HTMLElement).click();
+      });
+
+      // Click "Place" to confirm
+      const confirmBtn = container.querySelector('.angle-prompt__confirm') as HTMLElement;
+      expect(confirmBtn).toBeTruthy();
+      act(() => {
+        confirmBtn.click();
+      });
+
+      // Verify dispatch was called with placeSlot at 90°
+      expect(dispatch).toHaveBeenCalledWith({
+        type: 'placeSlot',
+        slot: {
+          kind: 'single',
+          moduleId: 'mod-a',
+          angleDeg: 90,
+        },
+      });
+
+      // Prompt should be gone
+      expect(container.querySelector('.angle-prompt')).toBeNull();
+    });
+
+    it('cancelling the angle prompt does not dispatch', () => {
+      const dispatch = vi.fn();
+      renderBeltEditor({ belt: makeBelt([]), dispatch });
+
+      act(() => {
+        capturedMonitorHandlers.onDragEnd?.({
+          active: { id: 'module-mod-b', data: { current: { type: 'module', moduleId: 'mod-b' } } },
+          over: { id: 'belt-canvas', data: { current: { type: 'belt-canvas' } } },
+        });
+      });
+
+      expect(container.querySelector('.angle-prompt')).toBeTruthy();
+
+      const cancelBtn = container.querySelector('.angle-prompt__cancel') as HTMLElement;
+      act(() => {
+        cancelBtn.click();
+      });
+
+      expect(dispatch).not.toHaveBeenCalled();
+      expect(container.querySelector('.angle-prompt')).toBeNull();
+    });
+  });
+
+  describe('mount↔belt compatibility (FR-153)', () => {
+    it('shows error when dropping a module incompatible with the belt width', () => {
+      const incompatibleMod = makeModule('mod-38', 'Narrow Module', 38);
+      const dispatch = vi.fn();
+      renderBeltEditor({
+        belt: makeBelt([]),
+        modules: [MOD_A, incompatibleMod],
+        dispatch,
+      });
+
+      act(() => {
+        capturedMonitorHandlers.onDragEnd?.({
+          active: { id: 'module-mod-38', data: { current: { type: 'module', moduleId: 'mod-38' } } },
+          over: { id: 'belt-canvas', data: { current: { type: 'belt-canvas' } } },
+        });
+      });
+
+      // Should NOT show angle prompt
+      expect(container.querySelector('.angle-prompt')).toBeNull();
+
+      // Should show error
+      const error = container.querySelector('.belt-editor__error');
+      expect(error).toBeTruthy();
+      expect(error!.textContent).toContain('38mm');
+      expect(error!.textContent).toContain('52mm');
+      expect(error!.getAttribute('role')).toBe('alert');
+
+      // Should NOT dispatch
+      expect(dispatch).not.toHaveBeenCalled();
+    });
+
+    it('marks incompatible modules as disabled in the library', () => {
+      const incompatibleMod = makeModule('mod-38', 'Narrow Module', 38);
+      renderBeltEditor({
+        modules: [MOD_A, incompatibleMod],
+      });
+
+      const incompatibleItem = container.querySelector('[data-module-id="mod-38"]');
+      expect(incompatibleItem).toBeTruthy();
+      expect(incompatibleItem!.getAttribute('aria-disabled')).toBe('true');
+      expect(incompatibleItem!.classList.contains('module-library-item--incompatible')).toBe(true);
+
+      // Error message visible on the item
+      const errorSpan = incompatibleItem!.querySelector('.module-library-item__error');
+      expect(errorSpan).toBeTruthy();
+      expect(errorSpan!.textContent).toContain('38mm');
+
+      // The draggable should be registered as disabled
+      const draggable = registeredDraggables.find((d) => d.id === 'module-mod-38');
+      expect(draggable?.disabled).toBe(true);
+    });
+
+    it('compatible modules are not disabled', () => {
+      renderBeltEditor();
+
+      const item = container.querySelector('[data-module-id="mod-a"]');
+      expect(item).toBeTruthy();
+      expect(item!.getAttribute('aria-disabled')).toBe('false');
+      expect(item!.classList.contains('module-library-item--incompatible')).toBe(false);
     });
   });
 });

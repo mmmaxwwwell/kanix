@@ -1,0 +1,21 @@
+{
+  "task_id": "T165",
+  "status": "complete",
+  "summary": "Implemented ModuleLibraryPanel with dnd-kit drag handles, BeltEditor DndContext + useDroppable integration, AnglePrompt dialog on drop (FR-402), and mount↔belt width compatibility enforcement (FR-153). 30 integration tests pass.",
+  "commands_run": [
+    {"command": "cd /home/max/git/kanix/site && npx vitest run test/integration/belt-editor.test.tsx", "exit_code": 0},
+    {"command": "cd /home/max/git/kanix/site && npm run build", "exit_code": 0}
+  ],
+  "files_created": [
+    "site/src/components/editor/ModuleLibraryPanel.tsx",
+    "site/src/components/editor/AnglePrompt.tsx"
+  ],
+  "files_modified": [
+    "site/src/components/editor/BeltEditor.tsx",
+    "site/test/integration/belt-editor.test.tsx",
+    "specs/belt-editor/tasks.md",
+    "specs/belt-editor/learnings.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 4
+}

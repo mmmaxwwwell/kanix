@@ -155,3 +155,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **SVG coordinate system reuse**: BeltLayoutPanel.astro uses `viewBox="0 0 100 100"` with belt center at (50,50), radius 38. BeltEditor.tsx reuses these exact constants for visual consistency. The `angleToXY` function matches BeltLayoutPanel's dot positioning: `x = CX + R * sin(angle)`, `y = CY - R * cos(angle)` (0° = top/front, clockwise).
 - **Slot buttons as HTML overlay, not SVG foreignObject**: Using positioned HTML `<button>` elements over the SVG (rather than SVG `<foreignObject>`) avoids jsdom limitations in tests and gives proper ARIA keyboard support out of the box. Each slot gets `role="button"` with `aria-label="<name> at <angle>°"` per FR-753.
+
+## T037 — Module library panel + drag-and-drop
+
+- **dnd-kit mocking pattern for BeltEditor**: BeltEditor wraps its inner component in `<DndContext>`. Tests mock `DndContext` as a passthrough (`({ children }) => children`), and mock `useDroppable`/`useDraggable`/`useDndMonitor` to capture registered hooks and handlers. This matches the existing pattern from `plate-editor.test.tsx`.
+- **Mount↔belt compatibility is on `mount.beltWidth` vs `belt.width`**: Both are `38 | 52`. The grid-to-width mapping (2-row = 38mm, 3-row = 52mm per FR-150/FR-151) is already baked into the Plate/BeltClip type — no need to re-derive it. Just compare `mod.mount.beltWidth === belt.width`.
