@@ -1,0 +1,12 @@
+{
+  "task_id": "T340",
+  "status": "complete",
+  "summary": "Added verify-holes.sh as a CI gate step in test.yml (SC-002), runs after site build and fails on missing/empty .holes.json",
+  "commands_run": [
+    {"command": "cd site && bash scripts/verify-holes.sh", "exit_code": 0}
+  ],
+  "files_created": ["specs/belt-editor/claims/completion-T340.json"],
+  "files_modified": [".github/workflows/test.yml", "specs/belt-editor/tasks.md"],
+  "screenshots": [],
+  "mcp_interactions": 1
+}

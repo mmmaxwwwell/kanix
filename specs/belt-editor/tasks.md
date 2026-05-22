@@ -337,7 +337,7 @@ Each task implements the workflow exactly as scripted in workflows.md. Task desc
 - [x] **T083** [SC-013] Wire `npm run size-check` into CI as a gate.
   - Done when: `.github/workflows/test.yml` runs `npm run size-check` and fails the job on budget breach.
 
-- [ ] **T084** [SC-002] Wire `bash scripts/verify-holes.sh` into CI as a gate.
+- [x] **T084** [SC-002] Wire `bash scripts/verify-holes.sh` into CI as a gate.
   - Done when: CI workflow runs verify-holes; fails on missing/empty `.holes.json`.
 
 - [ ] **T085** [SC-003] Wire `npm run test:scad-round-trip` into CI as a gate.

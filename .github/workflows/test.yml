@@ -50,6 +50,9 @@ jobs:
       - name: Build site
         run: xvfb-run npm run build
 
+      - name: Verify .holes.json files (SC-002)
+        run: bash scripts/verify-holes.sh
+
       - name: Size budget check (SC-013)
         run: npm run size-check
 
