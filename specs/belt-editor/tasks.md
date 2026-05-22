@@ -301,7 +301,7 @@ Each task implements the workflow exactly as scripted in workflows.md. Task desc
 - [x] **T071** [US-8] Implement E2E for W-USER-8 (reset preset).
   - Done when: Playwright test passes.
 
-- [ ] **T072** [US-9] Implement E2E for W-USER-9 ("pick one of" group).
+- [x] **T072** [US-9] Implement E2E for W-USER-9 ("pick one of" group).
   - Done when: Playwright test passes.
 
 - [ ] **T073** [SC-010] Implement E2E for W-USER-10 (undo/redo sequence).

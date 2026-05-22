@@ -309,3 +309,9 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **Preset override detection**: `hasPresetOverride(slug)` returns true only when a user-saved belt in `kanix.belts.v1` has the same slug as a bundled system belt. The `allBelts` computed merges user overrides over system belts, so the overridden name (not the original) is used in `aria-label` attributes.
 - **No toast on reset**: The workflow spec mentions a toast "Restored to original." but the implementation doesn't show one — `onResetPreset` calls `store.resetPreset()` without setting `toast.value`. The confirm dialog and localStorage removal work correctly.
+
+## T304 / T072 — W-USER-9 E2E test (pick one of group)
+
+- **Group creation via checkbox selection**: ModuleLibraryPanel uses per-module checkboxes (`.module-library-item__select`) with `onClick` + `stopPropagation`. The "Group as alternatives" button only renders when `selectedIds.size >= 2`. For E2E, click checkboxes directly rather than using shift-click.
+- **GroupPrompt angle snap buttons**: Quick-angle buttons in GroupPrompt use class `.group-prompt__snap` with text like "90°". The angle input `#group-angle-input` can also be filled directly. The confirm button is `.group-prompt__confirm`.
+- **Hardware worst-case for groups**: `hardwareList` picks the candidate with `max(totalBolts)` per FR-703. Seed modules with different bolt counts to verify the worst-case selection in tests.
