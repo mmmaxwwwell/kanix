@@ -160,3 +160,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **dnd-kit mocking pattern for BeltEditor**: BeltEditor wraps its inner component in `<DndContext>`. Tests mock `DndContext` as a passthrough (`({ children }) => children`), and mock `useDroppable`/`useDraggable`/`useDndMonitor` to capture registered hooks and handlers. This matches the existing pattern from `plate-editor.test.tsx`.
 - **Mount↔belt compatibility is on `mount.beltWidth` vs `belt.width`**: Both are `38 | 52`. The grid-to-width mapping (2-row = 38mm, 3-row = 52mm per FR-150/FR-151) is already baked into the Plate/BeltClip type — no need to re-derive it. Just compare `mod.mount.beltWidth === belt.width`.
+
+## T038 — Slot angle adjustment, removal, hardware total
+
+- **DOM structure change**: Slots went from `<button class="belt-slot">` to `<div class="belt-slot"><button class="belt-slot__main">` to accommodate action buttons (edit-angle, remove) alongside the main slot button. Tests must query `.belt-slot__main` for role/aria-label and `.belt-slot` for data-angle/data-slot-index.
+- **`hardwareList()` needs `attachmentRegistry`**: The live hardware total reuses the existing `hardwareList()` function from `hardware-list.ts`. It needs an attachment registry Map — passed as an optional prop. With no registry, it still counts mount holes and belt-mount holes correctly (just no attachment alignment data).

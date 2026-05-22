@@ -165,7 +165,7 @@ Pure TypeScript: snap math, hardware list, print list, BOM, action algebra, pers
 - [x] **T037** [US-4] Implement Module library panel on the belt editor per FR-153, FR-401. Drag handle per Module; drag-and-drop to belt via dnd-kit `useDraggable` + canvas-level `useDroppable`. On drop, prompts for angle (numeric input + visual snap) per FR-402. Enforce mount↔belt compatibility per FR-153: any Module whose `mount.beltWidth` differs from the current Belt's `width` is rejected on drop with a clear error citing the mismatch (FR-150, FR-151, FR-152 form the compat matrix).
   - Done when: integration test: drag a Module from the library, drop at 90°, assert the slot exists at that angle.
 
-- [ ] **T038** [US-4] Implement slot angle adjustment (drag along belt or type exact value, FR-403), slot removal (FR-404), and live hardware total (FR-405).
+- [x] **T038** [US-4] Implement slot angle adjustment (drag along belt or type exact value, FR-403), slot removal (FR-404), and live hardware total (FR-405).
   - Done when: integration tests pass for each interaction.
 
 - [ ] **T039** [US-9] Implement "Pick One Of" group creation per FR-450, FR-451, FR-452, FR-455. Multi-select 2+ Modules from library → "Group as alternatives" action (FR-451) → enter label + angle → GroupSlot stored per FR-450 → rendered as a single visual slot showing first candidate with "pick 1 of N" badge per FR-452. Hardware list rollup for group slots uses worst-case (max-bolts) candidate per FR-455. (Print/BOM emission per FR-453/454 is implemented in T022.)

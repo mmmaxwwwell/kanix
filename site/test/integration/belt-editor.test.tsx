@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import { render } from 'preact';
 import { act } from 'preact/test-utils';
-import type { Belt, Module, SingleSlot } from '../../src/lib/editor/types';
+import type { Belt, Module, SingleSlot, HoleSpec } from '../../src/lib/editor/types';
 import type { Action } from '../../src/lib/editor/actions';
 
 /**
@@ -49,6 +49,10 @@ const { default: BeltEditor } = await import(
 
 // -- Test fixtures --
 
+function makeHole(name: string, x: number, y: number): HoleSpec {
+  return { name, x, y, z: 0, normal: [0, 0, 1], boltSize: 'M3' };
+}
+
 function makeModule(id: string, name: string, beltWidth: 38 | 52 = 52): Module {
   return {
     id,
@@ -62,8 +66,8 @@ function makeModule(id: string, name: string, beltWidth: 38 | 52 = 52): Module {
       beltWidth,
       scadFile: 'scad/plate.scad',
       stlFile: 'plate.stl',
-      holes: [],
-      beltMountHoles: [],
+      holes: [makeHole('bolt_1_1', 0, 0), makeHole('bolt_2_1', 10, 0)],
+      beltMountHoles: [makeHole('belt_1', 5, -5)],
     },
     attachments: [],
   };
@@ -113,16 +117,24 @@ function renderBeltEditor(overrides?: Partial<{
   belt: Belt;
   modules: Module[];
   dispatch: (a: Action) => void;
+  attachmentRegistry: Map<string, { holes: HoleSpec[]; variants?: Array<{ id: string; holes: HoleSpec[] }> }>;
 }>) {
   const props = {
     belt: overrides?.belt ?? THREE_SLOT_BELT,
     modules: overrides?.modules ?? MODULES,
     dispatch: overrides?.dispatch ?? vi.fn(),
+    attachmentRegistry: overrides?.attachmentRegistry,
   };
   act(() => {
     render(<BeltEditor {...props} />, container);
   });
   return props;
+}
+
+/** Get the main button inside a .belt-slot wrapper. */
+function getSlotButton(angle: number): HTMLElement | null {
+  const wrapper = container.querySelector(`[data-angle="${angle}"]`);
+  return wrapper?.querySelector('.belt-slot__main') as HTMLElement | null;
 }
 
 // -- Tests --
@@ -174,16 +186,16 @@ describe('BeltEditor', () => {
   });
 
   describe('slot rendering with 3 slots at 0°, 90°, 270°', () => {
-    it('renders 3 slot buttons', () => {
+    it('renders 3 slot wrappers', () => {
       renderBeltEditor();
-      const buttons = container.querySelectorAll('.belt-slot');
-      expect(buttons).toHaveLength(3);
+      const slots = container.querySelectorAll('.belt-slot');
+      expect(slots).toHaveLength(3);
     });
 
     it('positions each slot at its angle', () => {
       renderBeltEditor();
-      const buttons = container.querySelectorAll('.belt-slot');
-      const angles = Array.from(buttons).map((b) =>
+      const slots = container.querySelectorAll('.belt-slot');
+      const angles = Array.from(slots).map((b) =>
         Number(b.getAttribute('data-angle'))
       );
       expect(angles).toContain(0);
@@ -193,9 +205,9 @@ describe('BeltEditor', () => {
   });
 
   describe('ARIA accessible names (FR-753)', () => {
-    it('each slot has role="button"', () => {
+    it('each slot main button has role="button"', () => {
       renderBeltEditor();
-      const buttons = container.querySelectorAll('.belt-slot');
+      const buttons = container.querySelectorAll('.belt-slot__main');
       for (const btn of buttons) {
         expect(btn.getAttribute('role')).toBe('button');
       }
@@ -203,21 +215,21 @@ describe('BeltEditor', () => {
 
     it('slot at 0° has aria-label "Leash Holder at 0°"', () => {
       renderBeltEditor();
-      const btn = container.querySelector('[data-angle="0"]');
+      const btn = getSlotButton(0);
       expect(btn).toBeTruthy();
       expect(btn!.getAttribute('aria-label')).toBe('Leash Holder at 0°');
     });
 
     it('slot at 90° has aria-label "Treat Pouch at 90°"', () => {
       renderBeltEditor();
-      const btn = container.querySelector('[data-angle="90"]');
+      const btn = getSlotButton(90);
       expect(btn).toBeTruthy();
       expect(btn!.getAttribute('aria-label')).toBe('Treat Pouch at 90°');
     });
 
     it('slot at 270° has aria-label "Clicker Mount at 270°"', () => {
       renderBeltEditor();
-      const btn = container.querySelector('[data-angle="270"]');
+      const btn = getSlotButton(270);
       expect(btn).toBeTruthy();
       expect(btn!.getAttribute('aria-label')).toBe('Clicker Mount at 270°');
     });
@@ -232,7 +244,7 @@ describe('BeltEditor', () => {
   describe('arrow-key navigation in angular order (FR-753)', () => {
     it('ArrowRight moves focus from 0° to 90° (next in angular order)', () => {
       renderBeltEditor();
-      const btn0 = container.querySelector('[data-angle="0"]') as HTMLElement;
+      const btn0 = getSlotButton(0)!;
       expect(btn0).toBeTruthy();
 
       act(() => {
@@ -247,13 +259,13 @@ describe('BeltEditor', () => {
       });
 
       // After ArrowRight from 0°, next in angular order is 90°
-      const btn90 = container.querySelector('[data-angle="90"]') as HTMLElement;
-      expect(btn90.classList.contains('belt-slot--focused')).toBe(true);
+      const slot90 = container.querySelector('[data-angle="90"]') as HTMLElement;
+      expect(slot90.classList.contains('belt-slot--focused')).toBe(true);
     });
 
     it('ArrowLeft moves focus from 90° to 0° (previous in angular order)', () => {
       renderBeltEditor();
-      const btn90 = container.querySelector('[data-angle="90"]') as HTMLElement;
+      const btn90 = getSlotButton(90)!;
       expect(btn90).toBeTruthy();
 
       act(() => {
@@ -267,13 +279,13 @@ describe('BeltEditor', () => {
         );
       });
 
-      const btn0 = container.querySelector('[data-angle="0"]') as HTMLElement;
-      expect(btn0.classList.contains('belt-slot--focused')).toBe(true);
+      const slot0 = container.querySelector('[data-angle="0"]') as HTMLElement;
+      expect(slot0.classList.contains('belt-slot--focused')).toBe(true);
     });
 
     it('ArrowRight wraps from last slot (270°) to first (0°)', () => {
       renderBeltEditor();
-      const btn270 = container.querySelector('[data-angle="270"]') as HTMLElement;
+      const btn270 = getSlotButton(270)!;
 
       act(() => {
         btn270.focus();
@@ -286,13 +298,13 @@ describe('BeltEditor', () => {
         );
       });
 
-      const btn0 = container.querySelector('[data-angle="0"]') as HTMLElement;
-      expect(btn0.classList.contains('belt-slot--focused')).toBe(true);
+      const slot0 = container.querySelector('[data-angle="0"]') as HTMLElement;
+      expect(slot0.classList.contains('belt-slot--focused')).toBe(true);
     });
 
     it('ArrowDown also moves to next slot (same as ArrowRight)', () => {
       renderBeltEditor();
-      const btn0 = container.querySelector('[data-angle="0"]') as HTMLElement;
+      const btn0 = getSlotButton(0)!;
 
       act(() => {
         btn0.focus();
@@ -305,13 +317,13 @@ describe('BeltEditor', () => {
         );
       });
 
-      const btn90 = container.querySelector('[data-angle="90"]') as HTMLElement;
-      expect(btn90.classList.contains('belt-slot--focused')).toBe(true);
+      const slot90 = container.querySelector('[data-angle="90"]') as HTMLElement;
+      expect(slot90.classList.contains('belt-slot--focused')).toBe(true);
     });
 
     it('ArrowUp also moves to previous slot (same as ArrowLeft)', () => {
       renderBeltEditor();
-      const btn90 = container.querySelector('[data-angle="90"]') as HTMLElement;
+      const btn90 = getSlotButton(90)!;
 
       act(() => {
         btn90.focus();
@@ -324,8 +336,8 @@ describe('BeltEditor', () => {
         );
       });
 
-      const btn0 = container.querySelector('[data-angle="0"]') as HTMLElement;
-      expect(btn0.classList.contains('belt-slot--focused')).toBe(true);
+      const slot0 = container.querySelector('[data-angle="0"]') as HTMLElement;
+      expect(slot0.classList.contains('belt-slot--focused')).toBe(true);
     });
   });
 
@@ -342,7 +354,7 @@ describe('BeltEditor', () => {
       ];
       renderBeltEditor({ belt });
 
-      const btn = container.querySelector('[data-angle="45"]');
+      const btn = getSlotButton(45);
       expect(btn).toBeTruthy();
       expect(btn!.getAttribute('aria-label')).toBe('E-Collar Holster at 45°');
     });
@@ -356,8 +368,8 @@ describe('BeltEditor', () => {
       const svg = container.querySelector('.belt-editor-svg');
       expect(svg).toBeTruthy();
 
-      const buttons = container.querySelectorAll('.belt-slot');
-      expect(buttons).toHaveLength(0);
+      const slots = container.querySelectorAll('.belt-slot');
+      expect(slots).toHaveLength(0);
     });
   });
 
@@ -545,6 +557,282 @@ describe('BeltEditor', () => {
       expect(item).toBeTruthy();
       expect(item!.getAttribute('aria-disabled')).toBe('false');
       expect(item!.classList.contains('module-library-item--incompatible')).toBe(false);
+    });
+  });
+
+  describe('slot angle adjustment (FR-403)', () => {
+    it('clicking edit-angle button opens angle prompt pre-filled with current angle', () => {
+      const dispatch = vi.fn();
+      renderBeltEditor({ dispatch });
+
+      // Focus the slot at 90° to reveal its action buttons
+      const btn90 = getSlotButton(90)!;
+      act(() => {
+        btn90.focus();
+        btn90.dispatchEvent(new FocusEvent('focus', { bubbles: true }));
+      });
+
+      // Click the edit-angle button
+      const editBtn = container.querySelector('[data-angle="90"] .belt-slot__edit-angle') as HTMLElement;
+      expect(editBtn).toBeTruthy();
+      act(() => {
+        editBtn.click();
+      });
+
+      // Angle prompt should appear with initialAngle=90
+      const prompt = container.querySelector('.angle-prompt');
+      expect(prompt).toBeTruthy();
+      const input = prompt!.querySelector('#angle-input') as HTMLInputElement;
+      expect(input).toBeTruthy();
+      expect(Number(input.value)).toBe(90);
+    });
+
+    it('confirming angle prompt dispatches changeSlotAngle', () => {
+      const dispatch = vi.fn();
+      renderBeltEditor({ dispatch });
+
+      // Focus slot at 90°
+      const btn90 = getSlotButton(90)!;
+      act(() => {
+        btn90.focus();
+        btn90.dispatchEvent(new FocusEvent('focus', { bubbles: true }));
+      });
+
+      // Open angle edit
+      const editBtn = container.querySelector('[data-angle="90"] .belt-slot__edit-angle') as HTMLElement;
+      act(() => {
+        editBtn.click();
+      });
+
+      // Change angle to 180 via snap button
+      const snapButtons = container.querySelectorAll('.angle-prompt__snap');
+      const snap180 = Array.from(snapButtons).find((b) => b.textContent === '180°');
+      act(() => {
+        (snap180 as HTMLElement).click();
+      });
+
+      // Confirm
+      const confirmBtn = container.querySelector('.angle-prompt__confirm') as HTMLElement;
+      act(() => {
+        confirmBtn.click();
+      });
+
+      expect(dispatch).toHaveBeenCalledWith({
+        type: 'changeSlotAngle',
+        index: 1, // slot at 90° is at index 1
+        previousAngle: 90,
+        newAngle: 180,
+      });
+
+      // Prompt should be gone
+      expect(container.querySelector('.angle-prompt')).toBeNull();
+    });
+
+    it('pressing Enter on a focused slot opens angle prompt', () => {
+      const dispatch = vi.fn();
+      renderBeltEditor({ dispatch });
+
+      const btn0 = getSlotButton(0)!;
+      act(() => {
+        btn0.focus();
+        btn0.dispatchEvent(new FocusEvent('focus', { bubbles: true }));
+      });
+
+      act(() => {
+        btn0.dispatchEvent(
+          new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })
+        );
+      });
+
+      // Angle prompt should appear
+      const prompt = container.querySelector('.angle-prompt');
+      expect(prompt).toBeTruthy();
+      const input = prompt!.querySelector('#angle-input') as HTMLInputElement;
+      expect(Number(input.value)).toBe(0);
+    });
+
+    it('cancelling angle edit does not dispatch', () => {
+      const dispatch = vi.fn();
+      renderBeltEditor({ dispatch });
+
+      const btn0 = getSlotButton(0)!;
+      act(() => {
+        btn0.focus();
+        btn0.dispatchEvent(new FocusEvent('focus', { bubbles: true }));
+      });
+
+      const editBtn = container.querySelector('[data-angle="0"] .belt-slot__edit-angle') as HTMLElement;
+      act(() => {
+        editBtn.click();
+      });
+
+      const cancelBtn = container.querySelector('.angle-prompt__cancel') as HTMLElement;
+      act(() => {
+        cancelBtn.click();
+      });
+
+      expect(dispatch).not.toHaveBeenCalled();
+      expect(container.querySelector('.angle-prompt')).toBeNull();
+    });
+  });
+
+  describe('slot removal (FR-404)', () => {
+    it('clicking remove button dispatches removeSlot', () => {
+      const dispatch = vi.fn();
+      renderBeltEditor({ dispatch });
+
+      // Focus slot at 270° to reveal actions
+      const btn270 = getSlotButton(270)!;
+      act(() => {
+        btn270.focus();
+        btn270.dispatchEvent(new FocusEvent('focus', { bubbles: true }));
+      });
+
+      // Click the remove button
+      const removeBtn = container.querySelector('[data-angle="270"] .belt-slot__remove') as HTMLElement;
+      expect(removeBtn).toBeTruthy();
+      act(() => {
+        removeBtn.click();
+      });
+
+      expect(dispatch).toHaveBeenCalledWith({
+        type: 'removeSlot',
+        index: 2, // slot at 270° is at index 2
+        slot: { kind: 'single', moduleId: 'mod-c', angleDeg: 270 },
+      });
+    });
+
+    it('pressing Delete on a focused slot dispatches removeSlot', () => {
+      const dispatch = vi.fn();
+      renderBeltEditor({ dispatch });
+
+      const btn90 = getSlotButton(90)!;
+      act(() => {
+        btn90.focus();
+        btn90.dispatchEvent(new FocusEvent('focus', { bubbles: true }));
+      });
+
+      act(() => {
+        btn90.dispatchEvent(
+          new KeyboardEvent('keydown', { key: 'Delete', bubbles: true })
+        );
+      });
+
+      expect(dispatch).toHaveBeenCalledWith({
+        type: 'removeSlot',
+        index: 1,
+        slot: { kind: 'single', moduleId: 'mod-b', angleDeg: 90 },
+      });
+    });
+
+    it('pressing Backspace on a focused slot dispatches removeSlot', () => {
+      const dispatch = vi.fn();
+      renderBeltEditor({ dispatch });
+
+      const btn0 = getSlotButton(0)!;
+      act(() => {
+        btn0.focus();
+        btn0.dispatchEvent(new FocusEvent('focus', { bubbles: true }));
+      });
+
+      act(() => {
+        btn0.dispatchEvent(
+          new KeyboardEvent('keydown', { key: 'Backspace', bubbles: true })
+        );
+      });
+
+      expect(dispatch).toHaveBeenCalledWith({
+        type: 'removeSlot',
+        index: 0,
+        slot: { kind: 'single', moduleId: 'mod-a', angleDeg: 0 },
+      });
+    });
+
+    it('remove button has accessible label', () => {
+      renderBeltEditor();
+
+      const btn0 = getSlotButton(0)!;
+      act(() => {
+        btn0.focus();
+        btn0.dispatchEvent(new FocusEvent('focus', { bubbles: true }));
+      });
+
+      const removeBtn = container.querySelector('[data-angle="0"] .belt-slot__remove');
+      expect(removeBtn).toBeTruthy();
+      expect(removeBtn!.getAttribute('aria-label')).toBe('Remove Leash Holder');
+    });
+  });
+
+  describe('live hardware total (FR-405)', () => {
+    it('renders hardware total panel when belt has slots', () => {
+      renderBeltEditor();
+      const panel = container.querySelector('.belt-editor__hardware-total');
+      expect(panel).toBeTruthy();
+      expect(panel!.getAttribute('aria-label')).toBe('Hardware total');
+    });
+
+    it('does not render hardware total when belt has no slots', () => {
+      renderBeltEditor({ belt: makeBelt([]) });
+      const panel = container.querySelector('.belt-editor__hardware-total');
+      expect(panel).toBeNull();
+    });
+
+    it('renders a table with bolt size rows', () => {
+      renderBeltEditor();
+      const table = container.querySelector('.belt-editor__hardware-table');
+      expect(table).toBeTruthy();
+
+      // Check header columns
+      const headers = table!.querySelectorAll('thead th');
+      const headerTexts = Array.from(headers).map((h) => h.textContent);
+      expect(headerTexts).toEqual(['Bolt', 'Length', 'Used', 'Unused', 'Total']);
+    });
+
+    it('shows hardware rows from modules with bolt holes', () => {
+      renderBeltEditor();
+      const table = container.querySelector('.belt-editor__hardware-table');
+      expect(table).toBeTruthy();
+
+      const rows = table!.querySelectorAll('tbody tr');
+      // Each module has 2 mount holes (M3) + 1 belt-mount hole (M3), all M3 8mm
+      // 3 modules × 3 holes = 9 total M3 bolts in one row
+      expect(rows.length).toBeGreaterThanOrEqual(1);
+
+      // Check first body row shows M3
+      const firstRow = rows[0];
+      const cells = firstRow.querySelectorAll('td');
+      expect(cells[0].textContent).toBe('M3');
+    });
+
+    it('shows grand total in footer', () => {
+      renderBeltEditor();
+      const table = container.querySelector('.belt-editor__hardware-table');
+      expect(table).toBeTruthy();
+
+      const footer = table!.querySelector('tfoot td:last-child');
+      expect(footer).toBeTruthy();
+      // 3 modules × 3 M3 holes each = 9 total
+      expect(Number(footer!.textContent)).toBe(9);
+    });
+
+    it('shows "No hardware needed." when modules have no bolt holes', () => {
+      const noHoleMod = {
+        ...MOD_A,
+        id: 'mod-noholes',
+        mount: {
+          ...MOD_A.mount,
+          holes: [],
+          beltMountHoles: [],
+        },
+      };
+      const belt = makeBelt([
+        { kind: 'single', moduleId: 'mod-noholes', angleDeg: 0 },
+      ]);
+      renderBeltEditor({ belt, modules: [noHoleMod] });
+
+      const empty = container.querySelector('.belt-editor__hardware-empty');
+      expect(empty).toBeTruthy();
+      expect(empty!.textContent).toBe('No hardware needed.');
     });
   });
 });

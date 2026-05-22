@@ -1,7 +1,8 @@
 import { useSignal } from '@preact/signals';
 import { DndContext, useDroppable, useDndMonitor } from '@dnd-kit/core';
-import type { Belt, Slot, Module } from '../../lib/editor/types';
+import type { Belt, Slot, Module, HoleSpec } from '../../lib/editor/types';
 import type { Action } from '../../lib/editor/actions';
+import { hardwareList, type HardwareRow } from '../../lib/editor/hardware-list';
 import ModuleLibraryPanel from './ModuleLibraryPanel';
 import AnglePrompt from './AnglePrompt';
 
@@ -9,6 +10,7 @@ export interface BeltEditorProps {
   belt: Belt;
   modules: Module[];
   dispatch: (action: Action) => void;
+  attachmentRegistry?: Map<string, { holes: HoleSpec[]; variants?: Array<{ id: string; holes: HoleSpec[] }> }>;
 }
 
 // SVG intrinsic coordinate system (matches BeltLayoutPanel.astro)
@@ -54,10 +56,12 @@ function isModuleCompatible(mod: Module, beltWidth: 38 | 52): boolean {
 }
 
 /** Inner component that uses dnd hooks (must be inside DndContext). */
-function BeltEditorInner({ belt, modules, dispatch }: BeltEditorProps) {
+function BeltEditorInner({ belt, modules, dispatch, attachmentRegistry }: BeltEditorProps) {
   const focusedSlotIndex = useSignal<number>(-1);
   const pendingDrop = useSignal<{ moduleId: string } | null>(null);
   const dropError = useSignal<string | null>(null);
+  /** Index of the slot whose angle is being edited (FR-403). */
+  const editingSlotIndex = useSignal<number>(-1);
 
   const angularOrder = sortedSlotIndices(belt.slots);
 
@@ -67,6 +71,25 @@ function BeltEditorInner({ belt, modules, dispatch }: BeltEditorProps) {
   });
 
   function handleSlotKeyDown(e: KeyboardEvent, slotIndex: number) {
+    // FR-404: Delete/Backspace removes the focused slot
+    if (e.key === 'Delete' || e.key === 'Backspace') {
+      e.preventDefault();
+      dispatch({
+        type: 'removeSlot',
+        index: slotIndex,
+        slot: belt.slots[slotIndex],
+      });
+      focusedSlotIndex.value = -1;
+      return;
+    }
+
+    // FR-403: Enter opens angle editing for the focused slot
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      editingSlotIndex.value = slotIndex;
+      return;
+    }
+
     const posInOrder = angularOrder.indexOf(slotIndex);
     if (posInOrder === -1) return;
 
@@ -87,6 +110,45 @@ function BeltEditorInner({ belt, modules, dispatch }: BeltEditorProps) {
       ) as HTMLElement | null;
       el?.focus();
     }
+  }
+
+  /** FR-404: Remove a slot by index. */
+  function handleRemoveSlot(slotIndex: number) {
+    dispatch({
+      type: 'removeSlot',
+      index: slotIndex,
+      slot: belt.slots[slotIndex],
+    });
+    focusedSlotIndex.value = -1;
+  }
+
+  /** FR-403: Open angle edit prompt for a slot. */
+  function handleEditAngle(slotIndex: number) {
+    editingSlotIndex.value = slotIndex;
+  }
+
+  /** FR-403: Confirm new angle for an existing slot. */
+  function handleAngleEditConfirm(newAngle: number) {
+    const idx = editingSlotIndex.value;
+    if (idx < 0 || idx >= belt.slots.length) return;
+    dispatch({
+      type: 'changeSlotAngle',
+      index: idx,
+      previousAngle: belt.slots[idx].angleDeg,
+      newAngle,
+    });
+    editingSlotIndex.value = -1;
+  }
+
+  function handleAngleEditCancel() {
+    editingSlotIndex.value = -1;
+  }
+
+  /** FR-405: Compute live hardware total. */
+  function computeHardwareTotal(): HardwareRow[] {
+    const registry = attachmentRegistry ?? new Map();
+    const result = hardwareList(belt, modules, registry);
+    return result.rows;
   }
 
   useDndMonitor({
@@ -259,17 +321,11 @@ function BeltEditorInner({ belt, modules, dispatch }: BeltEditorProps) {
             const isFocused = focusedSlotIndex.value === i;
 
             return (
-              <button
+              <div
                 key={`slot-${i}`}
-                type="button"
-                role="button"
                 class={`belt-slot${isFocused ? ' belt-slot--focused' : ''}`}
                 data-slot-index={i}
                 data-angle={slot.angleDeg}
-                aria-label={label}
-                tabIndex={0}
-                onFocus={() => { focusedSlotIndex.value = i; }}
-                onKeyDown={(e) => handleSlotKeyDown(e as unknown as KeyboardEvent, i)}
                 style={{
                   position: 'absolute',
                   left: `${pos.x}%`,
@@ -279,35 +335,117 @@ function BeltEditorInner({ belt, modules, dispatch }: BeltEditorProps) {
                   minHeight: '24px',
                 }}
               >
-                <svg
-                  viewBox="0 0 20 20"
-                  width="20"
-                  height="20"
-                  aria-hidden="true"
+                <button
+                  type="button"
+                  role="button"
+                  class="belt-slot__main"
+                  aria-label={label}
+                  tabIndex={0}
+                  onFocus={() => { focusedSlotIndex.value = i; }}
+                  onKeyDown={(e) => handleSlotKeyDown(e as unknown as KeyboardEvent, i)}
                 >
-                  <circle
-                    cx="10"
-                    cy="10"
-                    r={SLOT_R * 3}
-                    fill="#f59e0b"
-                    opacity={isFocused ? 1 : 0.8}
-                  />
-                </svg>
-                <span class="belt-slot-label" aria-hidden="true">
-                  {name}
-                </span>
-              </button>
+                  <svg
+                    viewBox="0 0 20 20"
+                    width="20"
+                    height="20"
+                    aria-hidden="true"
+                  >
+                    <circle
+                      cx="10"
+                      cy="10"
+                      r={SLOT_R * 3}
+                      fill="#f59e0b"
+                      opacity={isFocused ? 1 : 0.8}
+                    />
+                  </svg>
+                  <span class="belt-slot-label" aria-hidden="true">
+                    {name}
+                  </span>
+                </button>
+                {isFocused && (
+                  <div class="belt-slot__actions">
+                    <button
+                      type="button"
+                      class="belt-slot__edit-angle"
+                      aria-label={`Edit angle of ${name}`}
+                      onClick={() => handleEditAngle(i)}
+                    >
+                      ∠
+                    </button>
+                    <button
+                      type="button"
+                      class="belt-slot__remove"
+                      aria-label={`Remove ${name}`}
+                      onClick={() => handleRemoveSlot(i)}
+                    >
+                      ×
+                    </button>
+                  </div>
+                )}
+              </div>
             );
           })}
         </div>
       </div>
+      {/* FR-405: Live hardware total */}
+      {belt.slots.length > 0 && (
+        <div class="belt-editor__hardware-total" aria-label="Hardware total">
+          <h4>Hardware Total</h4>
+          <HardwareTotalTable rows={computeHardwareTotal()} />
+        </div>
+      )}
       {pendingDrop.value && (
         <AnglePrompt
           onConfirm={handleAngleConfirm}
           onCancel={handleAngleCancel}
         />
       )}
+      {editingSlotIndex.value >= 0 && (
+        <AnglePrompt
+          initialAngle={belt.slots[editingSlotIndex.value]?.angleDeg ?? 0}
+          onConfirm={handleAngleEditConfirm}
+          onCancel={handleAngleEditCancel}
+        />
+      )}
     </div>
+  );
+}
+
+/** FR-405: Renders the hardware total table. */
+function HardwareTotalTable({ rows }: { rows: HardwareRow[] }) {
+  if (rows.length === 0) {
+    return <p class="belt-editor__hardware-empty">No hardware needed.</p>;
+  }
+  const grandTotal = rows.reduce((sum, r) => sum + r.total, 0);
+  return (
+    <table class="belt-editor__hardware-table">
+      <thead>
+        <tr>
+          <th>Bolt</th>
+          <th>Length</th>
+          <th>Used</th>
+          <th>Unused</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={`${r.boltSize}-${r.lengthMm}`}>
+            <td>{r.boltSize}</td>
+            <td>{isNaN(r.lengthMm) ? '?mm' : `${r.lengthMm}mm`}</td>
+            <td>{r.used}</td>
+            <td>{r.unused}</td>
+            <td>{r.total}</td>
+          </tr>
+        ))}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colSpan={4}>Grand total</td>
+          <td>{grandTotal}</td>
+        </tr>
+      </tfoot>
+    </table>
   );
 }
 
