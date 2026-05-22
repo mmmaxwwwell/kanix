@@ -31,7 +31,7 @@ function wuben_c3_holster_anchors(grid) =
                 named_anchor(
                     str("bolt_", c + 1, "_", r + 1),
                     [(c - _co) * _sp, (r - _ro) * _sp, 0],
-                    UP
+                    [0, 0, 1]
                 )
     ];
 

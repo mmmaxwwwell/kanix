@@ -1,0 +1,30 @@
+{
+  "task_id": "T102",
+  "mapped_task": "T020",
+  "status": "complete",
+  "summary": "Implemented SC-003 Vitest + OpenSCAD subprocess round-trip test in site/test/integration/scad-round-trip.test.ts. For every Attachment in attachments.ts (with a SCAD model), for every cardinal rotation (0/90/180/270), the test loads .holes.json anchors, runs an OpenSCAD subprocess to compute world positions via cos/sin ground truth, then compares against snap.ts results within ±0.5mm tolerance. 136 tests pass. Also fixed 3 stale scadFile references in attachments.ts and a BOSL2 UP constant issue in wuben-c3-holster.scad.",
+  "commands_run": [
+    {"command": "npx vitest run test/integration/scad-round-trip.test.ts", "exit_code": 0, "tests_passed": 136, "tests_failed": 0}
+  ],
+  "files_created": [
+    "site/test/integration/scad-round-trip.test.ts",
+    "scad/carabiner_clip_1x2_3x3_small.holes.json",
+    "scad/carabiner_clip_1x2_3x3_tiny.holes.json",
+    "scad/carabiner_clip_1x3_3x3_large.holes.json",
+    "scad/carabiner_clip_1x3_3x3_medium.holes.json",
+    "scad/carabiner_clip_1x3_3x3_strong.holes.json",
+    "scad/clicker_holder_2x2.holes.json",
+    "scad/clicker_holder_3x3.holes.json",
+    "scad/wuben_c3_holster_2x2.holes.json",
+    "scad/wuben_c3_holster_3x3.holes.json",
+    "specs/belt-editor/claims/completion-T102.json"
+  ],
+  "files_modified": [
+    "site/src/data/attachments.ts",
+    "scad/lib/wuben-c3-holster.scad",
+    "specs/belt-editor/tasks.md",
+    "specs/belt-editor/learnings.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 0
+}

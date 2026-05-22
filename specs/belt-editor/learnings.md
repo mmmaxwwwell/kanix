@@ -84,3 +84,10 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - Mount hole naming convention is `bolt_<col+1>_<row+1>` (1-indexed) while grid cells are 0-indexed. The snap function bridges this gap via `findMountHoleAtCell`.
 - CCW rotation matrix for cardinal angles can be implemented as a switch on exact values (0/90/180/270) avoiding floating-point trig entirely.
+
+## T020 — SCAD round-trip test
+
+- OpenSCAD echoes to stderr, not stdout. When capturing echo output via `spawnSync`, concatenate `result.stderr + result.stdout`.
+- Three attachments had stale scadFile references from the Op 2 SCAD rename: `clicker_holder_52x65` → `clicker_holder_3x3`, `wuben-c3-holster` → `wuben_c3_holster_3x3`, and carabiner clips `_52x65_` → `_3x3_`. Fixed in `attachments.ts`.
+- `wuben-c3-holster.scad`'s anchor function used BOSL2's `UP` constant, which is undefined in the hole extractor's echo wrapper (no BOSL2 include). Replaced with literal `[0, 0, 1]`.
+- Partial-grid attachments (carabiner clips: 3×1 or 2×1) mount on full plates (3×3, 2×2). The test's plate finder must search for the smallest available plate with ≥cols and ≥rows, not exact matches.
