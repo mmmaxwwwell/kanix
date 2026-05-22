@@ -307,7 +307,7 @@ Each task implements the workflow exactly as scripted in workflows.md. Task desc
 - [x] **T073** [SC-010] Implement E2E for W-USER-10 (undo/redo sequence).
   - Done when: Playwright test passes.
 
-- [ ] **T074** [SC-003] Implement E2E for W-USER-11 (snap math rejection).
+- [x] **T074** [SC-003] Implement E2E for W-USER-11 (snap math rejection).
   - Done when: Playwright test passes.
 
 - [ ] **T075** [SC-014] Implement E2E for W-USER-12 (collision detection blocks save).
