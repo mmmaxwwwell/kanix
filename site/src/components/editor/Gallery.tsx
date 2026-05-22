@@ -41,6 +41,10 @@ export interface GalleryProps {
   onValidateModule?: (moduleId: string) => Promise<boolean>;
   /** Currently active belt width (for compatibility filtering in New Module dialog). */
   activeBeltWidth?: 38 | 52 | null;
+  /** Called when user clicks "Export". */
+  onExport?: () => void;
+  /** Called when user clicks "Import". */
+  onImport?: () => void;
 }
 
 type MountKind = 'plate' | 'belt-clip';
@@ -89,6 +93,8 @@ export default function Gallery({
   onResetPreset,
   hasPresetOverride,
   activeBeltWidth,
+  onExport,
+  onImport,
 }: GalleryProps) {
   /** Find the matching plate from the registry. */
   function findPlate(grid: Grid, thickness: number): Plate | undefined {
@@ -301,7 +307,7 @@ export default function Gallery({
                 {mod.validatedCollisions === false && (
                   <span class="gallery__badge gallery__badge--warning">Unvalidated</span>
                 )}
-                <span class="gallery__card-meta">{mod.mount.kind === 'plate' ? 'Plate' : 'Belt Clip'} {mod.mount.grid}</span>
+                <span class="gallery__card-meta">{mod.mount ? `${mod.mount.kind === 'plate' ? 'Plate' : 'Belt Clip'} ${mod.mount.grid}` : 'No mount'}</span>
               </button>
               {mod.validatedCollisions === false && onValidateModule && (
                 <button
@@ -339,6 +345,23 @@ export default function Gallery({
           onClick={openNewModuleDialog}
         >
           New Module
+        </button>
+      </section>
+
+      <section class="gallery__io">
+        <button
+          type="button"
+          class="gallery__action gallery__action--export"
+          onClick={() => onExport?.()}
+        >
+          Export
+        </button>
+        <button
+          type="button"
+          class="gallery__action gallery__action--import"
+          onClick={() => onImport?.()}
+        >
+          Import
         </button>
       </section>
 

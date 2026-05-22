@@ -328,7 +328,6 @@ export default function ImportExportDialog({
   const hasImportSelection = importModules.some((s) => s.selected) || importBelts.some((s) => s.selected);
 
   // -- Render --
-
   return (
     <dialog
       ref={dialogRef}

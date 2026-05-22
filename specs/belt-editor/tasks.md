@@ -292,7 +292,7 @@ Each task implements the workflow exactly as scripted in workflows.md. Task desc
 - [x] **T068** [US-4] Implement E2E for W-USER-5 (compose Belt).
   - Done when: Playwright test passes.
 
-- [ ] **T069** [US-5, SC-005] Implement E2E for W-USER-6 (export + import round-trip).
+- [x] **T069** [US-5, SC-005] Implement E2E for W-USER-6 (export + import round-trip).
   - Done when: Playwright test passes.
 
 - [ ] **T070** [US-6, SC-006] Implement E2E for W-USER-7 (share URL round-trip).

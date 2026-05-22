@@ -294,3 +294,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **GalleryPage had no belt editor view**: The gallery page only showed the Gallery component. When a belt was opened/created, `store.loadBelt()` was called but nothing rendered a BeltEditor. Added a conditional belt editor view to GalleryPage that shows when `activeBeltSlug` is set, with lazy-loaded BeltEditor, belt name input, Save Belt button, and Back to Gallery. This was a prerequisite for the E2E test.
 - **BeltEditor `modules` prop must be ALL available modules, not just belt-referenced ones**: `store.loadBelt()` only sets `state.modules` to modules referenced by existing slots. For the library panel to show draggable modules, pass `store.allModules.value` instead.
+
+## T069 / T295 — W-USER-6 E2E test (export + import round-trip)
+
+- **Seed module data must pass valibot validation for import round-trip**: Export serializes modules as-is from localStorage, but import runs them through `parseImportFile()` → `migrate()` → `ExportBundleSchema` valibot validation. Seed data needs valid `holes` (≥ grid_cols × grid_rows), `beltMountHoles` (≥ 2), and `attachments` (≥ 1 AttachmentPlacement). Empty arrays pass at localStorage load but fail on re-import.
+- **System presets are included in export dialog**: All modules and belts (system + user) show up in the export dialog with checkboxes. Tests that verify export counts must uncheck system presets, not just user-created entries.

@@ -1,11 +1,12 @@
 import { useMemo } from 'preact/hooks';
 import { useSignal } from '@preact/signals';
-import type { Plate, BeltClip } from '../../lib/editor/types';
+import type { Plate, BeltClip, ImportSelection, ImportEntryResult } from '../../lib/editor/types';
 import type { Action } from '../../lib/editor/actions';
 import { EditorStore } from '../../lib/editor/store';
 import { useUrlHydration } from '../../lib/share/url-hydration';
 import Gallery from './Gallery';
 import SharedConfigBanner from './SharedConfigBanner';
+import ImportExportDialog from './ImportExportDialog';
 
 export interface GalleryPageProps {
   /** Plate registry (serialized from server-side Astro frontmatter). */
@@ -36,6 +37,9 @@ export default function GalleryPage({ plates, beltClips }: GalleryPageProps) {
   const beltName = useSignal('');
   /** Toast message shown after save. */
   const toast = useSignal<string | null>(null);
+  /** Import/Export dialog state. */
+  const ieDialogOpen = useSignal(false);
+  const ieDialogMode = useSignal<'export' | 'import'>('export');
   /** Lazily loaded BeltEditor component. */
   const BeltEditorComponent = useSignal<typeof import('./BeltEditor').default | null>(null);
   /** Render counter to force re-render after dispatch. */
@@ -105,6 +109,34 @@ export default function GalleryPage({ plates, beltClips }: GalleryPageProps) {
 
   function handleDiscardSharedConfig() {
     clearConfigParam();
+  }
+
+  function handleOpenExport() {
+    ieDialogMode.value = 'export';
+    ieDialogOpen.value = true;
+  }
+
+  function handleOpenImport() {
+    ieDialogMode.value = 'import';
+    ieDialogOpen.value = true;
+  }
+
+  function handleImport(selection: ImportSelection): ImportEntryResult[] {
+    const results = store.applyImport(selection);
+    const ok = results.filter((r) => r.success).length;
+    const fail = results.filter((r) => !r.success).length;
+    const parts: string[] = [];
+    const mods = selection.modules.filter((m) => m.selected).length;
+    const blts = selection.belts.filter((b) => b.selected).length;
+    if (mods > 0) parts.push(`${mods} Module${mods !== 1 ? 's' : ''}`);
+    if (blts > 0) parts.push(`${blts} Belt${blts !== 1 ? 's' : ''}`);
+    const missing = results.filter((r) => r.error?.includes('missing')).length;
+    let msg = `Imported ${parts.join(', ')}`;
+    if (missing > 0) msg += ` (${missing} placement missing)`;
+    if (fail > 0) msg += ` (${fail} failed)`;
+    toast.value = msg;
+    setTimeout(() => { toast.value = null; }, 5000);
+    return results;
   }
 
   // Belt editor view (FR-400..FR-405)
@@ -209,6 +241,21 @@ export default function GalleryPage({ plates, beltClips }: GalleryPageProps) {
         onCopySystemModule={(id) => store.copySystemModule(id)}
         onResetPreset={(slug) => store.resetPreset(slug)}
         hasPresetOverride={(slug) => store.hasPresetOverride(slug)}
+        onExport={handleOpenExport}
+        onImport={handleOpenImport}
+      />
+      {toast.value && (
+        <div class="gallery-page__toast" role="status">
+          {toast.value}
+        </div>
+      )}
+      <ImportExportDialog
+        open={ieDialogOpen.value}
+        mode={ieDialogMode.value}
+        modules={store.allModules.value}
+        belts={store.allBelts.value}
+        onClose={() => { ieDialogOpen.value = false; }}
+        onImport={handleImport}
       />
     </>
   );
