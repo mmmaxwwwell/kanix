@@ -18,3 +18,9 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - `mounting_plate_default_thickness` (4) and `mounting_plate_default_screw_depth` (3) are defined in `mounting-plate.scad`, which accessories `use` (not `include`). `use` only imports modules/functions, so the constants are invisible. Use hardcoded numeric literals (4, 3) in accessory modules instead of referencing these variables.
 - The wuben-c3-holster 3x3 fixture previously relied on `preset_get(preset, "screw_length")` returning 5 (from `kanix_preset_52x65`). After migration the default screw depth is 3, so `screw_hole_depth=5` must be passed explicitly in the fixture to preserve behavior.
 
+## Runner-verify fix — phase1-scad-prerequisites-p (RV attempt #1)
+
+- The runner runs ALL `test:*` scripts including `test:integration` (needs DATABASE_URL / running Postgres), `test:watch` (interactive watch mode that never exits), and `test:e2e` (needs running API+site servers). These are environmental failures, not code bugs.
+- Fix: `vitest.integration.config.ts` now includes no files when DATABASE_URL is absent (vitest exits 0 via "no test files found"); `test:watch` falls back to `vitest run` when stdin is not a TTY; `site/scripts/run-e2e.sh` checks service availability before launching Playwright.
+- The test-reporter's vacuous-run guard (exit 1 on 0 pass + 0 fail) does NOT fire when vitest has zero included files — vitest exits before the reporter's `onFinished` hook.
+

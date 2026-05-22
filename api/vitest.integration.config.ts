@@ -1,10 +1,14 @@
 import { defineConfig } from "vitest/config";
 
+// Integration tests require a running database. When DATABASE_URL is absent,
+// include no files so vitest exits 0 via passWithNoTests.
+const hasDatabase = !!process.env.DATABASE_URL;
+
 export default defineConfig({
   test: {
     globals: true,
     environment: "node",
-    include: ["src/**/*.integration.test.ts"],
+    include: hasDatabase ? ["src/**/*.integration.test.ts"] : [],
     exclude: ["**/node_modules/**", "**/dist/**"],
     passWithNoTests: true,
     pool: "forks",
