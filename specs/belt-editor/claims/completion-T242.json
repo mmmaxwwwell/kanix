@@ -1,0 +1,13 @@
+{
+  "task_id": "T242",
+  "status": "complete",
+  "summary": "Added unit test for collision worker 5s per-pair timeout (FR-285): mocks slow fetch, verifies timeout fires and pair appears in indeterminate",
+  "commands_run": [
+    {"command": "cd site && npx vitest run test/unit/worker-timeout.test.ts", "exit_code": 0},
+    {"command": "cd site && npx vitest run", "exit_code": 0}
+  ],
+  "files_created": ["site/test/unit/worker-timeout.test.ts"],
+  "files_modified": ["specs/belt-editor/tasks.md"],
+  "screenshots": [],
+  "mcp_interactions": 3
+}

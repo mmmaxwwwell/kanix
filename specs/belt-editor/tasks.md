@@ -239,7 +239,7 @@ Lazy-loaded chunk. Editor remains usable without it.
 - [x] **T055** [P] Implement "Validate now" action on gallery entries per FR-283. Marks entries with `validatedCollisions: false` visibly; "Validate now" re-runs the worker and updates the flag.
   - Done when: integration test passes.
 
-- [ ] **T056** Implement worker timeout per FR-285 (5s per pair). Pair times out → "indeterminate" report; placement allowed with warning.
+- [x] **T056** Implement worker timeout per FR-285 (5s per pair). Pair times out → "indeterminate" report; placement allowed with warning.
   - Done when: unit test: mock a slow geometry; assert timeout fires; result includes the pair in `indeterminate`.
 
 - [ ] **T057** [SC-014] Author SCAD fixtures `test/fixtures/overlap.scad` (intentional intersect) and `test/fixtures/no-overlap.scad`. Vitest integration test exercises the worker with the corresponding STLs.
