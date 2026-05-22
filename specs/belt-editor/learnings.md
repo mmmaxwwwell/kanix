@@ -153,3 +153,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **Dispatch type widening**: PlateEditor's `dispatch` prop must accept the full `Action` union (not just `PlaceAttachmentAction`) to support `rotateAttachment`, `removeAttachment`, and `swapVariant` actions from keyboard/click handlers.
 - **Focus-based keyboard handling**: Keyboard shortcuts (R, Delete, Backspace) are scoped to the focused placement index tracked via `useSignal`. The keydown handler lives on a wrapper div, while individual cells with placements get `tabIndex={0}` and set `focusedIndex` on focus.
+
+## T033 — Gallery.tsx (belt/module library + New Module dialog)
+
+- **Mock plates/belt-clips in tests**: `plates.ts` and `belt-clips.ts` use `loadHoles()` which calls `readFileSync` at import time. Tests must `vi.mock()` both modules before importing Gallery, providing mock Plate/BeltClip objects with inline holes.
+- **Grid→beltWidth derivation**: 2-row grids (3x2, 4x2) → 38mm; 3-row grids (3x3, 4x3) → 52mm. The `grid.endsWith('2')` check is the simplest way to derive this without duplicating the mapping table.

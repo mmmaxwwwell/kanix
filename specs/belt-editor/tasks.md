@@ -144,7 +144,7 @@ Pure TypeScript: snap math, hardware list, print list, BOM, action algebra, pers
 - [x] **T032** [US-3] Implement attachment rotation/removal/variant-swap UI: `R` key rotates focused attachment per FR-353; Delete/Backspace removes per FR-354; click opens a per-placement edit panel with variant dropdown per FR-355. Hardware list updates live (FR-356).
   - Done when: integration test passes for each interaction.
 
-- [ ] **T033** [US-3] Implement `site/src/components/editor/Gallery.tsx` for `/belt-editor/`. Lists bundled Belt presets + user-saved Modules + user-saved Belts (FR-330). "New Module" button per FR-332 opens a dialog (Mount kind + grid + thickness picker, compatibility-filtered per FR-150, FR-151, FR-152). "New Belt" button per FR-331.
+- [x] **T033** [US-3] Implement `site/src/components/editor/Gallery.tsx` for `/belt-editor/`. Lists bundled Belt presets + user-saved Modules + user-saved Belts (FR-330). "New Module" button per FR-332 opens a dialog (Mount kind + grid + thickness picker, compatibility-filtered per FR-150, FR-151, FR-152). "New Belt" button per FR-331.
   - Done when: integration test passes for opening each dialog and creating fresh entries.
 
 - [ ] **T034** [US-3] Implement Save Module + Save Belt + Delete actions per FR-333, FR-334, FR-335. Re-open / edit-in-place existing entries per FR-336 (bundled preset edit creates a `<name> (copy)` user entry).
