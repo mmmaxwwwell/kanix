@@ -159,7 +159,7 @@ Pure TypeScript: snap math, hardware list, print list, BOM, action algebra, pers
 
 ## Phase 6: Belt editor UI (US-4, FR-400 series, FR-450 series)
 
-- [ ] **T036** [US-4] Implement `site/src/components/editor/BeltEditor.tsx` per FR-400, FR-753. Top-down belt canvas SVG with angle scale (FR-400); reuses the existing PCB-trace style from `BeltLayoutPanel.astro`. Renders each Slot as a positioned Module thumbnail at its angle. Placed slots expose ARIA `role="button"` with accessible name `"<Module name> at <angle>°"` per FR-753; arrow-key navigation walks slots in angular order.
+- [x] **T036** [US-4] Implement `site/src/components/editor/BeltEditor.tsx` per FR-400, FR-753. Top-down belt canvas SVG with angle scale (FR-400); reuses the existing PCB-trace style from `BeltLayoutPanel.astro`. Renders each Slot as a positioned Module thumbnail at its angle. Placed slots expose ARIA `role="button"` with accessible name `"<Module name> at <angle>°"` per FR-753; arrow-key navigation walks slots in angular order.
   - Done when: integration test renders a Belt with 3 slots at angles 0°, 90°, 270°; visual snapshot matches expected.
 
 - [ ] **T037** [US-4] Implement Module library panel on the belt editor per FR-153, FR-401. Drag handle per Module; drag-and-drop to belt via dnd-kit `useDraggable` + canvas-level `useDroppable`. On drop, prompts for angle (numeric input + visual snap) per FR-402. Enforce mount↔belt compatibility per FR-153: any Module whose `mount.beltWidth` differs from the current Belt's `width` is rejected on drop with a clear error citing the mismatch (FR-150, FR-151, FR-152 form the compat matrix).

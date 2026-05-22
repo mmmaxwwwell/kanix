@@ -1,0 +1,235 @@
+import { useSignal } from '@preact/signals';
+import type { Belt, Slot, Module } from '../../lib/editor/types';
+import type { Action } from '../../lib/editor/actions';
+
+export interface BeltEditorProps {
+  belt: Belt;
+  modules: Module[];
+  dispatch: (action: Action) => void;
+}
+
+// SVG intrinsic coordinate system (matches BeltLayoutPanel.astro)
+const VB = 100;
+const CX = 50;
+const CY = 50;
+const R = 38;
+const SLOT_R = 3;
+
+/** Angle tick marks for the scale ring. */
+const SCALE_TICKS = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];
+const MAJOR_TICKS = [0, 90, 180, 270];
+
+/** Get (x, y) on the belt ellipse for a given angle in degrees.
+ *  0° = front (top), clockwise. */
+function angleToXY(angleDeg: number): { x: number; y: number } {
+  const rad = (angleDeg * Math.PI) / 180;
+  return {
+    x: CX + R * Math.sin(rad),
+    y: CY - R * Math.cos(rad),
+  };
+}
+
+/** Sort slots by angleDeg ascending for keyboard navigation. */
+function sortedSlotIndices(slots: Slot[]): number[] {
+  return slots
+    .map((_, i) => i)
+    .sort((a, b) => slots[a].angleDeg - slots[b].angleDeg);
+}
+
+/** Resolve a module name for a slot. */
+function slotLabel(slot: Slot, modules: Module[]): string {
+  if (slot.kind === 'group') {
+    return slot.label;
+  }
+  const mod = modules.find((m) => m.id === slot.moduleId);
+  return mod?.name ?? 'Unknown Module';
+}
+
+export default function BeltEditor({ belt, modules, dispatch }: BeltEditorProps) {
+  const focusedSlotIndex = useSignal<number>(-1);
+
+  const angularOrder = sortedSlotIndices(belt.slots);
+
+  function handleSlotKeyDown(e: KeyboardEvent, slotIndex: number) {
+    const posInOrder = angularOrder.indexOf(slotIndex);
+    if (posInOrder === -1) return;
+
+    let nextPos = -1;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      nextPos = (posInOrder + 1) % angularOrder.length;
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      nextPos = (posInOrder - 1 + angularOrder.length) % angularOrder.length;
+    }
+
+    if (nextPos >= 0) {
+      const nextSlotIndex = angularOrder[nextPos];
+      focusedSlotIndex.value = nextSlotIndex;
+      // Focus the DOM element
+      const el = document.querySelector(
+        `[data-slot-index="${nextSlotIndex}"]`
+      ) as HTMLElement | null;
+      el?.focus();
+    }
+  }
+
+  return (
+    <div class="belt-editor">
+      <svg
+        class="belt-editor-svg"
+        viewBox={`0 0 ${VB} ${VB}`}
+        preserveAspectRatio="xMidYMid meet"
+        role="img"
+        aria-label={`${belt.name} belt layout`}
+        style={{ width: '100%', maxWidth: '400px', aspectRatio: '1 / 1' }}
+      >
+        {/* Angle scale ring */}
+        <circle
+          cx={CX}
+          cy={CY}
+          r={R + 6}
+          fill="none"
+          stroke="#374151"
+          stroke-width="0.3"
+          aria-hidden="true"
+        />
+        {SCALE_TICKS.map((angle) => {
+          const isMajor = MAJOR_TICKS.includes(angle);
+          const innerR = isMajor ? R + 3 : R + 4;
+          const outerR = R + 6;
+          const radians = (angle * Math.PI) / 180;
+          const x1 = CX + innerR * Math.sin(radians);
+          const y1 = CY - innerR * Math.cos(radians);
+          const x2 = CX + outerR * Math.sin(radians);
+          const y2 = CY - outerR * Math.cos(radians);
+          return (
+            <line
+              key={`tick-${angle}`}
+              x1={x1.toFixed(2)}
+              y1={y1.toFixed(2)}
+              x2={x2.toFixed(2)}
+              y2={y2.toFixed(2)}
+              stroke={isMajor ? '#9ca3af' : '#4b5563'}
+              stroke-width={isMajor ? 0.6 : 0.3}
+              aria-hidden="true"
+            />
+          );
+        })}
+        {/* Major tick labels */}
+        {MAJOR_TICKS.map((angle) => {
+          const labelR = R + 9;
+          const radians = (angle * Math.PI) / 180;
+          const lx = CX + labelR * Math.sin(radians);
+          const ly = CY - labelR * Math.cos(radians);
+          return (
+            <text
+              key={`label-${angle}`}
+              x={lx.toFixed(2)}
+              y={ly.toFixed(2)}
+              text-anchor="middle"
+              dominant-baseline="central"
+              fill="#6b7280"
+              font-size="3"
+              aria-hidden="true"
+            >
+              {angle}°
+            </text>
+          );
+        })}
+
+        {/* Belt ellipse (PCB-trace style from BeltLayoutPanel) */}
+        <ellipse
+          cx={CX}
+          cy={CY}
+          rx={R}
+          ry={R}
+          fill="none"
+          stroke="#f59e0b"
+          stroke-width="2.4"
+          stroke-opacity="0.7"
+          aria-hidden="true"
+        />
+        <ellipse
+          cx={CX}
+          cy={CY}
+          rx={R - 4}
+          ry={R - 4}
+          fill="none"
+          stroke="#f59e0b"
+          stroke-width="0.8"
+          stroke-opacity="0.35"
+          aria-hidden="true"
+        />
+
+        {/* Buckle at the front (top) */}
+        <rect
+          x={CX - 4}
+          y={CY - R - 2}
+          width="8"
+          height="4.5"
+          rx="0.8"
+          fill="#1f2937"
+          stroke="#f59e0b"
+          stroke-width="0.7"
+          aria-hidden="true"
+        />
+      </svg>
+
+      {/* Slot buttons rendered as an overlay list for ARIA */}
+      <div
+        class="belt-editor-slots"
+        role="group"
+        aria-label="Belt slots"
+      >
+        {belt.slots.map((slot, i) => {
+          const pos = angleToXY(slot.angleDeg);
+          const name = slotLabel(slot, modules);
+          const label = `${name} at ${slot.angleDeg}°`;
+          const isFocused = focusedSlotIndex.value === i;
+
+          return (
+            <button
+              key={`slot-${i}`}
+              type="button"
+              role="button"
+              class={`belt-slot${isFocused ? ' belt-slot--focused' : ''}`}
+              data-slot-index={i}
+              data-angle={slot.angleDeg}
+              aria-label={label}
+              tabIndex={0}
+              onFocus={() => { focusedSlotIndex.value = i; }}
+              onKeyDown={(e) => handleSlotKeyDown(e as unknown as KeyboardEvent, i)}
+              style={{
+                position: 'absolute',
+                left: `${pos.x}%`,
+                top: `${pos.y}%`,
+                transform: 'translate(-50%, -50%)',
+                minWidth: '24px',
+                minHeight: '24px',
+              }}
+            >
+              <svg
+                viewBox="0 0 20 20"
+                width="20"
+                height="20"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="10"
+                  cy="10"
+                  r={SLOT_R * 3}
+                  fill="#f59e0b"
+                  opacity={isFocused ? 1 : 0.8}
+                />
+              </svg>
+              <span class="belt-slot-label" aria-hidden="true">
+                {name}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

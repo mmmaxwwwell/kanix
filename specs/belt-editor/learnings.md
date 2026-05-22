@@ -115,25 +115,6 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - `dissolveGroup.apply` had a bug: it used a single `splice(index, 1, ...replacements)` which placed all replacements contiguously at the group's position. When the original slots were at non-contiguous indices (e.g. [0, 2]), the inverse couldn't restore them correctly. Fixed to use `originalIndices` for per-slot re-insertion in ascending order.
 - Vitest's `toEqual` treats `{variantId: undefined}` as equal to `{}` (missing key) — this does NOT cause assertion failures, contrary to what the diff output suggests.
 
-## T117 — persistence.ts (KV wrapper)
-
-- Vitest runs with jsdom environment by default in this project, so `localStorage` is available. The mock storage still needed for simulating quota errors and disabled storage.
-
-## T120 — EditorStore (store.ts)
-
-- Preact `computed()` signals don't react to mutations of plain arrays/objects — to track undo/redo stack lengths reactively, use dedicated `Signal<number>` counters updated on every push/pop rather than trying to close over `array.length`.
-- `loadouts.ts` exports both `belts` (Belt[]) and `beltModules` (Module[]) in its generated section — these are the system presets that EditorStore uses directly. No need to re-derive modules from belt slots.
-
-## T126 — share/encode.ts + decode.ts
-
-- Node.js `DecompressionStream` emits errors on an internal zlib stream that can surface as unhandled rejections. Fix: chain `writer.write()` + `writer.close()` into a single promise with `.catch(() => {})` to suppress the writer-side error; the reader-side `reader.read()` will still reject and be caught by the outer try/catch.
-- `ExportBundleSchema` already exists in `schemas.ts` (created by a prior task T029 predecessor or concurrent); the decode step can import and use it directly via `v.safeParse`.
-
-## T129 — valibot schemas security limits
-
-- The schemas file already existed with all structural schemas; T129 only needed to add security limits (`v.maxLength(1024)` on strings, 256KB bundle size check via `TextEncoder` + `JSON.stringify`).
-- A `str1KB()` helper keeps the repeated `v.pipe(v.string(), v.maxLength(1024))` DRY across ~30 string fields.
-
 ## T030 — Palette.tsx (Preact component with signals)
 
 - **Preact signals + jsdom testing**: `useSignal` updates don't trigger synchronous DOM re-renders in test. Wrap all `render()` calls and event dispatches in `act()` from `preact/test-utils`. For input events, use `Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(el, value)` before dispatching the `input` event so Preact's `onInput` handler reads the correct value.
@@ -169,3 +150,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - **`client:only="preact"` not `client:load`**: Editor components use `localStorage` (via `EditorStore`) which doesn't exist during Astro SSR. `client:only="preact"` skips SSR entirely, avoiding the crash. Use this for any island that touches browser-only APIs at init.
 - **Gallery cannot import `plates.ts`/`belt-clips.ts` in client bundle**: Those data modules use `loadHoles` → `node:fs` (server-only). Fix: pass the data as serializable props from the Astro frontmatter (server context) through the wrapper component.
 - **Several `.holes.json` sidecars are missing**: `belt_clip_4x2_38mm`, `belt_clip_3x3_52mm`, `belt_clip_4x3_52mm`, and several plate variants. Made `loadHoles` graceful (returns empty arrays + console.warn) so the build doesn't crash. These need to be generated via `extract-holes.sh`.
+
+## T036 — BeltEditor.tsx (SVG belt canvas with slots)
+
+- **SVG coordinate system reuse**: BeltLayoutPanel.astro uses `viewBox="0 0 100 100"` with belt center at (50,50), radius 38. BeltEditor.tsx reuses these exact constants for visual consistency. The `angleToXY` function matches BeltLayoutPanel's dot positioning: `x = CX + R * sin(angle)`, `y = CY - R * cos(angle)` (0° = top/front, clockwise).
+- **Slot buttons as HTML overlay, not SVG foreignObject**: Using positioned HTML `<button>` elements over the SVG (rather than SVG `<foreignObject>`) avoids jsdom limitations in tests and gives proper ARIA keyboard support out of the box. Each slot gets `role="button"` with `aria-label="<name> at <angle>°"` per FR-753.
