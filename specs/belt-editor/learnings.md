@@ -61,3 +61,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - The `site/` project has no direct `typescript` dependency — Astro handles TS internally. `tsc --noEmit` must be verified via `npm run build` succeeding (Astro's build pipeline type-checks). Future tasks needing `tsc` directly should install `@astrojs/check` + `typescript` or use `astro check`.
 - `Product` type lives in `site/src/data/modules.ts` (will move to `attachments.ts` in T012). The new types file imports it as `import type { Product } from '../../data/modules'`.
 
+## T013 — Create plates.ts registry
+
+- Root `.gitignore` has a bare `build/` pattern (for Flutter) that matches `site/src/lib/build/`. Named the build-helper directory `build-helpers` to avoid the conflict.
+- Current `.holes.json` files only have `bolt_*` anchors (no `belt_*`). The `loadHoles()` helper splits by prefix but `beltMountHoles` will be empty until SCAD sources add belt mount anchors.
+
