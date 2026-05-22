@@ -123,7 +123,7 @@ Pure TypeScript: snap math, hardware list, print list, BOM, action algebra, pers
 - [x] **T027** Implement migration framework in `site/src/lib/migrations/index.ts` per FR-554, FR-555. Registry: `Record<number, (bundle: unknown) => unknown>`. Export `migrate(bundle): ExportBundle` that walks the chain; throws `MigrationError` if a version has no migrator. Initial state: empty MIGRATIONS map (current version is 1, no migrations needed). Bundles with `schemaVersion > CURRENT` are refused per FR-555.
   - Done when: unit test passes: bundle with `schemaVersion: 1` round-trips; bundle with `schemaVersion: 2` throws MigrationError (since 2 isn't defined yet, simulates the FR-555 "newer version" rejection).
 
-- [ ] **T028** [P] Implement `site/src/lib/share/encode.ts` and `decode.ts` per FR-601, FR-604 [produces: IC-004]. Encode: `JSON.stringify` → `CompressionStream('gzip')` → `base64url`. Decode: reverse + valibot validate. Max 8KB encoded; throws `EncodingError` if exceeded.
+- [x] **T028** [P] Implement `site/src/lib/share/encode.ts` and `decode.ts` per FR-601, FR-604 [produces: IC-004]. Encode: `JSON.stringify` → `CompressionStream('gzip')` → `base64url`. Decode: reverse + valibot validate. Max 8KB encoded; throws `EncodingError` if exceeded.
   - Done when: unit tests pass: round-trip preserves data; bit-flipped payload throws EncodingError; >8KB payload throws sized error.
 
 - [ ] **T029** Define valibot schemas for `Attachment`, `Module`, `Belt`, `ExportBundle` in `site/src/lib/editor/schemas.ts`. Includes the security limits from spec Enterprise Infrastructure: max string length per field 1KB; max bundle size after decompression 256KB.

@@ -123,3 +123,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - Preact `computed()` signals don't react to mutations of plain arrays/objects — to track undo/redo stack lengths reactively, use dedicated `Signal<number>` counters updated on every push/pop rather than trying to close over `array.length`.
 - `loadouts.ts` exports both `belts` (Belt[]) and `beltModules` (Module[]) in its generated section — these are the system presets that EditorStore uses directly. No need to re-derive modules from belt slots.
+
+## T126 — share/encode.ts + decode.ts
+
+- Node.js `DecompressionStream` emits errors on an internal zlib stream that can surface as unhandled rejections. Fix: chain `writer.write()` + `writer.close()` into a single promise with `.catch(() => {})` to suppress the writer-side error; the reader-side `reader.read()` will still reject and be caught by the outer try/catch.
+- `ExportBundleSchema` already exists in `schemas.ts` (created by a prior task T029 predecessor or concurrent); the decode step can import and use it directly via `v.safeParse`.
