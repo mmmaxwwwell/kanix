@@ -3,6 +3,11 @@
 set -euo pipefail
 
 DIST_DIR="$(cd "$(dirname "$0")/../dist" && pwd 2>/dev/null || echo "")"
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+PROOF_DIR="$REPO_ROOT/test-logs/checkout"
+PROOF_FILE="$PROOF_DIR/run-summary.json"
+mkdir -p "$PROOF_DIR"
+
 FAILED=0
 PASSED=0
 
@@ -331,6 +336,29 @@ fi
 # -----------------------------------------------------------------------
 echo ""
 echo "=== Results: $PASSED passed, $FAILED failed ==="
+
+EXECUTED=$((PASSED + FAILED))
+if [[ "$FAILED" -gt 0 ]]; then
+  STATUS="fail"
+elif [[ "$EXECUTED" -eq 0 ]]; then
+  STATUS="fail"
+else
+  STATUS="pass"
+fi
+REASON=""
+if [[ "$EXECUTED" -eq 0 ]]; then
+  REASON="No checkout tests executed"
+fi
+
+cat > "$PROOF_FILE" <<EOJSON
+{
+  "status": "$STATUS",
+  "executed": $EXECUTED,
+  "passed": $PASSED,
+  "failed": $FAILED,
+  "reason_if_zero": "$REASON"
+}
+EOJSON
 
 if [[ "$FAILED" -gt 0 ]]; then
   exit 1

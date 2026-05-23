@@ -9,6 +9,22 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 DATA_DIR="$REPO_ROOT/site/src/data"
+PROOF_DIR="$REPO_ROOT/test-logs/holes"
+PROOF_FILE="$PROOF_DIR/run-summary.json"
+mkdir -p "$PROOF_DIR"
+
+write_proof() {
+  local status="$1" executed="$2" reason="$3"
+  cat > "$PROOF_FILE" <<EOJSON
+{
+  "status": "$status",
+  "executed": $executed,
+  "passed": $executed,
+  "failed": 0,
+  "reason_if_zero": "$reason"
+}
+EOJSON
+}
 
 REGISTRIES=(
   "$DATA_DIR/attachments.ts"
@@ -21,6 +37,7 @@ checked=0
 for registry in "${REGISTRIES[@]}"; do
   if [[ ! -f "$registry" ]]; then
     echo "FAIL: registry file not found: $registry" >&2
+    write_proof "fail" 0 "Registry file not found: $registry"
     exit 1
   fi
 
@@ -37,6 +54,7 @@ for registry in "${REGISTRIES[@]}"; do
 
     if [[ ! -f "$holes_json" ]]; then
       echo "FAIL: missing holes JSON for $scad_path — expected $holes_json" >&2
+      write_proof "fail" "$checked" "Missing holes JSON for $scad_path"
       exit 1
     fi
 
@@ -48,11 +66,13 @@ for registry in "${REGISTRIES[@]}"; do
       console.log(data.anchors.length);
     " 2>/dev/null) || {
       echo "FAIL: $holes_json does not contain a valid anchors[] array" >&2
+      write_proof "fail" "$checked" "$holes_json has no valid anchors[] array"
       exit 1
     }
 
     if [[ "$anchor_count" -lt 1 ]]; then
       echo "FAIL: $holes_json has zero anchors" >&2
+      write_proof "fail" "$checked" "$holes_json has zero anchors"
       exit 1
     fi
 
@@ -62,7 +82,9 @@ done
 
 if [[ "$checked" -eq 0 ]]; then
   echo "WARN: no models found in registries — registries may not exist yet" >&2
+  write_proof "fail" 0 "No models found in registries"
   exit 1
 fi
 
+write_proof "pass" "$checked" ""
 echo "OK: verified $checked model(s) — all have valid .holes.json with anchors"

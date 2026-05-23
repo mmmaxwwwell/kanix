@@ -182,7 +182,13 @@ echo "Writing summary to $OUTPUT_DIR/summary.json"
 python3 -c "
 import json
 
+statuses = ['${STATUSES[trivy]}','${STATUSES[semgrep]}','${STATUSES[gitleaks]}','${STATUSES[npm_audit]}']
+scanners_ran = sum(1 for s in statuses if s != 'skip')
+reason = '' if scanners_ran > 0 else 'No security scanners found on PATH'
 summary = {
+    'status': 'fail' if ${CRITICAL_FOUND} else ('pass' if scanners_ran > 0 else 'fail'),
+    'executed': scanners_ran,
+    'reason_if_zero': reason,
     'scanners': {
         'trivy': {
             'findings': ${FINDINGS[trivy]},

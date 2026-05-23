@@ -332,3 +332,9 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - **`package.json` `pre-pr` must call `node scripts/pre-pr.mjs`**, not the legacy `&&` chain. The chain silently accepted exit 0 from scripts that did nothing; `pre-pr.mjs` requires proof artifacts.
 - **Shell wrappers must emit proof JSON on skip paths**: `run-e2e.sh` and `run-a11y.sh` now write `test-logs/{e2e,a11y}/run-summary.json` with `status: "skip"` and `executed: 0` when services aren't available. The `pre-pr.mjs` check function rejects `status !== "pass"` or `executed === 0`, catching the vacuous pass.
 - **Playwright JSON reporter writes `playwright-results.json`, not `run-summary.json`**: The shell wrappers post-process Playwright's native JSON (`stats.expected`, `stats.unexpected`, etc.) into the proof schema (`status`, `executed`, `passed`, `failed`, `reason_if_zero`) that `pre-pr.mjs` expects.
+
+## T402 — Proof artifact audit of gated shell wrappers
+
+- **Proof schema is `{status, executed, reason_if_zero}`**: Every gated shell wrapper must write a JSON file with at minimum these three fields. `passed`/`failed` are optional but useful. The `reason_if_zero` field must be non-empty when `executed === 0`.
+- **`npm test` in site/ runs two scripts**: `check-links.sh && test-checkout.sh` — both need separate proof artifacts (`test-logs/links/`, `test-logs/checkout/`). Easy to miss because they appear as a single `npm test` command.
+- **`security-scan.sh` already had `test-logs/security/summary.json`** but lacked the proof fields (`status`, `executed`, `reason_if_zero`). Added them alongside the existing `scanners`/`overall` fields for backward compatibility.

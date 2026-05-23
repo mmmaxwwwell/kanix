@@ -1,0 +1,19 @@
+{
+  "task_id": "T381",
+  "status": "complete",
+  "summary": "Audit gated shell wrappers; add proof artifact emission (status/executed/reason_if_zero) to test-scad.sh, check-links.sh, verify-holes.sh, test-checkout.sh, security-scan.sh; add proof_path per job in ci-local.sh JSON output",
+  "commands_run": [],
+  "files_created": [],
+  "files_modified": [
+    "scripts/test-scad.sh",
+    "scripts/security-scan.sh",
+    "scripts/ci-local.sh",
+    "site/scripts/check-links.sh",
+    "site/scripts/verify-holes.sh",
+    "site/scripts/test-checkout.sh",
+    "specs/belt-editor/tasks.md",
+    "specs/belt-editor/learnings.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 1
+}

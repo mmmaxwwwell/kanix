@@ -106,11 +106,12 @@ RUN_STARTED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
 # Result tracking — parallel arrays (bash 4 assoc-arrays are fine but parallel
 # arrays keep insertion order which we want for the table).
-declare -a R_NAMES R_STATUS R_DURATION R_EXIT R_LOG
+declare -a R_NAMES R_STATUS R_DURATION R_EXIT R_LOG R_PROOF
 
 run_step() {
   local name="$1"
-  shift
+  local proof_path="$2"
+  shift 2
   local logfile="$LOG_DIR/${name}.log"
   echo ""
   echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
@@ -134,6 +135,7 @@ run_step() {
   R_DURATION+=("$((end - start))")
   R_EXIT+=("$exit_code")
   R_LOG+=("$logfile")
+  R_PROOF+=("$proof_path")
 }
 
 # ─── Job: API lint/typecheck/test (mirrors api-ci.yml lint-typecheck-test) ──
@@ -173,11 +175,11 @@ job_e2e() {
 }
 
 # ─── Run selected jobs ──────────────────────────────────────────────────────
-should_run api      && run_step "api"      job_api
-should_run security && run_step "security" job_security
-should_run scad     && run_step "scad"     job_scad
-should_run site     && run_step "site"     job_site
-should_run e2e      && run_step "e2e"      job_e2e
+should_run api      && run_step "api"      ""                                     job_api
+should_run security && run_step "security" "test-logs/security/summary.json"       job_security
+should_run scad     && run_step "scad"     "test-logs/scad/run-summary.json"       job_scad
+should_run site     && run_step "site"     "test-logs/links/run-summary.json"      job_site
+should_run e2e      && run_step "e2e"      "test-logs/e2e/run-summary.json"        job_e2e
 
 RUN_FINISHED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
@@ -188,10 +190,11 @@ build_json() {
     "${R_STATUS[@]:-}" "::sep::" \
     "${R_DURATION[@]:-}" "::sep::" \
     "${R_EXIT[@]:-}" "::sep::" \
-    "${R_LOG[@]:-}" <<'PY'
+    "${R_LOG[@]:-}" "::sep::" \
+    "${R_PROOF[@]:-}" <<'PY'
 import json, sys
 started, finished, out_path, *rest = sys.argv[1:]
-# Split rest by "::sep::" sentinel into 5 lists.
+# Split rest by "::sep::" sentinel into 6 lists.
 groups, current = [], []
 for item in rest:
     if item == "::sep::":
@@ -199,19 +202,25 @@ for item in rest:
     else:
         current.append(item)
 groups.append(current)
-names, statuses, durations, exits, logs = (g for g in groups)
+names, statuses, durations, exits, logs, proofs = (g for g in groups)
 # Filter out the empty placeholder when arrays are empty.
 def clean(xs): return [x for x in xs if x != ""]
 names, statuses, durations, exits, logs = map(clean, (names, statuses, durations, exits, logs))
+# Proofs can be empty strings (meaning no proof artifact for that job).
+# Keep them aligned with names — don't filter empties.
+while len(proofs) < len(names):
+    proofs.append("")
 jobs = []
 for i, n in enumerate(names):
-    jobs.append({
+    job = {
         "name": n,
         "status": statuses[i],
         "duration_seconds": int(durations[i]),
         "exit_code": int(exits[i]),
         "log": logs[i],
-    })
+        "proof_path": proofs[i] if proofs[i] else None,
+    }
+    jobs.append(job)
 fail_count = sum(1 for j in jobs if j["status"] == "FAIL")
 summary = {
     "started_at": started,

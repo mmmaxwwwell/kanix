@@ -2,6 +2,11 @@
 set -euo pipefail
 
 DIST_DIR="$(cd "$(dirname "$0")/../dist" && pwd)"
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+PROOF_DIR="$REPO_ROOT/test-logs/links"
+PROOF_FILE="$PROOF_DIR/run-summary.json"
+mkdir -p "$PROOF_DIR"
+
 BASE="/kanix"
 RESULTS_FILE="$(mktemp)"
 echo "0 0" > "$RESULTS_FILE"
@@ -75,5 +80,27 @@ echo ""
 echo "Checked $CHECKED internal links. $FAILED broken."
 
 if [[ "$FAILED" -gt 0 ]]; then
+  STATUS="fail"
+elif [[ "$CHECKED" -eq 0 ]]; then
+  STATUS="fail"
+else
+  STATUS="pass"
+fi
+REASON=""
+if [[ "$CHECKED" -eq 0 ]]; then
+  REASON="No internal links found to check"
+fi
+
+cat > "$PROOF_FILE" <<EOJSON
+{
+  "status": "$STATUS",
+  "executed": $CHECKED,
+  "passed": $((CHECKED - FAILED)),
+  "failed": $FAILED,
+  "reason_if_zero": "$REASON"
+}
+EOJSON
+
+if [[ "$FAILED" -gt 0 || "$CHECKED" -eq 0 ]]; then
   exit 1
 fi
