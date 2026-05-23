@@ -19,6 +19,11 @@ export default defineConfig({
       },
     ],
   ],
+  webServer: {
+    command: "npm run preview",
+    url: `${ASTRO_URL}/kanix/`,
+    reuseExistingServer: true,
+  },
   use: {
     baseURL: ASTRO_URL,
     trace: "on-first-retry",

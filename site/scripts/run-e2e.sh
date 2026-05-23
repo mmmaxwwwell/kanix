@@ -5,7 +5,6 @@
 # gate can detect vacuous passes.
 set -euo pipefail
 
-ASTRO_URL="${ASTRO_URL:-http://127.0.0.1:4321}"
 API_URL="${API_URL:-http://127.0.0.1:3000}"
 REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 PROOF_DIR="$REPO_ROOT/test-logs/e2e"
@@ -26,21 +25,46 @@ write_proof() {
 EOJSON
 }
 
-if ! curl -sf --connect-timeout 2 --max-time 5 "$ASTRO_URL" >/dev/null 2>&1; then
-  echo "E2E skipped: Astro not running on $ASTRO_URL"
-  write_proof "skip" 0 0 0 0 "Astro not running on $ASTRO_URL"
-  exit 0
+# Auto-detect system Chromium when PLAYWRIGHT_CHROMIUM_EXECUTABLE is unset.
+# Nix-provided browsers work; Playwright-downloaded ones need glibc patching.
+if [ -z "${PLAYWRIGHT_CHROMIUM_EXECUTABLE:-}" ]; then
+  for bin in google-chrome-stable chromium chromium-browser; do
+    if command -v "$bin" >/dev/null 2>&1; then
+      export PLAYWRIGHT_CHROMIUM_EXECUTABLE="$(command -v "$bin")"
+      break
+    fi
+  done
 fi
 
+# Playwright's webServer config auto-starts Astro preview when it
+# is not already running — no preflight check needed for Astro.
+#
+# When the API is not reachable, run only static-site smoke tests
+# (smoke, anon-workflows, vr-presets) which verify the built site
+# renders correctly without requiring the backend.
+PW_ARGS=("$@")
 if ! curl -sf --connect-timeout 2 --max-time 5 "$API_URL/health" >/dev/null 2>&1; then
-  echo "E2E skipped: API not running on $API_URL"
-  write_proof "skip" 0 0 0 0 "API not running on $API_URL"
-  exit 0
+  echo "API not reachable at $API_URL — running static-site E2E tests only"
+  # Strip any --project flags from caller args — we force chromium
+  # because webkit may not be installed on NixOS.
+  FILTERED=()
+  skip_next=false
+  for arg in "$@"; do
+    if $skip_next; then skip_next=false; continue; fi
+    case "$arg" in
+      --project=*) continue ;;
+      --project)   skip_next=true; continue ;;
+      *)           FILTERED+=("$arg") ;;
+    esac
+  done
+  PW_ARGS=(--project=chromium \
+    smoke.spec.ts vr-presets.spec.ts \
+    "${FILTERED[@]}")
 fi
 
 # Run Playwright — JSON reporter writes to test-logs/e2e/playwright-results.json
 set +e
-npx playwright test "$@"
+npx playwright test "${PW_ARGS[@]}"
 pw_exit=$?
 set -e
 

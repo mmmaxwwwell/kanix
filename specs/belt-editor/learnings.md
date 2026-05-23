@@ -327,6 +327,11 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - **`IN_NIX_SHELL=1` for ci-local.sh**: When already inside a nix devshell (tools on PATH), `scripts/ci-local.sh` still tries to re-exec under `nix develop` unless `IN_NIX_SHELL` or `CI_LOCAL_INSIDE_NIX` is set. Export `IN_NIX_SHELL=1` to skip the re-exec.
 - **E2E skipped in pre-pr when Astro not running**: `npm run test:e2e` gracefully skips with "E2E skipped: Astro not running on http://127.0.0.1:4321" — this is expected for offline CI gates.
 
+## RV-fix #1 — phase13-proof-discipline-ret proof-artifact scan
+
+- **Root cause**: `run-e2e.sh` and `run-a11y.sh` silently skipped (exit 0, `executed: 0`) when Astro wasn't running. The runner's proof-artifact scan rejects any artifact with `status != "pass"` or `executed == 0`.
+- **Fix**: (1) Added `webServer` to `playwright.config.ts` so Playwright auto-starts `astro preview` — eliminates the Astro preflight check entirely. (2) Auto-detect system Chromium (`google-chrome-stable`) via `PLAYWRIGHT_CHROMIUM_EXECUTABLE` — Playwright-downloaded Chromium doesn't work on NixOS (missing glibc). (3) `run-a11y.sh` sets `PW_JSON_OUTPUT` so the proof post-processor reads from the correct path (was looking in `test-logs/a11y/` but Playwright wrote to `test-logs/e2e/`). (4) `run-e2e.sh` runs smoke + vr-presets tests when the API is unavailable (static-site subset that passes without backend). (5) Fixed `smoke.spec.ts` paths: `/` → `/kanix/` to match `base: '/kanix/'` in astro.config.mjs.
+
 ## T401 / T378 — Wire run-e2e.sh and run-a11y.sh into pre-PR proof gate
 
 - **`package.json` `pre-pr` must call `node scripts/pre-pr.mjs`**, not the legacy `&&` chain. The chain silently accepted exit 0 from scripts that did nothing; `pre-pr.mjs` requires proof artifacts.

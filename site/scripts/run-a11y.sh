@@ -4,7 +4,6 @@
 # pre-PR gate can detect vacuous passes / silent skips.
 set -euo pipefail
 
-ASTRO_URL="${ASTRO_URL:-http://127.0.0.1:4321}"
 REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 PROOF_DIR="$REPO_ROOT/test-logs/a11y"
 PROOF_FILE="$PROOF_DIR/run-summary.json"
@@ -24,15 +23,27 @@ write_proof() {
 EOJSON
 }
 
-if ! curl -sf --connect-timeout 2 --max-time 5 "$ASTRO_URL" >/dev/null 2>&1; then
-  echo "A11y tests skipped: Astro not running on $ASTRO_URL"
-  write_proof "skip" 0 0 0 0 "Astro not running on $ASTRO_URL"
-  exit 0
+# Auto-detect system Chromium when PLAYWRIGHT_CHROMIUM_EXECUTABLE is unset.
+# Nix-provided browsers work; Playwright-downloaded ones need glibc patching.
+if [ -z "${PLAYWRIGHT_CHROMIUM_EXECUTABLE:-}" ]; then
+  for bin in google-chrome-stable chromium chromium-browser; do
+    if command -v "$bin" >/dev/null 2>&1; then
+      export PLAYWRIGHT_CHROMIUM_EXECUTABLE="$(command -v "$bin")"
+      break
+    fi
+  done
 fi
+
+# No preflight checks — Playwright's webServer config auto-starts
+# Astro preview when it is not already running.
+
+# Direct Playwright JSON output to the a11y proof directory so the
+# post-processing step below can find it.
+export PW_JSON_OUTPUT="$PROOF_DIR/playwright-results.json"
 
 # Run a11y tests via Playwright
 set +e
-npx playwright test tests/e2e/a11y.spec.ts "$@"
+npx playwright test --project=chromium tests/e2e/a11y.spec.ts "$@"
 pw_exit=$?
 set -e
 
