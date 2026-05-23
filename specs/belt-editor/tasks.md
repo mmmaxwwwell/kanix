@@ -381,7 +381,7 @@ Each task implements the workflow exactly as scripted in workflows.md. Task desc
 - [x] **T402** Audit every shell wrapper in `site/scripts/` and `scripts/` that's invoked from a gated context (anything called by `pre-pr`, `ci-local.sh`, or a CI workflow `run:` step that decides pass/fail). For each, confirm the script emits a proof artifact at a predictable path with `status` + `executed` + `reason_if_zero` fields. Where missing, add it. Reference: [silent-failure-audit.md](silent-failure-audit.md) for the classification of every `exit 0` / `|| true` already done.
   - Done when: `bash scripts/ci-local.sh --json` outputs a summary listing every job with its proof artifact path; every gated wrapper writes a JSON proof artifact under `test-logs/<scope>/`.
 
-- [ ] **T403** Add `site/test-logs/.gitignore` (if not already present) that ignores generated artifacts but keeps the directory committed (`!.gitkeep`). Also verify root `test-logs/` has the same treatment.
+- [x] **T403** Add `site/test-logs/.gitignore` (if not already present) that ignores generated artifacts but keeps the directory committed (`!.gitkeep`). Also verify root `test-logs/` has the same treatment.
   - Done when: `git status` after `cd site && npm run pre-pr` shows no untracked test-log files; `test-logs/.gitkeep` is tracked in both locations.
 
 - [ ] **T404** Add a CI workflow step (in `.github/workflows/e2e.yml` and any other workflow that runs gates) that, after the test step, fails the job if `test-logs/e2e/run-summary.json` shows `executed: 0` or `status != "pass"`. Use `jq` to parse — keep the step short. Simulate a CI shell locally to verify: delete `site/dist/`, run e2e via the workflow's exact commands, confirm the verify step fails with a clear "executed: 0" message.

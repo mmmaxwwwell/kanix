@@ -14,9 +14,14 @@ models.enc/
 # `age-plugin-yubikey -i`.
 .age-yubikey-identity-*.txt
 
-# Spec-kit / agent artifacts
-test-logs/
-site/test-logs/
+# Spec-kit / agent artifacts — ignore generated test logs but keep the
+# directories committed via .gitkeep
+test-logs/*
+!test-logs/.gitignore
+!test-logs/.gitkeep
+site/test-logs/*
+!site/test-logs/.gitignore
+!site/test-logs/.gitkeep
 logs/
 validate/
 attempts/

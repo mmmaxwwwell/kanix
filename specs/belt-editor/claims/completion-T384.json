@@ -1,0 +1,22 @@
+{
+  "task_id": "T384",
+  "status": "complete",
+  "summary": "Added .gitignore and .gitkeep to both test-logs/ and site/test-logs/, updated root .gitignore to allow tracking those files while still ignoring generated artifacts",
+  "commands_run": [
+    {"command": "git check-ignore -v test-logs/.gitignore test-logs/.gitkeep site/test-logs/.gitignore site/test-logs/.gitkeep", "exit_code": 0},
+    {"command": "git status -u test-logs/ site/test-logs/", "exit_code": 0},
+    {"command": "git check-ignore -v test-logs/pre-pr/summary.json test-logs/e2e/run-summary.json test-logs/ci-local/summary.json", "exit_code": 0}
+  ],
+  "files_created": [
+    "test-logs/.gitignore",
+    "test-logs/.gitkeep",
+    "site/test-logs/.gitignore",
+    "site/test-logs/.gitkeep"
+  ],
+  "files_modified": [
+    ".gitignore",
+    "specs/belt-editor/tasks.md"
+  ],
+  "screenshots": [],
+  "mcp_interactions": 0
+}

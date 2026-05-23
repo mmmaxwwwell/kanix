@@ -1,0 +1,5 @@
+# Ignore generated test artifacts
+*
+# But keep the directory committed
+!.gitignore
+!.gitkeep
