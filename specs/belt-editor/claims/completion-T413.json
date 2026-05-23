@@ -1,0 +1,12 @@
+{
+  "task_id": "T413",
+  "status": "complete",
+  "summary": "Wrapped dynamic import('./BeltEditor') in useEffect with empty deps array so it fires exactly once instead of on every render",
+  "commands_run": [
+    {"command": "cd site && npm run build", "exit_code": 0}
+  ],
+  "files_created": ["specs/belt-editor/claims/completion-T413.json"],
+  "files_modified": ["site/src/components/editor/EditorIsland.tsx", "specs/belt-editor/learnings.md", "specs/belt-editor/tasks.md"],
+  "screenshots": [],
+  "mcp_interactions": 1
+}

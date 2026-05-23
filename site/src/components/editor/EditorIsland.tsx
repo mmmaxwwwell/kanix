@@ -14,6 +14,7 @@
  * so there is no duplicate logic between editor and SSG render (FR-704).
  */
 import { useSignal } from '@preact/signals';
+import { useEffect } from 'preact/hooks';
 import type { Belt, Module, HoleSpec } from '../../lib/editor/types';
 import type { Action } from '../../lib/editor/actions';
 import { apply } from '../../lib/editor/actions';
@@ -41,11 +42,11 @@ export default function EditorIsland({ belt: initialBelt, modules: initialModule
   const BeltEditor = useSignal<typeof import('./BeltEditor').default | null>(null);
 
   // Lazy-load BeltEditor on the client to avoid SSR issues with DndKit.
-  if (!BeltEditor.value) {
+  useEffect(() => {
     import('./BeltEditor').then((mod) => {
       BeltEditor.value = mod.default;
     });
-  }
+  }, []);
 
   function dispatch(action: Action) {
     const state = apply({ modules: modules.value, belt: belt.value }, action);

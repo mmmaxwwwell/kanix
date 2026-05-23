@@ -306,27 +306,6 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - **Fix**: Run `flutter pub get` in both `admin/` and `customer/` before `flutter test`. After that, admin passes 103 tests and customer passes 97 tests with zero failures.
 - **Lesson for validators**: Always run `flutter pub get` (or check that `pubspec.lock` matches `.pub-cache`) before concluding there's an SDK incompatibility. Stale dependency caches produce misleading "type not found" / "constructor missing" / "file not found" errors that look like API breaks but are really missing packages.
 
-## T358 / T088 — CLAUDE.md update for belt editor
-
-- **`modules.ts` → `attachments.ts` rename**: The old `site/src/data/modules.ts` no longer exists. `loadouts.ts` imports from `attachments.ts` with backward-compatible aliases (`const modules = attachments`). CLAUDE.md had stale references to `modules.ts` in four places (loadouts section, adding-new-module checklist, pre-push checklist, tech stack).
-- **Dual schema in `loadouts.ts`**: The file now exports both legacy `Loadout[]` (for detail pages/products/pricing) and editor `Belt[]` + `Module[]` (for `/belt-editor/`). Both are generated from `loadouts.md`; the "Instructions for Claude" section in `loadouts.md` is the regeneration protocol.
-
-## T361 / T089 — loadouts.md regeneration instructions for Belt + Module
-
-- **Angle normalization**: The markdown uses signed angles (`-45`, `-90`) but Belt `angleDeg` fields must be in `[0, 360)`. The regeneration protocol now documents this normalization rule explicitly.
-- **Module ID counter includes group expansion**: A "pick one of" group with 3 candidates consumes 3 sequential module IDs. The counter increments across all expanded candidates, not just the number of module lines in the markdown.
-
-## T364 / T090 — Visual regression smoke test
-
-- **JS-disabled mode for stable VR screenshots**: `EditorIsland` hides `.belt-layout-panel` after hydration via `display: none`. Disabling JavaScript (`javaScriptEnabled: false` on `browser.newContext()`) keeps the static SSG content visible and eliminates all hydration timing variance, producing perfectly stable screenshots.
-- **Element screenshots unstable for tall pages**: Playwright's `toHaveScreenshot` on a tall `main` element times out on the "waiting for element to be stable" check (pro page). Viewport-level `page.toHaveScreenshot()` is faster and stable because the viewport size is fixed.
-- **h1 hidden below fixed nav**: The loadout pages have a `position: fixed` nav bar. The `h1` is in the DOM but not "visible" in Playwright's sense because it's behind the nav at viewport top. Use `state: "attached"` instead of `state: "visible"` for the readiness wait.
-
-## T367 / T091 — Final pre-PR CI gate run
-
-- **`IN_NIX_SHELL=1` for ci-local.sh**: When already inside a nix devshell (tools on PATH), `scripts/ci-local.sh` still tries to re-exec under `nix develop` unless `IN_NIX_SHELL` or `CI_LOCAL_INSIDE_NIX` is set. Export `IN_NIX_SHELL=1` to skip the re-exec.
-- **E2E skipped in pre-pr when Astro not running**: `npm run test:e2e` gracefully skips with "E2E skipped: Astro not running on http://127.0.0.1:4321" — this is expected for offline CI gates.
-
 ## RV-fix #1 — phase13-proof-discipline-ret proof-artifact scan
 
 - **Root cause**: `run-e2e.sh` and `run-a11y.sh` silently skipped (exit 0, `executed: 0`) when Astro wasn't running. The runner's proof-artifact scan rejects any artifact with `status != "pass"` or `executed == 0`.
@@ -343,6 +322,10 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - **Proof schema is `{status, executed, reason_if_zero}`**: Every gated shell wrapper must write a JSON file with at minimum these three fields. `passed`/`failed` are optional but useful. The `reason_if_zero` field must be non-empty when `executed === 0`.
 - **`npm test` in site/ runs two scripts**: `check-links.sh && test-checkout.sh` — both need separate proof artifacts (`test-logs/links/`, `test-logs/checkout/`). Easy to miss because they appear as a single `npm test` command.
 - **`security-scan.sh` already had `test-logs/security/summary.json`** but lacked the proof fields (`status`, `executed`, `reason_if_zero`). Added them alongside the existing `scanners`/`overall` fields for backward compatibility.
+
+## T413 — Wrap dynamic import in useEffect
+
+- **The `if (!signal.value) { import(...) }` pattern fires on every render** until the promise resolves and the signal updates. Wrapping in `useEffect(() => { ... }, [])` ensures the import fires exactly once, regardless of re-renders from other signal changes.
 
 ## RV-fix #2 — phase13-proof-discipline-ret proof-artifact scan (cwd bug)
 
