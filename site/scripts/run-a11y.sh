@@ -52,12 +52,7 @@ if [ -f "$PW_JSON" ]; then
     require('fs').writeFileSync('$PROOF_FILE', JSON.stringify(out, null, 2));
   "
 else
-  # Playwright didn't produce JSON — construct proof from exit code
-  if [ $pw_exit -eq 0 ]; then
-    write_proof "pass" 1 1 0 0 ""
-  else
-    write_proof "fail" 1 0 1 0 "a11y tests failed (exit $pw_exit)"
-  fi
+  write_proof "fail" 0 0 0 0 "Playwright produced no results JSON"
 fi
 
 exit $pw_exit
