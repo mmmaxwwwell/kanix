@@ -1,0 +1,13 @@
+{
+  "task_id": "T390",
+  "status": "complete",
+  "summary": "Added proof-artifact rule subsection to CLAUDE.md under 'Run scripts/ci-local.sh before pushing' (66 words, links to silent-failure-audit.md)",
+  "commands_run": [
+    {"command": "wc -w (paragraph word count)", "exit_code": 0},
+    {"command": "test -f specs/belt-editor/silent-failure-audit.md", "exit_code": 0}
+  ],
+  "files_created": ["specs/belt-editor/claims/completion-T390.json"],
+  "files_modified": ["CLAUDE.md", "specs/belt-editor/tasks.md"],
+  "screenshots": [],
+  "mcp_interactions": 0
+}

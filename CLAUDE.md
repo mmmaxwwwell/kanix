@@ -43,6 +43,21 @@ When the user asks to add, edit, or reorder a loadout:
 Do not edit `loadouts.ts` directly without also updating `loadouts.md` —
 the next regeneration will silently undo the change.
 
+## No silent skips. Ever.
+
+A gate that returns exit 0 with `executed: 0` is a **failure**, not a
+success. It MUST be treated as a bug. Every gated script in this repo
+emits a proof artifact (JSON with `status`, `executed`, and
+`reason_if_zero` fields) under `test-logs/`. If a gate runs zero tests
+and exits cleanly, the proof artifact exposes the lie and the enclosing
+gate (`pre-pr`, `ci-local.sh`, CI workflow verify steps) refuses to pass.
+
+See the [agent-framework proof-discipline
+reference](../agent-framework/.claude/skills/spec-kit/reference/proof-discipline.md)
+for the full protocol and
+[specs/belt-editor/silent-failure-audit.md](specs/belt-editor/silent-failure-audit.md)
+for the audit that motivated this rule.
+
 ### Adding a new attachment (SCAD → site → editor)
 
 When adding a new 3D-printed accessory that should appear in the module
@@ -117,6 +132,15 @@ The `security` job mirrors CI's non-gating behavior (CI workflow uses
 `|| true` on every scanner). Use `SECURITY_SCAN_STRICT=1
 scripts/ci-local.sh --only security` for a stricter local pre-commit
 gate.
+
+### Proof-artifact rule
+
+Every gated shell wrapper in this repo MUST emit a JSON proof artifact
+under `test-logs/` with `status`, `executed`, and `reason_if_zero` fields.
+A wrapper that exits 0 with `executed: 0` is a silent skip — treat it as
+a bug, not a pass. Any new wrapper added to a gate chain must follow this
+rule. See [specs/belt-editor/silent-failure-audit.md](specs/belt-editor/silent-failure-audit.md)
+for the full audit and classification of every existing wrapper.
 
 ## Quick Start
 
