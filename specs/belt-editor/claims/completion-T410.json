@@ -1,0 +1,27 @@
+{
+  "task_id": "T410",
+  "status": "complete",
+  "summary": "Reproduced hydration bug on /loadouts/pro/ — belt diagram disappears after JS hydration with InvalidCharacterError: createElementNS receives [object Object] instead of a tag name. All three repro artifacts saved.",
+  "commands_run": [
+    {"command": "cd site && npm run build", "exit_code": 0},
+    {"command": "npm run preview", "exit_code": 0},
+    {"command": "browser_navigate to http://localhost:4322/kanix/loadouts/pro/", "exit_code": 0},
+    {"command": "browser_wait_for 3 seconds (hydration triggers error)", "exit_code": 0},
+    {"command": "browser_take_screenshot T410-pro-blank.png", "exit_code": 0},
+    {"command": "playwright launch with javaScriptEnabled:false, screenshot T410-pro-ssg.png", "exit_code": 0}
+  ],
+  "files_created": [
+    "specs/belt-editor/repro/T410-pro-blank.png",
+    "specs/belt-editor/repro/T410-pro-ssg.png",
+    "specs/belt-editor/repro/T410-console.txt",
+    "specs/belt-editor/claims/completion-T410.json"
+  ],
+  "files_modified": [
+    "specs/belt-editor/tasks.md"
+  ],
+  "screenshots": [
+    "specs/belt-editor/repro/T410-pro-blank.png",
+    "specs/belt-editor/repro/T410-pro-ssg.png"
+  ],
+  "mcp_interactions": 1
+}

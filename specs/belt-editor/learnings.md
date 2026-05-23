@@ -353,3 +353,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **e2e.yml doesn't use `run-e2e.sh`**: CI runs `npx playwright test` directly, not the wrapper. The proof artifact (`run-summary.json`) must be generated in a separate CI step from `playwright-results.json` using `jq`.
 - **`working-directory: .` overrides job-level default**: The playwright job sets `working-directory: ./site` at job level. Proof artifact paths are repo-relative, so the generate/verify steps need `working-directory: .` to read from `test-logs/e2e/`.
+
+## T410 — Reproduce hydration bug on /loadouts/pro/
+
+- **Bug confirmed**: The belt layout diagram renders via SSG, then disappears after Preact hydration. Error is `InvalidCharacterError: Failed to execute 'createElementNS'` with `[object Object]` as the qualified name — a component reference resolving to a module namespace object instead of a function/string. The error originates in `editor-core.CWyokca4.js` (minified Preact).
+- **Playwright on NixOS**: Playwright's downloaded Chromium binaries don't work on NixOS (dynamic linker mismatch). Use `executablePath: '/run/current-system/sw/bin/google-chrome-stable'` with `args: ['--no-sandbox']` as a workaround.

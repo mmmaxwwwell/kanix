@@ -1,0 +1,30 @@
+Console errors captured from http://localhost:4322/kanix/loadouts/pro/
+Production build (npm run build && npm run preview), Chromium, JS enabled.
+Captured: 2026-05-23
+
+---
+
+[ERROR] Failed to load resource: the server responded with a status of 404 (Not Found)
+  @ http://localhost:4322/kanix/models/unknown.stl
+
+[ERROR] InvalidCharacterError: Failed to execute 'createElementNS' on 'Document': The qualified name provided ('[object Object]') contains the invalid character '['.
+    at Zt (http://localhost:4322/kanix/_astro/editor-core.CWyokca4.js:1:7642)
+    at Ne (http://localhost:4322/kanix/_astro/editor-core.CWyokca4.js:1:6805)
+    at vt (http://localhost:4322/kanix/_astro/editor-core.CWyokca4.js:1:1826)
+    at Ne (http://localhost:4322/kanix/_astro/editor-core.CWyokca4.js:1:6392)
+    at vt (http://localhost:4322/kanix/_astro/editor-core.CWyokca4.js:1:1826)
+    at Zt (http://localhost:4322/kanix/_astro/editor-core.CWyokca4.js:1:8340)
+    at Ne (http://localhost:4322/kanix/_astro/editor-core.CWyokca4.js:1:6805)
+    at vt (http://localhost:4322/kanix/_astro/editor-core.CWyokca4.js:1:1826)
+    at Ne (http://localhost:4322/kanix/_astro/editor-core.CWyokca4.js:1:6392)
+    at Jt (http://localhost:4322/kanix/_astro/editor-core.CWyokca4.js:1:1103)
+
+---
+
+Symptom: The page renders the belt layout diagram via SSG for ~1 second,
+then the diagram section disappears (height collapses to 0) after Preact
+hydration. The error indicates that an object (not a string) is being
+passed as a tag name to createElementNS — likely a component reference
+resolving to a module namespace object instead of a function/string.
+
+The SSG render (with JS disabled) shows the belt diagram correctly.
