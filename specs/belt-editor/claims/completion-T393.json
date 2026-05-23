@@ -1,0 +1,12 @@
+{
+  "task_id": "T393",
+  "status": "complete",
+  "summary": "Added '## No silent skips. Ever.' section to CLAUDE.md after the loadouts section, with the executed:0 rule and links to proof-discipline.md and silent-failure-audit.md",
+  "commands_run": [
+    {"command": "test -f specs/belt-editor/silent-failure-audit.md && test -f ../agent-framework/.claude/skills/spec-kit/reference/proof-discipline.md", "exit_code": 0}
+  ],
+  "files_created": ["specs/belt-editor/claims/completion-T393.json"],
+  "files_modified": ["CLAUDE.md", "specs/belt-editor/tasks.md"],
+  "screenshots": [],
+  "mcp_interactions": 0
+}

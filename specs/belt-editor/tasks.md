@@ -390,7 +390,7 @@ Each task implements the workflow exactly as scripted in workflows.md. Task desc
 - [x] **T405** [P] Update [CLAUDE.md](../../CLAUDE.md) § "Run `scripts/ci-local.sh` before pushing" with one paragraph naming the proof-artifact rule, pointing at [silent-failure-audit.md](silent-failure-audit.md), and stating that any new wrapper in this repo MUST emit a proof artifact. Keep it short — the rule needs to fit in cache and be linkable, not be a tutorial.
   - Done when: the section is updated; word count of the new paragraph ≤ 80 words; both file links resolve.
 
-- [ ] **T406** [P] Update top-level [CLAUDE.md](../../CLAUDE.md) to add a section after the loadouts section: `## No silent skips. Ever.` with the rule: a gate that returns 0 with `executed: 0` is a failure that MUST be treated as a bug, not a feature. Reference `proof-discipline.md` and [silent-failure-audit.md](silent-failure-audit.md).
+- [x] **T406** [P] Update top-level [CLAUDE.md](../../CLAUDE.md) to add a section after the loadouts section: `## No silent skips. Ever.` with the rule: a gate that returns 0 with `executed: 0` is a failure that MUST be treated as a bug, not a feature. Reference `proof-discipline.md` and [silent-failure-audit.md](silent-failure-audit.md).
   - Done when: the new section exists in CLAUDE.md after the loadouts section; rule text matches the prompt verbatim; both references link out.
 
 **Phase 13 checkpoint**: every gate in the repo emits a proof artifact; `npm run pre-pr` and `scripts/ci-local.sh` both refuse to pass with `executed: 0`; CLAUDE.md documents the rule.
