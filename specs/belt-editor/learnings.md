@@ -300,77 +300,6 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - **Seed module data must pass valibot validation for import round-trip**: Export serializes modules as-is from localStorage, but import runs them through `parseImportFile()` → `migrate()` → `ExportBundleSchema` valibot validation. Seed data needs valid `holes` (≥ grid_cols × grid_rows), `beltMountHoles` (≥ 2), and `attachments` (≥ 1 AttachmentPlacement). Empty arrays pass at localStorage load but fail on re-import.
 - **System presets are included in export dialog**: All modules and belts (system + user) show up in the export dialog with checkboxes. Tests that verify export counts must uncheck system presets, not just user-created entries.
 
-## T298 / T070 — W-USER-7 E2E test (share URL round-trip)
-
-- **ShareLinkDialog not wired into GalleryPage**: The component exists but isn't imported/rendered anywhere. The share URL round-trip test encodes the bundle in-browser (replicating the encode pipeline) rather than clicking a "Share Link" button. The URL hydration + SharedConfigBanner flow IS wired and works end-to-end.
-- **Fresh browser context for share URL tests**: Use `browser.newContext()` (not a new page in the same context) to get empty localStorage, simulating a different user opening the share link.
-
-## T301 / T071 — W-USER-8 E2E test (reset preset)
-
-- **Preset override detection**: `hasPresetOverride(slug)` returns true only when a user-saved belt in `kanix.belts.v1` has the same slug as a bundled system belt. The `allBelts` computed merges user overrides over system belts, so the overridden name (not the original) is used in `aria-label` attributes.
-- **No toast on reset**: The workflow spec mentions a toast "Restored to original." but the implementation doesn't show one — `onResetPreset` calls `store.resetPreset()` without setting `toast.value`. The confirm dialog and localStorage removal work correctly.
-
-## T304 / T072 — W-USER-9 E2E test (pick one of group)
-
-- **Group creation via checkbox selection**: ModuleLibraryPanel uses per-module checkboxes (`.module-library-item__select`) with `onClick` + `stopPropagation`. The "Group as alternatives" button only renders when `selectedIds.size >= 2`. For E2E, click checkboxes directly rather than using shift-click.
-- **GroupPrompt angle snap buttons**: Quick-angle buttons in GroupPrompt use class `.group-prompt__snap` with text like "90°". The angle input `#group-angle-input` can also be filled directly. The confirm button is `.group-prompt__confirm`.
-- **Hardware worst-case for groups**: `hardwareList` picks the candidate with `max(totalBolts)` per FR-703. Seed modules with different bolt counts to verify the worst-case selection in tests.
-
-## T307 / T073 — W-USER-10 E2E test (undo/redo sequence)
-
-- **Store not accessible from Playwright by default**: `EditorStore` is created inside `ModuleEditorPage` via `useMemo` with no global reference. Added `window.__editorStore = store` in the component's `useEffect` so E2E tests can dispatch actions and read state programmatically.
-- **PlateEditor crashes in built preview**: `PlateEditor` imports `useDroppable`/`useDndMonitor` from `@dnd-kit/core` which requires a `DndContext` provider. Without it, the component throws `Cannot read properties of null (reading 'useContext')`, preventing `UndoRedoToolbar` from rendering. The keyboard shortcut effect also fails to attach. For undo/redo E2E, call `store.undo()`/`store.redo()` directly via `page.evaluate` instead of relying on Ctrl+Z keyboard shortcuts.
-- **PLAYWRIGHT_CHROMIUM_EXECUTABLE**: On NixOS, Playwright's downloaded chromium binary is missing shared libraries (glib etc.). Use `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/run/current-system/sw/bin/google-chrome-stable` to use the system browser.
-
-## T310 / T074 — W-USER-11 E2E test (snap math rejection)
-
-- **Designing test fixtures for snap validation**: To get exactly 1-of-4 bolts aligned at rotation 0°, use negative-Y offsets (e.g. `(0,-10)`, `(0,-20)`) on the attachment holes so they extend "below" the mount grid. At rotation 90°, `rotateOffset(0,-10,90)` yields `(10,0)` which hits the next column's mount hole. This asymmetry is the key to testing the rotation-finds-valid-orientation workflow.
-- **Store accepts invalid placements**: The `placeAttachment` dispatch adds the placement to state regardless of snap validity. Snap validation is enforced at save time via `validateSnap()` / `validateModuleForSave()`, and the UI shows alignment dots (green/red) as visual feedback. Tests must verify snap math results separately from state mutations.
-
-## T313 / T075 — W-USER-12 E2E test (collision detection blocks save)
-
-- **Collision Worker can't be mocked via globalThis.Worker in E2E**: Vite inlines the Worker URL at build time (`new Worker(new URL("/kanix/collision-lib.*.js", import.meta.url))`), and `terminateWorker()` is tree-shaken from the production bundle. The module-scoped `workerPromise` variable is inaccessible. Solution: monkey-patch `store.saveWithValidation` instead, preserving snap validation + persistence logic while injecting controlled collision results.
-- **`store.state.value.modules` starts empty**: `EditorStore.state.value` is the active editor buffer (defaults to `{ modules: [], belt: {...} }`). Seeded localStorage modules are in `store.allModules` (the library), not `state.modules`. For E2E tests calling `saveWithValidation`, explicitly set `store.state.value.modules` via `page.evaluate` after page load.
-- **Gallery shows `validatedCollisions: false` badge**: The Gallery component renders `data-unvalidated="true"` and an "Unvalidated" warning badge for modules with `validatedCollisions === false`. This is testable by seeding localStorage directly and navigating to the gallery page.
-
-## T316 / T076 — W-USER-13 E2E test (axe scan wired into workflow suite)
-
-- **Wiring existing a11y into workflow suite**: The `a11y.spec.ts` (T059) already had the axe scan logic but used `@a11y` tag naming. Created a parallel `w-user-13.spec.ts` in `tests/e2e/user/` with `W-USER-13` in test names so `--grep W-USER-13` selects the axe scan. Both files coexist — the original is used by `test:a11y`, the new one by the workflow-tagged `test:e2e` suite.
-
-## T319 / T077 — W-USER-14 E2E test (hardware list live update)
-
-- **ModuleEditorPage doesn't wrap PlateEditor in DndContext**: `PlateEditor` imports `useDroppable`/`useDndMonitor` from `@dnd-kit/core`, but `ModuleEditorPage` doesn't provide a `DndContext` ancestor. The `.hardware-count` DOM element may not render reliably, so hardware count verification uses programmatic snap alignment computed in `page.evaluate` rather than DOM text assertions.
-- **Fixture design for 2→4 alignment on rotation**: Use attachment holes at `(0,0)`, `(10,0)`, `(0,-10)`, `(10,-10)` on a 10mm-grid mount. At rotation 0°, only 2 holes align (the y=-10 holes are off-grid); at rotation 90°, all 4 align because `rotateOffset(dx,-10,90)=(10,dx)` maps onto adjacent mount holes.
-
-## T322 / T078 — W-USER-15 E2E test (migration golden snapshot)
-
-- **`__editorStore` only on ModuleEditorPage**: The `GalleryPage` creates an `EditorStore` but doesn't expose it on `window`. To access `systemBelts` and `allModules` in E2E, navigate to the module editor page (`belt-editor/new/?moduleId=…`) which sets `window.__editorStore` in a `useEffect`.
-- **Angle normalization**: The migration normalizes negative angles to `[0, 360)` — golden fixture has `-45` but the Belt record stores `315`. Tests must normalize both sides before comparing.
-- **Multi-attachment variant mapping**: When a `beltModule` has multiple attachments (e.g. two carabiner clips sharing a plate), the variant is an array of `variantId` values, matching the golden fixture's `variant: ["small", "small"]` format.
-
-## T328 / T080 — W-USER-17 E2E test (localStorage corruption recovery)
-
-- **EditorIsland vs GalleryPage localStorage**: The `/loadouts/trainer/` page uses `EditorIsland` which receives belt/module data from SSR props and does NOT read localStorage. The `/belt-editor/` page uses `GalleryPage` → `EditorStore` which reads from localStorage via `KV.read()`. Corruption recovery testing must target `/belt-editor/`.
-- **No corruption toast implemented**: The workflow spec mentions a toast "Some saved data could not be loaded and was skipped." but the current implementation in `KV.read()` only does `console.warn` and returns `null`. The test verifies the console warning instead.
-- **Corrupted localStorage not rewritten**: `EditorStore` reads corrupted `kanix.belts.v1` as `null` (falling back to `[]`), but never overwrites the corrupted key unless the user explicitly saves. The corrupted string persists in localStorage after page load.
-
-## T331 / T081 — W-AUTHOR-1, W-AUTHOR-2 E2E tests (read-only embed)
-
-- **Astro `_` page prefix exclusion**: Pages starting with `_` in `src/pages/` are excluded from the build by Astro's convention (used for partials). The workflow spec references `_test-embed.astro` but the actual page must be named `test-embed.astro` to be built.
-- **BeltLayoutPanel is visual-only**: The component only renders the belt diagram (SVG + module bubbles). The "module list" and "hardware list" sections are in the `[slug].astro` page template, not in BeltLayoutPanel. The embed page only contains the belt visual.
-- **404 console errors for STL models**: The preview server may log `Failed to load resource: 404` for STL model files that aren't present locally. These are filtered out in the test since they're not application errors.
-
-## T343 / T085 — Wire test:scad-round-trip into CI
-
-- **SCAD round-trip needs xvfb-run in CI**: The test spawns OpenSCAD subprocesses which require a display server. The `test-site` job already has xvfb installed, so use `xvfb-run npm run test:scad-round-trip`.
-- **Placement in CI pipeline**: The round-trip test runs after `npm run build` (needs `.holes.json` files generated during render) and before the link/size checks.
-
-## T346 / T086 — Pre-PR gate script
-
-- **tsc --noEmit requires Preact JSX config**: The Astro strict tsconfig sets `jsx: "preserve"` which causes 595 TS7026 errors in `.tsx` files. Adding `"jsx": "react-jsx", "jsxImportSource": "preact"` to `tsconfig.json` fixes it. Also need `typescript`, `@types/node`, and `@types/three` as devDependencies.
-- **Exclude test dirs from tsc**: Test and Playwright files need Node types and special module resolution (Vitest query strings); excluding `test/`, `tests/`, and `playwright.config.ts` from tsc is necessary since those files are type-checked by their own runners.
-- **No ESLint/Prettier configured in site/**: The plan references "existing eslint/prettier" but none exists. The `lint` script is a no-op placeholder; typecheck covers static analysis.
-
 ## VR-fix #3 — Flutter "SDK incompatibility" was actually stale .pub-cache
 
 - **Root cause**: The validation agent ran `flutter test` without first running `flutter pub get`. The `.pub-cache/hosted/pub.dev/` packages were either missing or stale, causing "No such file or directory" errors on `test_api`, `stream_channel`, `stack_trace`, `flutter_riverpod`, `matcher`, etc. The validator misdiagnosed these as "Flutter SDK 3.41.6 incompatibility" and "Riverpod API mismatch."
@@ -397,3 +326,9 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 
 - **`IN_NIX_SHELL=1` for ci-local.sh**: When already inside a nix devshell (tools on PATH), `scripts/ci-local.sh` still tries to re-exec under `nix develop` unless `IN_NIX_SHELL` or `CI_LOCAL_INSIDE_NIX` is set. Export `IN_NIX_SHELL=1` to skip the re-exec.
 - **E2E skipped in pre-pr when Astro not running**: `npm run test:e2e` gracefully skips with "E2E skipped: Astro not running on http://127.0.0.1:4321" — this is expected for offline CI gates.
+
+## T401 / T378 — Wire run-e2e.sh and run-a11y.sh into pre-PR proof gate
+
+- **`package.json` `pre-pr` must call `node scripts/pre-pr.mjs`**, not the legacy `&&` chain. The chain silently accepted exit 0 from scripts that did nothing; `pre-pr.mjs` requires proof artifacts.
+- **Shell wrappers must emit proof JSON on skip paths**: `run-e2e.sh` and `run-a11y.sh` now write `test-logs/{e2e,a11y}/run-summary.json` with `status: "skip"` and `executed: 0` when services aren't available. The `pre-pr.mjs` check function rejects `status !== "pass"` or `executed === 0`, catching the vacuous pass.
+- **Playwright JSON reporter writes `playwright-results.json`, not `run-summary.json`**: The shell wrappers post-process Playwright's native JSON (`stats.expected`, `stats.unexpected`, etc.) into the proof schema (`status`, `executed`, `passed`, `failed`, `reason_if_zero`) that `pre-pr.mjs` expects.

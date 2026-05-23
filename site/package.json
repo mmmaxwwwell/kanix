@@ -22,7 +22,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "echo 'No linter configured — typecheck covers static analysis'",
     "size-check": "size-limit",
-    "pre-pr": "npm run typecheck && npm run lint && npm run test:unit && npm run test:scad-round-trip && bash scripts/verify-holes.sh && npm run build && npm run test:e2e && npm run size-check",
+    "pre-pr": "node scripts/pre-pr.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

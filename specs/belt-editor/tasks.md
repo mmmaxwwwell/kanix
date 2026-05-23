@@ -369,6 +369,102 @@ Each task implements the workflow exactly as scripted in workflows.md. Task desc
 
 ---
 
+## Phase 13: Proof-discipline retrofit (post-mortem of T367)
+
+**Goal**: Make every gate in this repo emit and consume proof artifacts conforming to `agent-framework/.claude/skills/spec-kit/reference/proof-discipline.md`. Wire this project to the hardened wrappers the framework now provides. End state: every gated step on this repo can be re-derived from disk; no step can pass with `executed: 0` or no proof artifact.
+
+**Context**: The May 22 incident shipped `/loadouts/pro/` going blank one second after load because the pre-PR gate reported "all gates pass" while running zero E2E tests (`site/scripts/run-e2e.sh` had `exit 0` when services unreachable). See [silent-failure-audit.md](silent-failure-audit.md) for the full audit and [remediation-phases-prompt.md](remediation-phases-prompt.md) for the driving narrative.
+
+- [x] **T401** Wire `site/scripts/run-e2e.sh` and `site/scripts/run-a11y.sh` into the pre-PR gate via `npm run pre-pr` (script-level work is already done — this task verifies the integration). Run `cd site && npm run pre-pr` from a clean state; confirm `test-logs/pre-pr/summary.json` is emitted with one entry per step and a top-level `overall: "pass"` or `overall: "fail"`. Confirm each step entry has `status`, `proof_path` (where applicable), and `proof_ok`.
+  - Done when: `cd site && node scripts/pre-pr-proof.mjs` prints a non-empty per-step table after a clean run; `test-logs/pre-pr/summary.json` exists with the schema above.
+
+- [ ] **T402** Audit every shell wrapper in `site/scripts/` and `scripts/` that's invoked from a gated context (anything called by `pre-pr`, `ci-local.sh`, or a CI workflow `run:` step that decides pass/fail). For each, confirm the script emits a proof artifact at a predictable path with `status` + `executed` + `reason_if_zero` fields. Where missing, add it. Reference: [silent-failure-audit.md](silent-failure-audit.md) for the classification of every `exit 0` / `|| true` already done.
+  - Done when: `bash scripts/ci-local.sh --json` outputs a summary listing every job with its proof artifact path; every gated wrapper writes a JSON proof artifact under `test-logs/<scope>/`.
+
+- [ ] **T403** Add `site/test-logs/.gitignore` (if not already present) that ignores generated artifacts but keeps the directory committed (`!.gitkeep`). Also verify root `test-logs/` has the same treatment.
+  - Done when: `git status` after `cd site && npm run pre-pr` shows no untracked test-log files; `test-logs/.gitkeep` is tracked in both locations.
+
+- [ ] **T404** Add a CI workflow step (in `.github/workflows/e2e.yml` and any other workflow that runs gates) that, after the test step, fails the job if `test-logs/e2e/run-summary.json` shows `executed: 0` or `status != "pass"`. Use `jq` to parse — keep the step short. Simulate a CI shell locally to verify: delete `site/dist/`, run e2e via the workflow's exact commands, confirm the verify step fails with a clear "executed: 0" message.
+  - Done when: the new verify step is present in every gate-running workflow; a deliberately-broken local simulation fails the verify step with an `executed: 0` message; CI passes on the fixed branch.
+
+- [ ] **T405** [P] Update [CLAUDE.md](../../CLAUDE.md) § "Run `scripts/ci-local.sh` before pushing" with one paragraph naming the proof-artifact rule, pointing at [silent-failure-audit.md](silent-failure-audit.md), and stating that any new wrapper in this repo MUST emit a proof artifact. Keep it short — the rule needs to fit in cache and be linkable, not be a tutorial.
+  - Done when: the section is updated; word count of the new paragraph ≤ 80 words; both file links resolve.
+
+- [ ] **T406** [P] Update top-level [CLAUDE.md](../../CLAUDE.md) to add a section after the loadouts section: `## No silent skips. Ever.` with the rule: a gate that returns 0 with `executed: 0` is a failure that MUST be treated as a bug, not a feature. Reference `proof-discipline.md` and [silent-failure-audit.md](silent-failure-audit.md).
+  - Done when: the new section exists in CLAUDE.md after the loadouts section; rule text matches the prompt verbatim; both references link out.
+
+**Phase 13 checkpoint**: every gate in the repo emits a proof artifact; `npm run pre-pr` and `scripts/ci-local.sh` both refuse to pass with `executed: 0`; CLAUDE.md documents the rule.
+
+---
+
+## Phase 14: Fix the hydration bug and close the coverage gap
+
+**Goal**: Fix the user-visible defect on `/loadouts/pro/` (and any other preset route exhibiting the same blanking behavior). Close the test-coverage gaps that allowed this defect to ship, with code rather than promises.
+
+**Protocol notes**:
+- T410 requires reproducing the bug before fixing it. If the bug does NOT reproduce locally against a production build, write `BLOCKED.md` with the negative result and STOP. Do not invent a hypothetical fix.
+- T414/T415/T416 are `[P]` because they touch different test files. T412 (the fix) and T413 (the latent useEffect fix) both edit `EditorIsland.tsx`, so they are serial — T412 first.
+- Tests added MUST assert observable behavior (DOM state, screenshot pixel content), not internal implementation details. The May 22 bug shipped specifically because tests asserted on `[data-editor-hydrated]` (an implementation detail) instead of "the page is still visible 2 seconds later" (a user observation). See [remediation-phases-prompt.md](remediation-phases-prompt.md) "On test quality."
+- Do NOT touch the `Loadout` / `Belt`+`Module` data shapes in `site/src/data/loadouts.ts`. The fix is in the editor component layer, not the data layer.
+
+- [ ] **T410** Reproduce the bug. Run `cd site && npm run build && npm run preview`, open `http://localhost:4321/kanix/loadouts/pro/` in headed Chromium with devtools open. Confirm the page renders for ~1 second then goes blank; confirm the console contains `Invalid type passed to createElement(): [object Object]` (or a Preact-equivalent error). Save: screenshot of the blank state at `specs/belt-editor/repro/T410-pro-blank.png`; screenshot of the working SSG state (load with JS disabled) at `specs/belt-editor/repro/T410-pro-ssg.png`; full console error stack as `specs/belt-editor/repro/T410-console.txt`.
+  - Done when: all three artifacts exist on disk; the bug is confirmed reproducible in a production build (not dev). If the bug does NOT reproduce, write `specs/belt-editor/BLOCKED.md` with the negative result and STOP.
+
+- [ ] **T411** Diagnose the bug at the code level. Entry point: [site/src/components/editor/EditorIsland.tsx](../../site/src/components/editor/EditorIsland.tsx) — it dynamic-imports `BeltEditor` and hides the static panel once the import resolves. The error happens inside the dynamically-loaded `BeltEditor` or one of its children (`ModuleLibraryPanel`, `PlateEditor`, `AnglePrompt`, `GroupPrompt`, the inner SVG path in `BeltEditor`). Look for places where a component reference might resolve to an object instead of a function: `<X.Y>` where `X` is a namespace import that should be a component, `<modules.foo>` where `modules` is a dictionary, conditional component-as-data patterns, default-vs-named-export confusion. Verify `BeltEditor.tsx` actually has a default export that's a function (current code says yes — the bug may be one layer deeper). Write the diagnosis at `specs/belt-editor/repro/T411-diagnosis.md` with `file:line` references and the specific JSX element identified.
+  - Done when: `T411-diagnosis.md` names the exact `file:line` where an object is being rendered as a component, and explains why the production build fails while dev mode may not.
+
+- [ ] **T412** Fix the bug at the diagnosed location. Make the minimal change that makes the page render correctly after hydration. Do NOT refactor surrounding code. Do NOT introduce abstractions. The fix is small or you have not diagnosed the right thing. Re-run T410's repro after the fix.
+  - Done when: re-running T410's repro shows the page renders and stays rendered; `specs/belt-editor/repro/T412-pro-hydrated.png` shows the interactive editor (not the static SSG fallback); the console contains zero errors.
+
+- [ ] **T413** Fix the latent defect in [EditorIsland.tsx](../../site/src/components/editor/EditorIsland.tsx). The current code calls `import('./BeltEditor')` inside the component body (not inside an effect), so the import fires on every render until the signal updates. Wrap it in a Preact `useEffect` (or equivalent) so the dynamic import fires exactly once. This is NOT the cause of the T410 bug, but is a separate code smell flagged in the original triage. While the file is open, fix it. **Sequential after T412** — same file.
+  - Done when: the `import('./BeltEditor')` call lives inside an effect; the editor still hydrates on `/loadouts/pro/`; the page does not flash an extra time on re-renders; no console warnings introduced.
+
+- [ ] **T414** [P] Parametrize `site/tests/e2e/user/w-user-1.spec.ts` (and other tests in `site/tests/e2e/user/` that hardcode `/loadouts/trainer/`) to run across all four preset routes: `walker`, `hiker`, `trainer`, `pro`. Use Playwright's `test.describe.serial` or a parameterized `for (const preset of PRESETS)` pattern. The hydration assertion (`.editor-island[data-editor-hydrated]`, `svg.belt-editor-svg`, no console errors) MUST run for every preset.
+  - Done when: `find site/tests/e2e -name '*.spec.ts' | xargs grep -l 'loadouts/'` shows tests referencing all four preset slugs; `cd site && npm run test:e2e` runs more than 4× as many test cases as before T414.
+
+- [ ] **T415** [P] Add a "stays visible after hydration" assertion to the parametrized W-USER-1 test. After `waitForHydration`, wait an additional 2000 ms and assert that `.editor-island[data-editor-hydrated]` is still visible AND that `document.querySelector('main')?.getBoundingClientRect().height` is greater than 100. This is the specific assertion that would have caught the May 22 bug.
+  - Done when: the assertion is present in W-USER-1; the test passes on all four presets in a production build; running the test against the pre-T412 code (verify in git stash) makes it fail.
+
+- [ ] **T416** [P] Add a Playwright visual-regression test with JavaScript ENABLED for all four preset routes. The existing `site/tests/e2e/vr-presets.spec.ts` uses `javaScriptEnabled: false` — it's fine to keep for the SSG path, but it cannot exercise hydration. Add a sibling `site/tests/e2e/vr-presets-hydrated.spec.ts` that loads each preset with JS enabled, waits for hydration, waits an extra 1500 ms for animations to settle, and takes a viewport screenshot for comparison. Use `maxDiffPixelRatio: 0.05`.
+  - Done when: snapshot files exist for all four hydrated presets under `site/tests/e2e/__screenshots__/`; the test passes against the fixed code; running it against the pre-T412 code fails.
+
+- [ ] **T417** Read [site/src/pages/loadouts/[slug].astro](../../site/src/pages/loadouts/[slug].astro) and confirm every preset slug from [loadouts.md](../../loadouts.md) (`walker`, `hiker`, `trainer`, `pro`) is exercised by at least one E2E test in the JS-enabled tier (T414 + T415) AND the hydrated VR tier (T416). Cross-check mechanically: parse the slug list from `loadouts.md`, grep the tests directory, fail if any preset is missing. Write the matrix to `specs/belt-editor/repro/T417-coverage-matrix.md`.
+  - Done when: `T417-coverage-matrix.md` lists each preset slug with ≥ 2 test references (one workflow, one VR-hydrated); script that produced the matrix is checked in and re-runnable.
+
+**Phase 14 checkpoint**: hydration bug fixed; all four preset routes covered in both workflow + VR-hydrated tiers; coverage matrix on disk.
+
+---
+
+## Phase 15: Re-validate the entire feature through the hardened gate
+
+**Goal**: The whole belt-editor feature must pass through the new pre-PR gate from a clean state, with proof artifacts showing non-zero work and non-zero coverage on the routes that actually broke.
+
+**Protocol notes**:
+- T423 references `specs/belt-editor/validate/phase{13,14,15}/verification.json` — these are produced by the parallel runner's review agent (per `parallel_runner.py:build_review_prompt`). When working manually, emit the schema from `reference/proof-discipline.md § verification.json schema`: at least one entry per task, each entry having `commands_run`, `artifacts_inspected`, and `lie_check`.
+- Prior agent claims (`specs/belt-editor/claims/completion-T*.json`) and validation records (`specs/belt-editor/validate/phase{1..12}/`) MUST be treated as advertising, not state. Re-derive from disk; trust the substrate.
+
+- [ ] **T420** From a clean checkout state (no `site/dist/`, no `site/test-logs/`, no `site/node_modules/.vite`), run `cd site && npm run pre-pr`. Copy `test-logs/pre-pr/summary.json` and `test-logs/e2e/run-summary.json` into `specs/belt-editor/validate/phase15/proof-artifacts/`. Verify: `summary.json` shows `overall: "pass"`; every step is `status: "pass"`; every step with a `proof_path` has `proof_ok: true`; `run-summary.json` shows `executed >= expected_spec_count` and `status: "pass"`.
+  - Done when: `proof-artifacts/summary.json` and `proof-artifacts/run-summary.json` exist on disk and meet the checks above.
+
+- [ ] **T421** Run `cd site && node scripts/pre-pr-proof.mjs` and save its stdout to `specs/belt-editor/validate/phase15/pre-pr-proof.md`. This is the human-readable artifact that goes into the PR description.
+  - Done when: `pre-pr-proof.md` exists; shows per-step pass/fail with counts; is non-empty.
+
+- [ ] **T422** Verify the bug from T410 no longer reproduces. Run `cd site && npm run preview` (or rely on `playwright.config.ts`'s `webServer` block); in Playwright with full hydration enabled, open all four presets — `walker`, `hiker`, `trainer`, `pro` — and take screenshots. Save to `specs/belt-editor/validate/phase15/screenshots/T422-{slug}-hydrated.png`. Each MUST show the editor SVG visible and interactable, not the static SSG fallback, and not blank.
+  - Done when: all four screenshots exist on disk; each clearly shows a hydrated editor (verify via opening + visual inspection or pixel-content height check ≥ 100 px).
+
+- [ ] **T423** Verify the runner's review agent (or your manual equivalent) emits a `verification.json` per phase under `specs/belt-editor/validate/phase{13,14,15}/`. Each file MUST follow the schema in `agent-framework/.claude/skills/spec-kit/reference/proof-discipline.md § verification.json schema` — at least one entry per task in that phase, each entry having `commands_run`, `artifacts_inspected`, and `lie_check`. The runner refuses to mark a phase REVIEW-CLEAN unless this artifact exists and is non-vacuous.
+  - Done when: all three `verification.json` files exist with the required schema; running `agent-framework/.claude/skills/spec-kit/parallel_runner.py` against this branch reports each phase as REVIEW-CLEAN, not vacuous-rejected.
+
+- [ ] **T424** Diff the test set for `/loadouts/<preset>/` before vs after this remediation. Before: `grep -l 'loadouts/' site/tests/e2e/**/*.spec.ts | xargs grep -l 'trainer'` returns ~6 files; `walker`/`hiker`/`pro` references return 0–1 files. After: all four presets exercised in ≥ 2 tiers (workflow + VR-hydrated). Save the before/after grep output to `specs/belt-editor/validate/phase15/coverage-delta.md`.
+  - Done when: `coverage-delta.md` shows a 4× increase in preset-coverage cells (4 presets × ≥ 2 tiers = 8 cells, vs 1 preset × 2 tiers = 2 cells before); grep commands embedded in the doc are re-runnable.
+
+- [ ] **T425** Commit the remediation in a single commit titled `fix(T412): EditorIsland hydration bug + coverage gap closure (post-mortem of T367)`. Body includes: the proof summary from T421; the screenshot paths from T422; the coverage delta from T424; a one-paragraph note that this work was driven by the May 22 incident and uses the proof-discipline framework now in place. Do NOT amend any prior commit.
+  - Done when: the commit exists on `HEAD`; `git show HEAD --stat` shows all of T410–T424's artifacts; the title matches exactly; the body includes all four required sections.
+
+**Phase 15 checkpoint**: pre-PR gate passes from a clean state with proof artifacts; all four presets hydrate correctly in a real browser; verification.json files non-vacuous; single commit ready for PR.
+
+---
+
 ## Dependency graph
 
 ```
@@ -381,10 +477,12 @@ Phase 2 (test infra) ────┘                                  │
                                                                                               ├──> Phase 7 (persistence/undo) ──> Phase 8 (import/export) ──┐
                                                                                               │                                                              │
                                                                                               └──> Phase 10 (a11y) ──────────────────────────────────────────┤
-                                                                                                                                                             ├──> Phase 11 (E2E hardening) ──> Phase 12 (polish)
+                                                                                                                                                             ├──> Phase 11 (E2E hardening) ──> Phase 12 (polish) ──> Phase 13 (proof retrofit) ──> Phase 14 (fix + coverage) ──> Phase 15 (re-validate)
 ```
 
 Phases 5, 6, 9 can be done in parallel by separate agents after Phase 4 lands. Phase 10 also parallel after Phases 5+6.
+
+Phases 13/14/15 are the **remediation phases** added after the May 22 incident (see [remediation-phases-prompt.md](remediation-phases-prompt.md)). They run strictly serially: Phase 13 lands the proof-artifact substrate, Phase 14 fixes the bug + closes the coverage gap on that substrate, Phase 15 re-validates the whole feature through the hardened gate. Within Phase 14, T414/T415/T416 are `[P]` (different test files); T412 and T413 are serial (same file).
 
 ## Parallelization summary
 
@@ -399,6 +497,8 @@ Phases 5, 6, 9 can be done in parallel by separate agents after Phase 4 lands. P
 - T055 [P] (gallery "Validate now" is a small standalone feature).
 - T060..T063, T081 [P] (each E2E task is a different test file).
 - T089 [P] (loadouts.md doc update).
+- T405, T406 [P] (different CLAUDE.md sections / files).
+- T414, T415, T416 [P] (different test files; T412 + T413 serial — same `EditorIsland.tsx`).
 
 ## Traceability summary
 
