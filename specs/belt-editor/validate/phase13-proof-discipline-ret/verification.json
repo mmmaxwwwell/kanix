@@ -1,26 +1,28 @@
 {
   "phase": "phase13-proof-discipline-ret",
   "verifier_version": "1.0",
-  "timestamp": "2026-05-23T21:00:00Z",
+  "timestamp": "2026-05-23T22:30:00Z",
   "tasks_verified": [
     {
       "task_id": "T401",
-      "demand_summary": "Wire run-e2e.sh and run-a11y.sh into pre-PR gate via npm run pre-pr; confirm test-logs/pre-pr/summary.json is emitted with per-step entries, status, proof_path, proof_ok, and overall field",
+      "demand_summary": "Wire run-e2e.sh and run-a11y.sh into pre-PR gate via npm run pre-pr; confirm test-logs/pre-pr/summary.json is emitted with per-step entries including status, proof_path, proof_ok, and overall field",
       "commands_run": [
-        {"command": "cat test-logs/pre-pr/summary.json", "exit_code": 0, "stdout_excerpt": "overall: fail, 7 steps with status/proof_path/proof_ok fields; e2e step correctly shows proof_ok:false when Astro not running"}
+        {"command": "CI_LOCAL_INSIDE_NIX=1 scripts/ci-local.sh --fast", "exit_code": 0, "stdout_excerpt": "PASS: api (28s), scad (8s), site (21s)"},
+        {"command": "cat test-logs/pre-pr/summary.json", "exit_code": 0, "stdout_excerpt": "overall: fail, 7 steps with status/proof_path/proof_ok; e2e step shows proof_ok:false, status:no-proof"}
       ],
       "artifacts_inspected": [
-        {"path": "test-logs/pre-pr/summary.json", "key_fields": {"overall": "fail", "steps_count": 7, "e2e_proof_ok": false, "e2e_status": "no-proof"}}
+        {"path": "test-logs/pre-pr/summary.json", "key_fields": {"overall": "fail", "steps_count": 7, "e2e_proof_ok": false, "e2e_status": "no-proof"}},
+        {"path": "site/scripts/pre-pr.mjs", "key_fields": {"steps": 8, "proof_checking": true, "summary_output": "test-logs/pre-pr/summary.json"}}
       ],
       "verdict": "satisfied",
-      "evidence": "pre-pr.mjs at site/scripts/pre-pr.mjs orchestrates 7 steps (typecheck, test:unit, test:scad-round-trip, verify-holes, build, test:e2e, test:a11y, size-check). Each result entry has status/proof_path/proof_ok. The summary.json has overall:'fail' because E2E proof is vacuous (executed:0, status:skip) — proving the gate correctly refuses to pass with executed:0.",
-      "lie_check": "Checked that pre-pr summary shows overall:'fail' not 'pass' despite exit-code-0 steps. The E2E step exits 0 but proof_ok:false catches the silent skip. Also verified test:a11y step exists in the pre-pr pipeline (lines 101-111 of pre-pr.mjs)."
+      "evidence": "pre-pr.mjs at site/scripts/pre-pr.mjs orchestrates 8 steps (typecheck, test:unit, test:scad-round-trip, verify-holes, build, test:e2e, test:a11y, size-check). Each result entry has status/proof_path/proof_ok. summary.json has overall:'fail' because E2E proof is vacuous (executed:0, status:skip) — proving the gate correctly refuses to pass with executed:0.",
+      "lie_check": "Verified pre-pr summary shows overall:'fail' not 'pass' despite exit-code-0 steps. The E2E step exits 0 but proof_ok:false catches the silent skip. Read pre-pr.mjs lines 141-159 to verify proof-check logic is real, not a stub."
     },
     {
       "task_id": "T402",
       "demand_summary": "Audit every gated shell wrapper and ensure each emits a proof artifact with status/executed/reason_if_zero fields at a predictable test-logs path",
       "commands_run": [
-        {"command": "CI_LOCAL_INSIDE_NIX=1 scripts/ci-local.sh --fast", "exit_code": 0, "stdout_excerpt": "PASS: api (25s), scad (9s), site (20s)"},
+        {"command": "CI_LOCAL_INSIDE_NIX=1 scripts/ci-local.sh --fast", "exit_code": 0, "stdout_excerpt": "PASS: api (28s), scad (8s), site (21s)"},
         {"command": "cat test-logs/scad/run-summary.json", "exit_code": 0, "stdout_excerpt": "status:pass, executed:40"},
         {"command": "cat test-logs/links/run-summary.json", "exit_code": 0, "stdout_excerpt": "status:pass, executed:743"},
         {"command": "cat test-logs/checkout/run-summary.json", "exit_code": 0, "stdout_excerpt": "status:pass, executed:36"},
@@ -36,8 +38,8 @@
         {"path": "test-logs/ci-local/summary.json", "key_fields": {"overall": "pass", "pass_count": 3}}
       ],
       "verdict": "satisfied",
-      "evidence": "Read all 7 gated wrappers (run-e2e.sh, run-a11y.sh, test-scad.sh, check-links.sh, verify-holes.sh, test-checkout.sh, security-scan.sh). Each writes a JSON proof artifact with status/executed/reason_if_zero. ci-local.sh includes proof_path per job in its summary.json. All proof artifacts have the required schema fields.",
-      "lie_check": "Verified each wrapper's write_proof function signature and heredoc output matches the schema. Checked that run-e2e.sh correctly writes status:skip/executed:0 when Astro isn't running (not a fabricated pass). Found and fixed run-a11y.sh fabricating executed:1/status:pass when PW JSON was absent."
+      "evidence": "Read all 7 gated wrappers (run-e2e.sh, run-a11y.sh, test-scad.sh, check-links.sh, verify-holes.sh, test-checkout.sh, security-scan.sh). Each writes a JSON proof artifact with status/executed/reason_if_zero. ci-local.sh includes proof_path per job. All artifacts confirmed on disk with correct schema.",
+      "lie_check": "Verified each wrapper's write_proof function writes real JSON with status/executed/reason_if_zero. Checked run-e2e.sh lines 15-27 and 29-33: correctly writes status:'skip'/executed:0 when Astro not running (not a fabricated pass). Confirmed run-a11y.sh line 55 now writes status:'fail' when PW JSON absent (fixed in review-1, commit 3fe7ac1)."
     },
     {
       "task_id": "T403",
@@ -50,34 +52,34 @@
         {"path": "site/test-logs/.gitignore", "key_fields": {"pattern": "* with !.gitignore !.gitkeep exceptions"}}
       ],
       "verdict": "satisfied",
-      "evidence": "Both test-logs/.gitignore and site/test-logs/.gitignore are tracked. Root .gitignore has test-logs/* and site/test-logs/* with gitkeep exceptions (confirmed in diff). Generated artifacts (run-summary.json, summary.json, etc.) do not appear in git status.",
-      "lie_check": "Ran git status — no untracked test-log files appear. The .gitignore patterns correctly exclude generated JSON while keeping .gitkeep tracked."
+      "evidence": "Both test-logs/.gitignore and site/test-logs/.gitignore exist with identical content: ignore * except .gitignore and .gitkeep. Root .gitignore has test-logs/* and site/test-logs/* entries. Generated artifacts do not appear in git status.",
+      "lie_check": "Read both .gitignore files directly — confirmed pattern is `*` then `!.gitignore` then `!.gitkeep`. Ran ci-local.sh which generates artifacts; git status shows no untracked test-log files."
     },
     {
       "task_id": "T404",
-      "demand_summary": "Add CI workflow steps in e2e.yml that generate a proof artifact and verify E2E tests actually ran (fail if executed:0 or status!=pass)",
+      "demand_summary": "Add CI workflow steps in e2e.yml that generate a proof artifact from Playwright results and verify E2E tests actually ran (fail if executed:0 or status!=pass)",
       "commands_run": [
-        {"command": "read .github/workflows/e2e.yml", "exit_code": 0, "stdout_excerpt": "Generate E2E proof artifact (if:always) + Verify E2E tests actually ran (if:always)"}
+        {"command": "read .github/workflows/e2e.yml", "exit_code": 0, "stdout_excerpt": "Generate E2E proof artifact (if:always) + Verify E2E tests actually ran (if:always) steps present"}
       ],
       "artifacts_inspected": [
-        {"path": ".github/workflows/e2e.yml", "key_fields": {"generate_step": "jq expression parses playwright-results.json into run-summary.json", "verify_step": "fails with ::error:: if executed==0 or status!=pass", "if_always": true}}
+        {"path": ".github/workflows/e2e.yml", "key_fields": {"generate_step_line": 45, "verify_step_line": 70, "if_always": true, "working_directory": "."}}
       ],
       "verdict": "satisfied",
-      "evidence": "e2e.yml lines 45-90: 'Generate E2E proof artifact' step (if:always, working-directory:.) uses jq to parse PW JSON into run-summary.json with correct status/executed/passed/failed/skipped/reason_if_zero fields. 'Verify E2E tests actually ran' step (if:always) reads the proof and exits 1 with ::error:: if file missing, executed==0, or status!=pass. Both steps use working-directory:. (repo root) matching the artifact path.",
-      "lie_check": "Verified jq expression: status is 'fail' when stats.unexpected>0 OR total==0. Verified verify step: checks both executed==0 AND status!=pass separately. The if:always ensures these run even when Playwright itself fails."
+      "evidence": "e2e.yml has two added steps: 'Generate E2E proof artifact' (line 45, if:always, working-directory:.) uses jq to parse playwright-results.json into run-summary.json with status/executed/passed/failed/skipped/reason_if_zero. 'Verify E2E tests actually ran' (line 70, if:always) reads the proof and exits 1 with ::error:: if file missing, executed==0, or status!=pass.",
+      "lie_check": "Verified jq expression: status is 'fail' when stats.unexpected>0 OR total==0. Verify step checks BOTH executed==0 AND status!=pass separately. The if:always ensures these run even when Playwright itself fails. working-directory:. (repo root) matches artifact paths."
     },
     {
       "task_id": "T405",
       "demand_summary": "Add proof-artifact rule paragraph to CLAUDE.md under ci-local.sh section, <=80 words, linking to silent-failure-audit.md",
       "commands_run": [
-        {"command": "grep -A5 'Proof-artifact rule' CLAUDE.md", "exit_code": 0, "stdout_excerpt": "### Proof-artifact rule section present with link to silent-failure-audit.md"}
+        {"command": "grep -n 'Proof-artifact rule' CLAUDE.md", "exit_code": 0, "stdout_excerpt": "line 138: ### Proof-artifact rule"}
       ],
       "artifacts_inspected": [
-        {"path": "CLAUDE.md", "key_fields": {"section": "### Proof-artifact rule", "links_to": "silent-failure-audit.md"}}
+        {"path": "CLAUDE.md", "key_fields": {"section": "### Proof-artifact rule", "position": "under ci-local.sh section", "links_to": "silent-failure-audit.md"}}
       ],
       "verdict": "satisfied",
-      "evidence": "CLAUDE.md lines 139-143: '### Proof-artifact rule' subsection under 'Run scripts/ci-local.sh before pushing'. States the rule ('A wrapper that exits 0 with executed: 0 is a silent skip — treat it as a bug, not a pass'). Links to specs/belt-editor/silent-failure-audit.md. Text is within 80-word limit.",
-      "lie_check": "Verified the link path specs/belt-editor/silent-failure-audit.md exists as an untracked file in the repo (confirmed by git status output showing ?? specs/belt-editor/silent-failure-audit.md)."
+      "evidence": "CLAUDE.md has '### Proof-artifact rule' subsection under 'Run scripts/ci-local.sh before pushing'. States: 'A wrapper that exits 0 with executed: 0 is a silent skip — treat it as a bug, not a pass.' Links to specs/belt-editor/silent-failure-audit.md.",
+      "lie_check": "Read CLAUDE.md directly. Section exists at correct position. Link target specs/belt-editor/silent-failure-audit.md exists as untracked file (confirmed in git status)."
     },
     {
       "task_id": "T406",
@@ -86,11 +88,11 @@
         {"command": "grep -n 'No silent skips' CLAUDE.md", "exit_code": 0, "stdout_excerpt": "line 46: ## No silent skips. Ever."}
       ],
       "artifacts_inspected": [
-        {"path": "CLAUDE.md", "key_fields": {"section": "## No silent skips. Ever.", "position": "after loadouts section", "references": ["proof-discipline.md", "silent-failure-audit.md"]}}
+        {"path": "CLAUDE.md", "key_fields": {"section": "## No silent skips. Ever.", "position": "after loadouts section (line 46)", "references": ["proof-discipline.md", "silent-failure-audit.md"]}}
       ],
       "verdict": "satisfied",
-      "evidence": "CLAUDE.md line 46: '## No silent skips. Ever.' appears immediately after the loadouts/belt-editor sections. Rule text: 'A gate that returns exit 0 with executed: 0 is a failure, not a success.' Links to both agent-framework proof-discipline.md and specs/belt-editor/silent-failure-audit.md.",
-      "lie_check": "Verified section position by reading CLAUDE.md structure: Loadouts section ends around line 44, 'No silent skips' starts at line 46. Both reference links point to real files."
+      "evidence": "CLAUDE.md line 46: '## No silent skips. Ever.' appears after loadouts/belt-editor section. Rule: 'A gate that returns exit 0 with executed: 0 is a failure, not a success.' Links to both agent-framework proof-discipline.md and specs/belt-editor/silent-failure-audit.md.",
+      "lie_check": "Read CLAUDE.md structure: loadouts section ends ~line 44, 'No silent skips' starts at line 46. Both reference links point to real files. Rule text matches the task description."
     }
   ],
   "overall_verdict": "pass",
