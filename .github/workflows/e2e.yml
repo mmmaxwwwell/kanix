@@ -42,6 +42,53 @@ jobs:
           ASTRO_URL: http://127.0.0.1:4321
           PW_JSON_OUTPUT: ../test-logs/e2e/playwright-results.json
 
+      - name: Generate E2E proof artifact
+        if: always()
+        working-directory: .
+        run: |
+          PW_JSON="test-logs/e2e/playwright-results.json"
+          PROOF="test-logs/e2e/run-summary.json"
+          mkdir -p test-logs/e2e
+          if [ -f "$PW_JSON" ]; then
+            jq '{
+              status: (if .stats.unexpected > 0 then "fail"
+                       elif (.stats.expected + .stats.unexpected + .stats.flaky) > 0 then "pass"
+                       else "fail" end),
+              executed: ((.stats.expected // 0) + (.stats.unexpected // 0) + (.stats.flaky // 0)),
+              passed: ((.stats.expected // 0) + (.stats.flaky // 0)),
+              failed: (.stats.unexpected // 0),
+              skipped: (.stats.skipped // 0),
+              reason_if_zero: (if ((.stats.expected // 0) + (.stats.unexpected // 0) + (.stats.flaky // 0)) == 0
+                               then "Playwright ran but executed 0 tests" else "" end)
+            }' "$PW_JSON" > "$PROOF"
+          else
+            echo '{"status":"fail","executed":0,"passed":0,"failed":0,"skipped":0,"reason_if_zero":"Playwright produced no results JSON"}' > "$PROOF"
+          fi
+          echo "Proof artifact:"
+          cat "$PROOF"
+
+      - name: Verify E2E tests actually ran
+        if: always()
+        working-directory: .
+        run: |
+          PROOF="test-logs/e2e/run-summary.json"
+          if [ ! -f "$PROOF" ]; then
+            echo "::error::No E2E proof artifact at $PROOF — tests did not run"
+            exit 1
+          fi
+          EXECUTED=$(jq '.executed' "$PROOF")
+          STATUS=$(jq -r '.status' "$PROOF")
+          if [ "${EXECUTED:-0}" -eq 0 ]; then
+            REASON=$(jq -r '.reason_if_zero' "$PROOF")
+            echo "::error::E2E executed: 0 — $REASON"
+            exit 1
+          fi
+          if [ "$STATUS" != "pass" ]; then
+            echo "::error::E2E status: $STATUS (expected: pass)"
+            exit 1
+          fi
+          echo "E2E proof OK: executed=$EXECUTED, status=$STATUS"
+
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v4
@@ -49,6 +96,7 @@ jobs:
           name: playwright-results
           path: |
             test-logs/e2e/playwright-results.json
+            test-logs/e2e/run-summary.json
             site/test-results/
 
   patrol:

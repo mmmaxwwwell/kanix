@@ -1,0 +1,15 @@
+{
+  "task_id": "T387",
+  "status": "complete",
+  "summary": "Added E2E proof artifact generation and verify steps to e2e.yml that fail CI when executed: 0 or status != pass",
+  "commands_run": [
+    {"command": "jq (simulate generate proof from empty PW results)", "exit_code": 0},
+    {"command": "jq (simulate verify step — executed: 0 detection)", "exit_code": 1},
+    {"command": "jq (simulate verify step — passing result)", "exit_code": 0},
+    {"command": "jq (simulate verify step — 0 tests from valid PW JSON)", "exit_code": 1}
+  ],
+  "files_created": ["specs/belt-editor/claims/completion-T387.json"],
+  "files_modified": [".github/workflows/e2e.yml", "specs/belt-editor/tasks.md", "specs/belt-editor/learnings.md"],
+  "screenshots": [],
+  "mcp_interactions": 1
+}

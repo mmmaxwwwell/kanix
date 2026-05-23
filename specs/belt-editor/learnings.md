@@ -338,3 +338,8 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - **Proof schema is `{status, executed, reason_if_zero}`**: Every gated shell wrapper must write a JSON file with at minimum these three fields. `passed`/`failed` are optional but useful. The `reason_if_zero` field must be non-empty when `executed === 0`.
 - **`npm test` in site/ runs two scripts**: `check-links.sh && test-checkout.sh` — both need separate proof artifacts (`test-logs/links/`, `test-logs/checkout/`). Easy to miss because they appear as a single `npm test` command.
 - **`security-scan.sh` already had `test-logs/security/summary.json`** but lacked the proof fields (`status`, `executed`, `reason_if_zero`). Added them alongside the existing `scanners`/`overall` fields for backward compatibility.
+
+## T404 — CI verify step for E2E proof artifact
+
+- **e2e.yml doesn't use `run-e2e.sh`**: CI runs `npx playwright test` directly, not the wrapper. The proof artifact (`run-summary.json`) must be generated in a separate CI step from `playwright-results.json` using `jq`.
+- **`working-directory: .` overrides job-level default**: The playwright job sets `working-directory: ./site` at job level. Proof artifact paths are repo-relative, so the generate/verify steps need `working-directory: .` to read from `test-logs/e2e/`.
