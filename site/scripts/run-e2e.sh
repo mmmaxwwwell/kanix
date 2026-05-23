@@ -62,9 +62,12 @@ if ! curl -sf --connect-timeout 2 --max-time 5 "$API_URL/health" >/dev/null 2>&1
     "${FILTERED[@]}")
 fi
 
-# Run Playwright — JSON reporter writes to test-logs/e2e/playwright-results.json
+# Run Playwright from the site/ directory so it finds playwright.config.ts.
+# The runner invokes this script from the repo root, but Playwright needs
+# the config to discover projects and the webServer block.
+SITE_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 set +e
-npx playwright test "${PW_ARGS[@]}"
+(cd "$SITE_DIR" && npx playwright test "${PW_ARGS[@]}")
 pw_exit=$?
 set -e
 

@@ -344,6 +344,11 @@ Discoveries, gotchas, and decisions recorded by the implementation agent across 
 - **`npm test` in site/ runs two scripts**: `check-links.sh && test-checkout.sh` — both need separate proof artifacts (`test-logs/links/`, `test-logs/checkout/`). Easy to miss because they appear as a single `npm test` command.
 - **`security-scan.sh` already had `test-logs/security/summary.json`** but lacked the proof fields (`status`, `executed`, `reason_if_zero`). Added them alongside the existing `scanners`/`overall` fields for backward compatibility.
 
+## RV-fix #2 — phase13-proof-discipline-ret proof-artifact scan (cwd bug)
+
+- **Root cause**: RV-fix #1 removed the Astro preflight check and relied on Playwright's `webServer` config, but `run-e2e.sh` and `run-a11y.sh` run `npx playwright test` without `cd`ing to `site/`. The runner invokes these scripts from the repo root via `pnpm --dir site run test:e2e`, but `npx playwright test` resolves `playwright.config.ts` from cwd, not from the script's directory. From repo root, no config is found → `Available projects: ""` → 0 tests executed → proof artifact shows `executed: 0`.
+- **Fix**: Both scripts now `cd` to the `site/` directory (via subshell) before running `npx playwright test`.
+
 ## T404 — CI verify step for E2E proof artifact
 
 - **e2e.yml doesn't use `run-e2e.sh`**: CI runs `npx playwright test` directly, not the wrapper. The proof artifact (`run-summary.json`) must be generated in a separate CI step from `playwright-results.json` using `jq`.

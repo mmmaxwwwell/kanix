@@ -41,9 +41,10 @@ fi
 # post-processing step below can find it.
 export PW_JSON_OUTPUT="$PROOF_DIR/playwright-results.json"
 
-# Run a11y tests via Playwright
+# Run a11y tests from the site/ directory so Playwright finds its config.
+SITE_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 set +e
-npx playwright test --project=chromium tests/e2e/a11y.spec.ts "$@"
+(cd "$SITE_DIR" && npx playwright test --project=chromium tests/e2e/a11y.spec.ts "$@")
 pw_exit=$?
 set -e
 
