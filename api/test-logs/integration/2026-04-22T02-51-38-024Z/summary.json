@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-04-22T02:51:38.024Z",
+  "duration_ms": 2695,
+  "type": "integration",
+  "pass": 5,
+  "fail": 0,
+  "skip": 0,
+  "total": 5,
+  "command": "vitest",
+  "failures": [],
+  "results": [
+    {
+      "name": "concurrent inventory flow (T266, mirrors T102/SC-003) > step 1: pre-create N carts each with 1 unit of the variant",
+      "file": "src/flows/concurrent-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 330
+    },
+    {
+      "name": "concurrent inventory flow (T266, mirrors T102/SC-003) > step 2: 10 concurrent checkouts with stock=3 → no over-sell",
+      "file": "src/flows/concurrent-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 207
+    },
+    {
+      "name": "concurrent inventory flow (T266, mirrors T102/SC-003) > step 3: final inventory balance has available=0, no negative values",
+      "file": "src/flows/concurrent-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    },
+    {
+      "name": "concurrent inventory flow (T266, mirrors T102/SC-003) > step 4: exactly STOCK_M active reservations exist for this variant",
+      "file": "src/flows/concurrent-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    },
+    {
+      "name": "concurrent inventory flow (T266, mirrors T102/SC-003) > step 5: no orphan or leaked reservations for this variant",
+      "file": "src/flows/concurrent-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 4
+    }
+  ]
+}

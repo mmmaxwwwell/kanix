@@ -1,0 +1,10 @@
+Test: Notification dispatch service (T252) > dispatchAlert routes different event types correctly
+File: src/notification-dispatch.integration.test.ts
+Duration: 5227ms
+ASSERTION FAILURE
+  Message:  Timed out waiting for WS message
+STACK TRACE
+Error: Timed out waiting for WS message
+    at Timeout._onTimeout (/home/max/git/kanix/api/src/notification-dispatch.integration.test.ts:123:20)
+    at listOnTimeout (node:internal/timers:585:17)
+    at processTimers (node:internal/timers:521:7)

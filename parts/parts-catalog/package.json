@@ -1,0 +1,11 @@
+{
+  "name": "kanix-parts-catalog",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Public Kanix parts catalog — every part (source, supplier, example price, unit) + per-product BOMs. Real costs live in a separate private package.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  }
+}

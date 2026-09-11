@@ -6,7 +6,8 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "render": "bash scripts/render-stl.sh",
+    "render": "bash scripts/render-stl.sh && npm run gen:straps",
+    "gen:straps": "node scripts/gen-straps.mjs",
     "sync-env": "bash ../scripts/sync-env.sh",
     "predev": "npm run sync-env",
     "prebuild": "npm run sync-env",

@@ -1,0 +1,67 @@
+{
+  "timestamp": "2026-04-22T05:08:50.338Z",
+  "duration_ms": 10355,
+  "type": "integration",
+  "pass": 9,
+  "fail": 0,
+  "skip": 0,
+  "total": 9,
+  "command": "vitest",
+  "failures": [],
+  "results": [
+    {
+      "name": "contributor royalty flow (T265, mirrors T101/SC-011) > step 1: contributor signs up, verifies email, and creates contributor profile",
+      "file": "src/flows/contributor-royalty.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 396
+    },
+    {
+      "name": "contributor royalty flow (T265, mirrors T101/SC-011) > step 2: link product to contributor as a design",
+      "file": "src/flows/contributor-royalty.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 3
+    },
+    {
+      "name": "contributor royalty flow (T265, mirrors T101/SC-011) > step 3: sell 20 units — below activation threshold, no royalties created",
+      "file": "src/flows/contributor-royalty.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 1770
+    },
+    {
+      "name": "contributor royalty flow (T265, mirrors T101/SC-011) > step 4: sell 5 more units — crosses 25-unit threshold, retroactive 10% royalties created for all 25 units",
+      "file": "src/flows/contributor-royalty.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 469
+    },
+    {
+      "name": "contributor royalty flow (T265, mirrors T101/SC-011) > step 5: sell 25 more units — crosses 50-unit starter kit milestone, royalties at 10%",
+      "file": "src/flows/contributor-royalty.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 2085
+    },
+    {
+      "name": "contributor royalty flow (T265, mirrors T101/SC-011) > step 6: sell 450 more units — crosses 500-unit veteran milestone, rate switches to 20%",
+      "file": "src/flows/contributor-royalty.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 3712
+    },
+    {
+      "name": "contributor royalty flow (T265, mirrors T101/SC-011) > step 7: post-veteran order earns royalty at 20% rate",
+      "file": "src/flows/contributor-royalty.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 429
+    },
+    {
+      "name": "contributor royalty flow (T265, mirrors T101/SC-011) > step 8: contributor dashboard totals match royalty ledger sum",
+      "file": "src/flows/contributor-royalty.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 4
+    },
+    {
+      "name": "contributor royalty flow (T265, mirrors T101/SC-011) > step 9: public contributor profile is accessible",
+      "file": "src/flows/contributor-royalty.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 3
+    }
+  ]
+}

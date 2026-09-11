@@ -1,0 +1,12 @@
+Test: refund API (T052) > should return 404 for refund on non-existent order
+File: src/refund.integration.test.ts
+Duration: 79ms
+ASSERTION FAILURE
+  Message:  expected 500 to be 404 // Object.is equality
+  Expected: 404
+  Actual:   500
+STACK TRACE
+AssertionError: expected 500 to be 404 // Object.is equality
+    at /home/max/git/kanix/api/src/refund.integration.test.ts:455:28
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20

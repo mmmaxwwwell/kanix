@@ -1,0 +1,507 @@
+{
+  "slug": "standard-leash",
+  "exampleSize": false,
+  "variants": [
+    {
+      "slug": "standard-leash",
+      "variant": "2ft",
+      "widthMm": 24.8,
+      "cutLengthMm": 1190.7999999999997,
+      "finishedLengthMm": 609.5999999999999,
+      "tipToTipMm": 658.1104266544096,
+      "holes": [
+        {
+          "x": 6.6,
+          "y": -5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 6.6,
+          "y": 5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 18.2,
+          "y": -5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 18.2,
+          "y": 5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 311.4,
+          "y": -5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 311.4,
+          "y": 5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 323,
+          "y": -5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 323,
+          "y": 5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 718.7999999999998,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 718.7999999999998,
+          "y": 5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 730.3999999999999,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 730.3999999999999,
+          "y": 5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 642.5999999999999,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 642.5999999999999,
+          "y": 5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 654.1999999999999,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 654.1999999999999,
+          "y": 5.8,
+          "feature": "endLoop"
+        }
+      ],
+      "hardware": [
+        {
+          "type": "loopFold",
+          "x": 152.39999999999998,
+          "label": "Handle loop"
+        },
+        {
+          "type": "swivelCarabiner",
+          "x": 698.8999999999999,
+          "label": "Swivel carabiner"
+        }
+      ],
+      "assembly": {
+        "id": "assembled",
+        "segments": [
+          {
+            "kind": "straight",
+            "lengthMm": 6.600000000000023
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 151.9168146928204
+          },
+          {
+            "kind": "arc",
+            "radiusMm": 4,
+            "sweepDeg": 180
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 151.9168146928204
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 319.5999999999999
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 37.61681469282039
+          },
+          {
+            "kind": "arc",
+            "radiusMm": 4,
+            "sweepDeg": 180
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 37.61681469282039
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 6.600000000000023
+          }
+        ],
+        "widthMm": 24.8,
+        "caption": "Assembled",
+        "markers": [
+          {
+            "type": "loopFold",
+            "sMm": 164.8,
+            "label": "Handle loop"
+          },
+          {
+            "type": "swivelCarabiner",
+            "sMm": 686.4999999999999,
+            "label": "Swivel carabiner"
+          }
+        ]
+      },
+      "counts": {
+        "chicagoScrews": 8,
+        "swivelCarabiners": 1,
+        "orings": 0,
+        "cobraBuckles": 0,
+        "quickReleaseBuckles": 0,
+        "doubleRings": 0
+      }
+    },
+    {
+      "slug": "standard-leash",
+      "variant": "4ft",
+      "widthMm": 24.8,
+      "cutLengthMm": 1800.3999999999996,
+      "finishedLengthMm": 1219.1999999999998,
+      "tipToTipMm": 1267.7104266544095,
+      "holes": [
+        {
+          "x": 6.6,
+          "y": -5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 6.6,
+          "y": 5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 18.2,
+          "y": -5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 18.2,
+          "y": 5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 311.4,
+          "y": -5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 311.4,
+          "y": 5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 323,
+          "y": -5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 323,
+          "y": 5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 1328.4,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 1328.4,
+          "y": 5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 1340,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 1340,
+          "y": 5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 1252.2,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 1252.2,
+          "y": 5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 1263.8,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 1263.8,
+          "y": 5.8,
+          "feature": "endLoop"
+        }
+      ],
+      "hardware": [
+        {
+          "type": "loopFold",
+          "x": 152.39999999999998,
+          "label": "Handle loop"
+        },
+        {
+          "type": "swivelCarabiner",
+          "x": 1308.5,
+          "label": "Swivel carabiner"
+        }
+      ],
+      "assembly": {
+        "id": "assembled",
+        "segments": [
+          {
+            "kind": "straight",
+            "lengthMm": 6.600000000000023
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 151.9168146928204
+          },
+          {
+            "kind": "arc",
+            "radiusMm": 4,
+            "sweepDeg": 180
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 151.9168146928204
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 929.1999999999998
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 37.61681469282039
+          },
+          {
+            "kind": "arc",
+            "radiusMm": 4,
+            "sweepDeg": 180
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 37.61681469282039
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 6.600000000000364
+          }
+        ],
+        "widthMm": 24.8,
+        "caption": "Assembled",
+        "markers": [
+          {
+            "type": "loopFold",
+            "sMm": 164.8,
+            "label": "Handle loop"
+          },
+          {
+            "type": "swivelCarabiner",
+            "sMm": 1296.0999999999997,
+            "label": "Swivel carabiner"
+          }
+        ]
+      },
+      "counts": {
+        "chicagoScrews": 8,
+        "swivelCarabiners": 1,
+        "orings": 0,
+        "cobraBuckles": 0,
+        "quickReleaseBuckles": 0,
+        "doubleRings": 0
+      }
+    },
+    {
+      "slug": "standard-leash",
+      "variant": "6ft",
+      "widthMm": 24.8,
+      "cutLengthMm": 2409.9999999999995,
+      "finishedLengthMm": 1828.8,
+      "tipToTipMm": 1877.3104266544096,
+      "holes": [
+        {
+          "x": 6.6,
+          "y": -5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 6.6,
+          "y": 5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 18.2,
+          "y": -5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 18.2,
+          "y": 5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 311.4,
+          "y": -5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 311.4,
+          "y": 5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 323,
+          "y": -5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 323,
+          "y": 5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 1938,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 1938,
+          "y": 5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 1949.6,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 1949.6,
+          "y": 5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 1861.8,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 1861.8,
+          "y": 5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 1873.3999999999999,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 1873.3999999999999,
+          "y": 5.8,
+          "feature": "endLoop"
+        }
+      ],
+      "hardware": [
+        {
+          "type": "loopFold",
+          "x": 152.39999999999998,
+          "label": "Handle loop"
+        },
+        {
+          "type": "swivelCarabiner",
+          "x": 1918.1,
+          "label": "Swivel carabiner"
+        }
+      ],
+      "assembly": {
+        "id": "assembled",
+        "segments": [
+          {
+            "kind": "straight",
+            "lengthMm": 6.600000000000023
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 151.9168146928204
+          },
+          {
+            "kind": "arc",
+            "radiusMm": 4,
+            "sweepDeg": 180
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 151.9168146928204
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 1538.7999999999997
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 37.61681469282039
+          },
+          {
+            "kind": "arc",
+            "radiusMm": 4,
+            "sweepDeg": 180
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 37.61681469282039
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 6.600000000000364
+          }
+        ],
+        "widthMm": 24.8,
+        "caption": "Assembled",
+        "markers": [
+          {
+            "type": "loopFold",
+            "sMm": 164.8,
+            "label": "Handle loop"
+          },
+          {
+            "type": "swivelCarabiner",
+            "sMm": 1905.6999999999996,
+            "label": "Swivel carabiner"
+          }
+        ]
+      },
+      "counts": {
+        "chicagoScrews": 8,
+        "swivelCarabiners": 1,
+        "orings": 0,
+        "cobraBuckles": 0,
+        "quickReleaseBuckles": 0,
+        "doubleRings": 0
+      }
+    }
+  ]
+}

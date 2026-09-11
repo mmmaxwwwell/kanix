@@ -1,0 +1,93 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import BespokeProductDetail from "../../components/BespokeProductDetail.astro";
+import StrapDiagram from "../../components/StrapDiagram.astro";
+import { lines, isBeltSystemLine } from "../../data/lines";
+import { bespokeProductsForLine } from "../../data/bespoke";
+
+export function getStaticPaths() {
+  // The Belt System line has a dedicated page (./belt-system.astro) that holds
+  // its deep content (modules, loadouts, duty-belt guide, license). Exclude it
+  // here so the static page wins and there's no route collision.
+  return lines
+    .filter((line) => !isBeltSystemLine(line))
+    .map((line) => ({
+      params: { slug: line.slug },
+      props: line,
+    }));
+}
+
+const line = Astro.props;
+const baseUrl = import.meta.env.BASE_URL;
+
+// This route only handles the BioThane lines — the Belt System line has its
+// own dedicated page (./belt-system.astro) and is excluded from getStaticPaths.
+const products = bespokeProductsForLine(line.slug);
+
+// When a BioThane line has exactly one product, the line IS the product:
+// render the product detail inline, no extra click. Multi-product lines (the
+// Leashes line) show a card list instead.
+const singleProduct = products.length === 1 ? products[0] : null;
+---
+
+<Base title={`${line.name} | Kanix™`} description={line.tagline}>
+  <Header activePath={`lines/${line.slug}`} />
+
+  <main id="main" class="pt-28 pb-16 px-6">
+    <div class={singleProduct ? "max-w-3xl mx-auto" : "max-w-4xl mx-auto"}>
+      <a
+        href={`${baseUrl}lines/`}
+        class="text-sm text-neutral-500 hover:text-white transition-colors mb-6 inline-block"
+      >
+        &larr; All product lines
+      </a>
+
+      <div class="flex items-center gap-3 mb-3 flex-wrap">
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight">{line.name}</h1>
+        <span class="px-2.5 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wider bg-amber-500/10 text-amber-500 rounded-full border border-amber-500/20">
+          {singleProduct?.madeToMeasure ? "Made to measure" : "BioThane"}
+        </span>
+      </div>
+      <p class="text-lg font-medium mb-6 text-amber-500">{line.tagline}</p>
+      <p class="text-neutral-400 text-lg leading-relaxed mb-12 max-w-2xl">{line.description}</p>
+
+      {/* ── Single-product line: the line IS the product ─────────── */}
+      {singleProduct && (
+        <BespokeProductDetail product={singleProduct} showHeading={false} />
+      )}
+
+      {/* ── Multi-product BioThane line: product cards ───────────── */}
+      {products.length > 1 && (
+        <section aria-labelledby="products-heading">
+          <h2 id="products-heading" class="text-xl font-bold tracking-tight mb-6">Products in this line</h2>
+          <div class="grid sm:grid-cols-2 gap-6">
+            {products.map((product) => (
+              <a
+                href={`${baseUrl}gear/${product.slug}/`}
+                class="bg-neutral-900 border border-neutral-800 hover:border-amber-500/50 rounded-xl p-6 flex flex-col transition-colors group"
+              >
+                <div class="flex items-start gap-3 mb-2">
+                  <StrapDiagram slug={product.slug} variant="compact" />
+                  <h3 class="text-xl font-bold text-white group-hover:text-amber-500 transition-colors flex-1">{product.name}</h3>
+                  {product.length && (
+                    <span class="px-2 py-0.5 text-[0.6rem] font-semibold uppercase tracking-wider bg-amber-500/10 text-amber-500 rounded-full border border-amber-500/20 whitespace-nowrap flex-shrink-0">
+                      {product.length}
+                    </span>
+                  )}
+                </div>
+                <p class="text-neutral-400 leading-relaxed mb-4 flex-1">{product.tagline}</p>
+                <span class="text-sm text-amber-500 group-hover:text-amber-400 transition-colors font-medium">
+                  View product &rarr;
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  </main>
+
+  <Footer />
+</Base>

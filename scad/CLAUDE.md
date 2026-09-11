@@ -268,3 +268,23 @@ When adding a new clip plate:
 1. Add the belt preset (if new) to `lib/presets.scad`.
 2. Add a render fixture at `scad/plates/kanix_plate_<grid>_<belt>.scad`.
 3. Run `bash scripts/test-scad.sh`.
+
+## BioThane leash/strap jigs (separate from belt accessories)
+
+`scad/leash_jig_*.scad` are flat **hole-punch jigs** for BioThane straps — not
+belt attachments, not in the editor palette. They share one library,
+[lib/leash-jig.scad](lib/leash-jig.scad), which defines:
+
+- `leash_jig(length, hole_ys)` — a channel jig with a 2-hole row at every Y;
+- the **4-hole-square primitive**: `square_rows(first_row_y)`,
+  `end_square_rows()` (a square flush with the strap end), and
+  `inset_square_rows(inset)` (a square whose inner edge is `inset` mm in).
+
+A jig is just `concat()` of square row-sets. The carabiner/cobra/handle-loop
+fixtures all compose these (end square + a second square at the inset), so the
+hole pattern is defined once. The TypeScript strap model
+([site/src/lib/strap/model.ts](../site/src/lib/strap/model.ts)) mirrors the
+same square geometry; the [packaging/leash-jigs/](../packaging/leash-jigs/)
+generator emits product-specific jig STLs + build sheets from the strap specs.
+Keep the SCAD square primitive and the TS constants
+(`HOLE_PITCH_MM`/`EDGE_TO_CENTER_MM`) in sync.

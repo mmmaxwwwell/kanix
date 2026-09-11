@@ -1,0 +1,60 @@
+{
+  "timestamp": "2026-04-22T02:49:31.619Z",
+  "duration_ms": 2845,
+  "type": "integration",
+  "pass": 3,
+  "fail": 2,
+  "skip": 0,
+  "total": 5,
+  "command": "vitest",
+  "failures": [
+    "concurrent inventory flow (T266, mirrors T102/SC-003) > step 2: 10 concurrent checkouts with stock=3 → exactly 3 succeed",
+    "concurrent inventory flow (T266, mirrors T102/SC-003) > step 4: exactly STOCK_M active reservations exist, all linked to successful orders"
+  ],
+  "results": [
+    {
+      "name": "concurrent inventory flow (T266, mirrors T102/SC-003) > step 1: pre-create N carts each with 1 unit of the variant",
+      "file": "src/flows/concurrent-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 306
+    },
+    {
+      "name": "concurrent inventory flow (T266, mirrors T102/SC-003) > step 2: 10 concurrent checkouts with stock=3 → exactly 3 succeed",
+      "file": "src/flows/concurrent-inventory.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 260,
+      "failure_log": "test-logs/integration/2026-04-22T02-49-31-619Z/failures/concurrent-inventory-flow-T266-mirrors-T102-SC-003-step-2-10-concurrent-checkouts-with-stock-3-exactly-3-succeed.log",
+      "error": {
+        "message": "expected 500 to be 400 // Object.is equality",
+        "expected": "400",
+        "actual": "500",
+        "stack": "AssertionError: expected 500 to be 400 // Object.is equality\n    at /home/max/git/kanix/api/src/flows/concurrent-inventory.integration.test.ts:255:32\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "concurrent inventory flow (T266, mirrors T102/SC-003) > step 3: final inventory balance has available=0, reserved=STOCK_M, no negative values",
+      "file": "src/flows/concurrent-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    },
+    {
+      "name": "concurrent inventory flow (T266, mirrors T102/SC-003) > step 4: exactly STOCK_M active reservations exist, all linked to successful orders",
+      "file": "src/flows/concurrent-inventory.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 6,
+      "failure_log": "test-logs/integration/2026-04-22T02-49-31-619Z/failures/concurrent-inventory-flow-T266-mirrors-T102-SC-003-step-4-exactly-STOCK_M-active-reservations-exist-all-linked-to-successful-orders.log",
+      "error": {
+        "message": "expected [] to include 'cdea60dd-089b-4f24-b49a-1799cb0345dc'",
+        "expected": "undefined",
+        "actual": "Array []",
+        "stack": "AssertionError: expected [] to include 'cdea60dd-089b-4f24-b49a-1799cb0345dc'\n    at Proxy.<anonymous> (file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+expect@3.2.4/node_modules/@vitest/expect/dist/index.js:1191:15)\n    at Proxy.<anonymous> (file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+expect@3.2.4/node_modules/@vitest/expect/dist/index.js:1029:14)\n    at Proxy.methodWrapper (file:///home/max/git/kanix/api/node_modules/.pnpm/chai@5.3.3/node_modules/chai/index.js:1686:25)\n    at /home/max/git/kanix/api/src/flows/concurrent-inventory.integration.test.ts:325:31\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "concurrent inventory flow (T266, mirrors T102/SC-003) > step 5: no orphan or leaked reservations for this variant",
+      "file": "src/flows/concurrent-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 3
+    }
+  ]
+}

@@ -210,8 +210,14 @@ export interface Belt {
   tagline?: string;
   /** Long description (kept from existing Loadout). */
   description?: string;
-  /** Belt strap width. 38mm = 1.5", 52mm = 2". */
-  width: 38 | 52;
+  /**
+   * Belt strap height in mm — the vertical dimension of the belt strap.
+   * (Historically named `width`; the field is the strap's height, not
+   * its length. Bundled mounts exist for 38 (1.5" duty) and 52 (2" duty);
+   * any positive number is accepted so users can spec custom belts, but
+   * mount compatibility still requires an exact match.)
+   */
+  width: number;
   /** Compatible third-party belt straps. */
   beltProducts?: Product[];
   /** Modules placed at angles around the belt. */

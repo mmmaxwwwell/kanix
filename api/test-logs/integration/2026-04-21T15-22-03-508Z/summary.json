@@ -1,0 +1,61 @@
+{
+  "timestamp": "2026-04-21T15:22:03.508Z",
+  "duration_ms": 3057,
+  "type": "integration",
+  "pass": 8,
+  "fail": 0,
+  "skip": 0,
+  "total": 8,
+  "command": "/home/max/git/kanix/api/node_modules/vitest/vitest.mjs run src/admin-products.integration.test.ts --pool=forks --poolOptions.forks.singleFork=true",
+  "failures": [],
+  "results": [
+    {
+      "name": "admin product CRUD API (T038) > create draft product → activate → archive (full lifecycle)",
+      "file": "src/admin-products.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 88
+    },
+    {
+      "name": "admin product CRUD API (T038) > GET /admin/products lists products",
+      "file": "src/admin-products.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 23
+    },
+    {
+      "name": "admin product CRUD API (T038) > GET /admin/products/:id returns product with media",
+      "file": "src/admin-products.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 20
+    },
+    {
+      "name": "admin product CRUD API (T038) > GET /admin/products/:id returns 404 for non-existent product",
+      "file": "src/admin-products.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 7
+    },
+    {
+      "name": "admin product CRUD API (T038) > add media with sort_order and alt_text, then reorder",
+      "file": "src/admin-products.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 61
+    },
+    {
+      "name": "admin product CRUD API (T038) > update and delete media",
+      "file": "src/admin-products.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 42
+    },
+    {
+      "name": "admin product CRUD API (T038) > collection CRUD with product associations",
+      "file": "src/admin-products.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 59
+    },
+    {
+      "name": "admin product CRUD API (T038) > products.read required for GET endpoints",
+      "file": "src/admin-products.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    }
+  ]
+}

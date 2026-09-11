@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-04-22T00:10:25.856Z",
+  "duration_ms": 1,
+  "type": "integration",
+  "pass": 0,
+  "fail": 0,
+  "skip": 0,
+  "total": 0,
+  "command": "vitest run -- --reporter=verbose --testPathPattern=contributor-milestones",
+  "failures": [],
+  "results": []
+}

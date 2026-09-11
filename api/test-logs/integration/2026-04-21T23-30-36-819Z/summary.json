@@ -1,0 +1,97 @@
+{
+  "timestamp": "2026-04-21T23:30:36.819Z",
+  "duration_ms": 1895,
+  "type": "integration",
+  "pass": 14,
+  "fail": 0,
+  "skip": 0,
+  "total": 14,
+  "command": "vitest",
+  "failures": [],
+  "results": [
+    {
+      "name": "evidence bundle submission (T066) > GET /api/admin/disputes/:id/readiness returns complete readiness for order with all 5 evidence types",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 18
+    },
+    {
+      "name": "evidence bundle submission (T066) > GET /api/admin/disputes/:id/readiness returns incomplete readiness with missing types",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 8
+    },
+    {
+      "name": "evidence bundle submission (T066) > GET /api/admin/disputes/:id/readiness returns 404 for non-existent dispute",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 5
+    },
+    {
+      "name": "evidence bundle submission (T066) > POST /api/admin/disputes/:id/generate-bundle succeeds with complete evidence",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 10
+    },
+    {
+      "name": "evidence bundle submission (T066) > POST /api/admin/disputes/:id/generate-bundle returns 422 when evidence is incomplete",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 6
+    },
+    {
+      "name": "evidence bundle submission (T066) > POST /api/admin/disputes/:id/generate-bundle returns 404 for non-existent dispute",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 3
+    },
+    {
+      "name": "evidence bundle submission (T066) > POST /api/admin/disputes/:id/submit-bundle succeeds when bundle is generated",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 11
+    },
+    {
+      "name": "evidence bundle submission (T066) > POST /api/admin/disputes/:id/submit-bundle returns 422 when no bundle exists",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 5
+    },
+    {
+      "name": "evidence bundle submission (T066) > POST /api/admin/disputes/:id/submit-bundle returns 404 for non-existent dispute",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 5
+    },
+    {
+      "name": "evidence bundle submission (T066) > POST /api/admin/disputes/:id/submit-bundle captures Stripe rejection with specific error",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 17
+    },
+    {
+      "name": "evidence bundle submission (T066) > resubmit after correction succeeds on a previously rejected bundle",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 14
+    },
+    {
+      "name": "evidence bundle submission (T066) > POST /api/admin/disputes/:id/evidence is blocked (409) after bundle submission",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 6
+    },
+    {
+      "name": "evidence bundle submission (T066) > unauthenticated request to generate-bundle returns 401",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    },
+    {
+      "name": "evidence bundle submission (T066) > unauthenticated request to submit-bundle returns 401",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-04-22T17:31:21.193Z",
+  "duration_ms": 2026,
+  "type": "integration",
+  "pass": 0,
+  "fail": 0,
+  "skip": 0,
+  "total": 0,
+  "command": "/home/max/git/kanix/api/node_modules/vitest/vitest.mjs run src/policy-acknowledgment.integration.test.ts",
+  "failures": [],
+  "results": []
+}

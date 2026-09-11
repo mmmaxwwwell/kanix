@@ -1,0 +1,14 @@
+Test: authenticated checkout flow (T261, mirrors T097/SC-001) > step 8: order status history tracks pending_payment → confirmed transitions
+File: src/flows/authenticated-checkout.integration.test.ts
+Duration: 3ms
+ASSERTION FAILURE
+  Message:  Failed query: select "id", "order_id", "status_type", "old_value", "new_value", "reason", "actor_admin_user_id", "created_at" from "order_status_history" where "order_status_history"."order_id" = $1
+params: 
+STACK TRACE
+Error: Failed query: select "id", "order_id", "status_type", "old_value", "new_value", "reason", "actor_admin_user_id", "created_at" from "order_status_history" where "order_status_history"."order_id" = $1
+params: 
+    at PostgresJsPreparedQuery.queryWithCache (file:///home/max/git/kanix/api/node_modules/.pnpm/drizzle-orm@0.45.2_postgres@3.4.9/node_modules/src/pg-core/session.ts:73:11)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/drizzle-orm@0.45.2_postgres@3.4.9/node_modules/src/postgres-js/session.ts:58:17
+    at /home/max/git/kanix/api/src/flows/authenticated-checkout.integration.test.ts:677:21
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20

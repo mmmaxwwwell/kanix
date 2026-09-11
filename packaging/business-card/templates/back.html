@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { margin: 0; }
+  html, body {
+    width: 3.6in;
+    height: 2.1in;
+    overflow: hidden;
+  }
+  body {
+    font-family: system-ui, sans-serif;
+    background: #000;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 0.18in 0.24in;
+  }
+
+  /* ---- Tagline banner: amber logo + wordmark, centered across the top ---- */
+  .tagline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1in;
+    font-size: 11pt;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    margin-bottom: 0.16in;
+    white-space: nowrap;
+  }
+  .tagline .logo {
+    height: 0.26in;
+    width: auto;
+    /* Recolors the black logo to --kanix-amber (#f59e0b), same filter the
+       front + site use in global.css .logo-amber. */
+    filter: brightness(0) saturate(100%) invert(60%) sepia(89%)
+      saturate(2614%) hue-rotate(7deg) brightness(102%) contrast(98%);
+  }
+
+  /* ---- Row below: products on the left, QR on the right ---- */
+  .row {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    gap: 0.22in;
+  }
+
+  .products {
+    flex: 1 1 auto;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.13in;
+  }
+  .products li {
+    line-height: 1.15;
+  }
+  .products .name {
+    display: block;
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.005em;
+  }
+  .products .desc {
+    display: block;
+    font-size: 6.5pt;
+    color: #f2f2f2;
+    letter-spacing: 0.01em;
+    margin-top: 0.015in;
+  }
+
+  /* ---- Inverted, borderless QR ---- */
+  .qr-wrap {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* White-on-transparent QR sits directly on the black card — no tile, no
+     border. Rendered at High error-correction so the inversion still scans. */
+  .qr {
+    width: 1.15in;
+    height: 1.15in;
+  }
+  .qr img { width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+  <div class="tagline"><img class="logo" src="../assets/logo-black.png" alt=""><span>Built for dogs &amp; handlers</span></div>
+  <div class="row">
+    <ul class="products">
+      <li>
+        <span class="name">BioThane&reg; Leashes</span>
+        <span class="desc">Weatherproof, stink-proof, hands-free. Built for daily use.</span>
+      </li>
+      <li>
+        <span class="name">Bespoke Dog Collars</span>
+        <span class="desc">Martingale, flat &amp; e-collar bungee, made to order for your dog.</span>
+      </li>
+      <li>
+        <span class="name">Modular Handler Belts</span>
+        <span class="desc">Leash, treats, tools, e-collar remote. All on one belt, hands free.</span>
+      </li>
+    </ul>
+    <div class="qr-wrap">
+      <div class="qr"><img id="qr-img" alt="QR code to the Kanix site" /></div>
+    </div>
+  </div>
+</body>
+</html>

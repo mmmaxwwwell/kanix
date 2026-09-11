@@ -1,0 +1,322 @@
+---
+/**
+ * StrapDiagram — a to-scale schematic of a BioThane product, drawn from the
+ * generated `*.strap.json` geometry (see `scripts/gen-straps.mjs`). Every hole
+ * and hardware position is computed by the parametric model, not hand-placed.
+ *
+ * Two variants:
+ *  - `full` (default): the full-page panel — strap drawn to scale with
+ *    Chicago-screw holes, hardware glyphs, a caption, and (for multi-length
+ *    products) a pure-CSS length selector.
+ *  - `compact`: a small placeholder tile for product cards (the belt-panel
+ *    thumbnail analog). Intentionally minimal for now; upgraded later.
+ *
+ * Palette + card chrome match BeltLayoutPanel.astro for visual consistency.
+ */
+import { loadStrap } from "../lib/strap/load";
+import { renderRibbon } from "../lib/strap/render";
+
+interface Props {
+  /** Bespoke product slug. */
+  slug: string;
+  /** `full` (panel) or `compact` (card thumbnail placeholder). */
+  variant?: "full" | "compact";
+}
+
+const { slug, variant = "full" } = Astro.props;
+const artifact = loadStrap(slug);
+
+// Metric length label for a variant, derived from its finished length so the
+// selector reads in cm (the spec's "4ft"/"16in" tags are authoring-only).
+function variantLabel(v: NonNullable<typeof artifact>["variants"][number]): string {
+  if (v.variant === "heel") return "Heel length";
+  return `${Math.round(v.finishedLengthMm / 10)} cm`;
+}
+
+// Hardware glyph + colour. Drawn as small labelled marks above the strap.
+const HARDWARE = {
+  swivelCarabiner: { glyph: "carabiner", color: "#f59e0b" },
+  oring: { glyph: "ring", color: "#fbbf24" },
+  cobraBuckle: { glyph: "buckle", color: "#d97706" },
+  quickReleaseBuckle: { glyph: "buckle", color: "#d97706" },
+  doubleRing: { glyph: "ring", color: "#fbbf24" },
+  loopFold: { glyph: "loop", color: "#a3a3a3" },
+  screwStack: { glyph: "screw", color: "#e5e7eb" },
+} as const;
+
+// ─── SVG layout (full variant) ──────────────────────────────────────────────
+// Only the *assembled* view is drawn for the customer: the bend path projected
+// to an oblique 2.5D ribbon, showing the finished folded shape (open grip loop,
+// carabiner wrap, Chicago-screw stacks). Drawn unlabeled — just the shape — with
+// a tip-to-tip readout and a parts caption below.
+
+interface DrawnVariant {
+  tag: string;
+  label: string;
+  caption: string;
+  /** Real assembled tip-to-tip length label for the dimension readout. */
+  tipToTip: string;
+  // Assembled (curved) view — the bend path projected to an oblique 2.5D ribbon.
+  assembled: {
+    viewBox: string;
+    ribbonPath: string;
+    centerPath: string;
+    markers: Array<{ x: number; y: number; type: keyof typeof HARDWARE; label?: string }>;
+    holes: Array<{ x: number; y: number; feature: string }>;
+  };
+}
+
+function drawVariant(v: NonNullable<typeof artifact>["variants"][number]): DrawnVariant {
+  const parts: string[] = [`Cut length: ${(v.cutLengthMm / 10).toFixed(1)} cm`];
+  if (v.counts.chicagoScrews) parts.push(`${v.counts.chicagoScrews} Chicago screws`);
+  if (v.counts.swivelCarabiners)
+    parts.push(`${v.counts.swivelCarabiners} swivel carabiner${v.counts.swivelCarabiners > 1 ? "s" : ""}`);
+  if (v.counts.orings) parts.push(`${v.counts.orings} O-rings`);
+  if (v.counts.cobraBuckles) parts.push(`${v.counts.cobraBuckles} cobra buckle`);
+  if (v.counts.quickReleaseBuckles) parts.push(`${v.counts.quickReleaseBuckles} quick-release buckle`);
+  if (v.counts.doubleRings) parts.push(`${v.counts.doubleRings} double ring${v.counts.doubleRings > 1 ? "s" : ""}`);
+
+  // Assembled (curved) view from the bend path. Hardware markers (carabiner,
+  // fold, buckle) and the real punch holes are projected onto the curve at
+  // their true flat positions, so each fold's two 4-hole squares land on top of
+  // each other exactly like the jig.
+  const ribbon = renderRibbon(v.assembly, { oblique: true, holes: v.holes });
+  const markers = ribbon.markers
+    .filter((m) => m.type in HARDWARE)
+    .map((m) => ({ x: m.x, y: m.y, type: m.type as keyof typeof HARDWARE, label: m.label }));
+
+  return {
+    tag: v.variant,
+    label: variantLabel(v),
+    caption: parts.join(" · "),
+    tipToTip: `${(v.tipToTipMm / 10).toFixed(1)} cm tip-to-tip`,
+    assembled: {
+      viewBox: ribbon.viewBox,
+      ribbonPath: ribbon.ribbonPath,
+      centerPath: ribbon.centerPath,
+      markers,
+      holes: ribbon.holes,
+    },
+  };
+}
+
+const drawn = artifact ? artifact.variants.map(drawVariant) : [];
+const multi = drawn.length > 1;
+const panelId = `strap-${slug}`;
+---
+
+{
+  variant === "compact" ? (
+    /* ── Compact placeholder tile (card thumbnail; upgraded later) ── */
+    <div
+      class="shrink-0 rounded-md bg-neutral-950 border border-neutral-800 flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14"
+      role="img"
+      aria-label={artifact ? `Schematic diagram of ${slug}` : "Diagram coming soon"}
+    >
+      <svg viewBox="0 0 40 40" class="w-7 h-7" aria-hidden="true">
+        <line x1="6" y1="20" x2="34" y2="20" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-opacity="0.8" />
+        <circle cx="11" cy="20" r="1.6" fill="#0a0a0a" />
+        <circle cx="29" cy="20" r="1.6" fill="#0a0a0a" />
+        <circle cx="7" cy="20" r="3" fill="none" stroke="#fbbf24" stroke-width="1.4" />
+      </svg>
+    </div>
+  ) : artifact ? (
+    /* ── Full assembled-view panel ── */
+    <section
+      id={panelId}
+      class="bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-5 sm:px-6 sm:py-7 mb-10"
+      aria-label="Assembled strap diagram"
+    >
+      {artifact.exampleSize && (
+        <div class="flex justify-end mb-4">
+          <span class="text-[0.65rem] font-semibold uppercase tracking-wider text-amber-500 bg-amber-500/10 border border-amber-500/20 rounded-full px-2 py-0.5">
+            To scale · example size
+          </span>
+        </div>
+      )}
+
+      {multi && (
+        <div class="flex flex-wrap gap-2 mb-5" role="group" aria-label="Length">
+          {drawn.map((d, i) => (
+            <Fragment>
+              <input
+                type="radio"
+                name={`${panelId}-len`}
+                id={`${panelId}-${d.tag}`}
+                class="strap-len-radio sr-only"
+                checked={i === 0}
+                data-tag={d.tag}
+              />
+              <label
+                for={`${panelId}-${d.tag}`}
+                class="strap-len-label cursor-pointer select-none px-3 py-1.5 rounded-lg border border-neutral-700 text-sm text-neutral-300 hover:border-amber-500/50 transition-colors"
+              >
+                {d.label}
+              </label>
+            </Fragment>
+          ))}
+        </div>
+      )}
+
+      {drawn.map((d, i) => (
+        <figure
+          class="strap-figure"
+          data-tag={d.tag}
+          data-default={i === 0 ? "true" : "false"}
+          style={i === 0 ? "" : "display:none;"}
+        >
+          {/* Assembled view only — the bend path projected to an oblique 2.5D
+              ribbon, showing the strap folded around carabiners / bent into the
+              open grip loop, with the Chicago-screw stacks marked. Drawn
+              unlabeled: just the finished shape. */}
+          <svg
+            viewBox={d.assembled.viewBox}
+            class="w-full h-auto max-h-80"
+            preserveAspectRatio="xMidYMid meet"
+            role="img"
+            aria-label={`${d.label} ${slug}, assembled`}
+          >
+            <defs>
+              {/* Opaque tube shading — light top edge → dark bottom, so the
+                  doubled strap reads as one solid leash, not see-through. */}
+              <linearGradient id={`strap-fill-${panelId}-${d.tag}`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3a4658" />
+                <stop offset="42%" stop-color="#222c3a" />
+                <stop offset="100%" stop-color="#0c1119" />
+              </linearGradient>
+              {/* Outer glow used by the strap edge, holes, and hardware. */}
+              <filter id={`glow-${panelId}-${d.tag}`} x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="2.2" result="b" />
+                <feMerge>
+                  <feMergeNode in="b" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            {/* Strap body — OPAQUE tube fill (later folds paint over earlier
+                layers, so no see-through) + glowing amber edge. */}
+            <path d={d.assembled.ribbonPath} fill={`url(#strap-fill-${panelId}-${d.tag})`} fill-rule="nonzero" stroke="none" />
+            <path
+              d={d.assembled.ribbonPath}
+              fill="none"
+              stroke="#f59e0b"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              filter={`url(#glow-${panelId}-${d.tag})`}
+            />
+
+            {/* Chicago-screw holes — glowing amber rings; each fold's two
+                4-hole squares land across from each other on the doubled legs. */}
+            <g filter={`url(#glow-${panelId}-${d.tag})`}>
+              {d.assembled.holes.map((h) => (
+                <circle cx={h.x.toFixed(1)} cy={h.y.toFixed(1)} r="2.2" fill="#04080f" stroke="#fbbf24" stroke-width="1" />
+              ))}
+            </g>
+
+            {/* Carabiners are drawn FIRST, outside the glow group, as solid
+                opaque metal hardware — no blur, no see-through. */}
+            {d.assembled.markers
+              .filter((e) => HARDWARE[e.type].glyph === "carabiner")
+              .map((e) => {
+                // Swivel-eye snap hook (the 1305TN-D the leashes ship with),
+                // drawn as ONE solid opaque unit so it reads as a carabiner:
+                //   1. round swivel eye at top — the strap loop passes through it
+                //   2. a short swivel barrel joining the eye to the body
+                //   3. an offset-D body: solid metal with a hole through the
+                //      middle (drawn as a filled ring via evenodd)
+                //   4. a spring gate: the hinged bar across the nose opening.
+                const ex = e.x;
+                const ey = e.y;
+                const f = (n: number) => n.toFixed(1);
+                const metal = "#fbbf24"; // bright steel/brass
+                const edge = "#7c5e10"; // dark edge for definition
+                // Outer silhouette of the D-body, then an inner contour cut out
+                // of it (evenodd) so the body looks like solid metal with a hole.
+                const body =
+                  // outer
+                  `M ${f(ex - 1)} ${f(ey - 14)}` +
+                  `L ${f(ex - 9)} ${f(ey - 9)}` +
+                  `Q ${f(ex - 14)} ${f(ey + 10)} ${f(ex - 5)} ${f(ey + 22)}` +
+                  `Q ${f(ex)} ${f(ey + 28)} ${f(ex + 6)} ${f(ey + 22)}` +
+                  `Q ${f(ex + 15)} ${f(ey + 10)} ${f(ex + 11)} ${f(ey - 8)}` +
+                  `L ${f(ex + 7)} ${f(ey - 13)} Z` +
+                  // inner hole (reverse-ish winding; evenodd carves it out)
+                  `M ${f(ex - 1)} ${f(ey - 7)}` +
+                  `Q ${f(ex - 8)} ${f(ey + 9)} ${f(ex)} ${f(ey + 18)}` +
+                  `Q ${f(ex + 8)} ${f(ey + 9)} ${f(ex + 5)} ${f(ey - 7)} Z`;
+                return (
+                  <g stroke={edge} stroke-linecap="round" stroke-linejoin="round">
+                    {/* swivel eye — solid ring with a punched hole */}
+                    <circle cx={f(ex)} cy={f(ey - 24)} r="6" fill={metal} stroke-width="1" />
+                    <circle cx={f(ex)} cy={f(ey - 24)} r="2.6" fill="#04080f" stroke="none" />
+                    {/* swivel barrel — solid neck tying the eye to the body */}
+                    <rect x={f(ex - 3)} y={f(ey - 20)} width="6" height="8" rx="1.6" fill={metal} stroke-width="1" />
+                    {/* offset-D body — solid metal with a hole through it */}
+                    <path d={body} fill={metal} fill-rule="evenodd" stroke-width="1.2" />
+                    {/* spring gate — solid hinged bar across the nose opening */}
+                    <line x1={f(ex + 7)} y1={f(ey - 13)} x2={f(ex - 1)} y2={f(ey - 6)} stroke={metal} stroke-width="3" />
+                    <line x1={f(ex + 7)} y1={f(ey - 13)} x2={f(ex - 1)} y2={f(ey - 6)} stroke={edge} stroke-width="1" />
+                  </g>
+                );
+              })}
+
+            <g filter={`url(#glow-${panelId}-${d.tag})`}>
+              {d.assembled.markers.map((e) => {
+                const cfg = HARDWARE[e.type];
+                const neon = "#f59e0b";
+                if (cfg.glyph === "ring")
+                  return <circle cx={e.x.toFixed(1)} cy={e.y.toFixed(1)} r="9" fill="none" stroke={neon} stroke-width="2.4" />;
+                if (cfg.glyph === "buckle")
+                  return <rect x={(e.x - 10).toFixed(1)} y={(e.y - 10).toFixed(1)} width="20" height="20" rx="3" fill="none" stroke={neon} stroke-width="2.4" />;
+                return null;
+              })}
+            </g>
+          </svg>
+
+          <figcaption class="mt-3 text-sm text-neutral-400 text-center">{d.tipToTip} · {d.caption}</figcaption>
+        </figure>
+      ))}
+
+      <p class="mt-4 text-xs text-neutral-500 text-center max-w-prose mx-auto">
+        Hole positions and counts are computed from the build jigs, not
+        hand-measured. Chicago-screw spacing follows the {`24.8 mm`} strap pattern.
+      </p>
+    </section>
+  ) : null
+}
+
+{
+  variant === "full" && multi && (
+    <script is:inline define:vars={{ panelId }}>
+      (() => {
+        const panel = document.getElementById(panelId);
+        if (!panel) return;
+        const figures = panel.querySelectorAll(".strap-figure");
+        const labels = panel.querySelectorAll(".strap-len-label");
+        panel.querySelectorAll(".strap-len-radio").forEach((radio) => {
+          radio.addEventListener("change", () => {
+            const tag = radio.getAttribute("data-tag");
+            figures.forEach((f) => {
+              f.style.display = f.getAttribute("data-tag") === tag ? "" : "none";
+            });
+          });
+        });
+        // Reflect checked state onto labels for styling.
+        const sync = () => {
+          panel.querySelectorAll(".strap-len-radio").forEach((radio, i) => {
+            const label = labels[i];
+            if (!label) return;
+            if (radio.checked) {
+              label.classList.add("border-amber-500", "text-amber-400", "bg-amber-500/10");
+            } else {
+              label.classList.remove("border-amber-500", "text-amber-400", "bg-amber-500/10");
+            }
+          });
+        };
+        panel.querySelectorAll(".strap-len-radio").forEach((r) => r.addEventListener("change", sync));
+        sync();
+      })();
+    </script>
+  )
+}

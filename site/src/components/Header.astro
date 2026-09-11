@@ -8,13 +8,16 @@ interface Props {
 const { variant = "marketing", showModulesAnchor = false, activePath } = Astro.props;
 const base = import.meta.env.BASE_URL;
 
-// Marketing nav uses page-anchor links for Belts and Modules (the landing
-// page sections), then Contributing as a top-level route. Shop / Warranty
-// / Returns / Kits are hidden from the marketing variant for now — the
-// storefront isn't surfaced from the landing page.
+// Marketing nav leads with the three product lines, each linking to its
+// `/lines/<slug>/` page (Belts → belt-system), then Contributing as a
+// top-level route. Shop / Warranty / Returns / Kits are hidden from the
+// marketing variant for now — the storefront isn't surfaced from the
+// landing page.
 const baseLinks = [
-  { href: `${base}#loadouts`, label: "Belts", path: "loadouts" },
-  { href: `${base}#modules`, label: "Modules", path: "modules" },
+  { href: `${base}lines/belt-system/`, label: "Belts", path: "lines/belt-system" },
+  { href: `${base}lines/leashes/`, label: "Leashes", path: "lines/leashes" },
+  { href: `${base}lines/collars/`, label: "Collars", path: "lines/collars" },
+  { href: `${base}belt-editor/`, label: "Editor", path: "belt-editor" },
   { href: `${base}contributions/`, label: "Contributing", path: "contributions" },
 ];
 

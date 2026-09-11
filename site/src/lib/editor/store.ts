@@ -18,6 +18,7 @@ import type { Belt, Module, ImportSelection, ImportEntryResult } from './types';
 import { type Action, type EditorState, apply, invert } from './actions';
 import { KV, STORAGE_KEYS, type KVOptions } from './persistence';
 import { belts as bundledBelts, beltModules as bundledModules } from '../../data/loadouts';
+import { stockModules } from '../../data/stock-modules';
 import {
   validateModuleForSave,
   formatValidationErrors,
@@ -96,9 +97,11 @@ export class EditorStore {
     this.userModules = signal<Module[]>(savedModules);
     this.userBelts = signal<Belt[]>(savedBelts);
 
-    // System modules: all modules referenced by bundled belts, marked read-only.
-    // These are the beltModules array from loadouts.ts.
-    this.systemModules = computed(() => bundledModules);
+    // System modules: stock modules (user-facing recipes) plus every module
+    // referenced by bundled belts (needed so belt slots can resolve their
+    // module reference). Belt-generated modules are hidden from the gallery
+    // downstream — see `Gallery.tsx` filtering on the `mod-` id prefix.
+    this.systemModules = computed(() => [...stockModules, ...bundledModules]);
 
     // System belts: the bundled belt presets.
     this.systemBelts = computed(() => bundledBelts);

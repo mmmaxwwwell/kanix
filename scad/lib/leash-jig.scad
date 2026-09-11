@@ -29,6 +29,15 @@ jig_w             = channel_w + 2 * wall;
 inch              = 25.4;
 eps               = 0.01;
 
+// 4-hole-square primitive: two rows `hole_pitch` apart, first row at `first_row_y`.
+function square_rows(first_row_y) = [first_row_y, first_row_y + hole_pitch];
+
+// Square flush with the strap end (inner edge at Y=0).
+function end_square_rows() = square_rows(edge_to_center);
+
+// Square whose inner edge sits `inset` mm from the strap end.
+function inset_square_rows(inset) = square_rows(inset + edge_to_center);
+
 // Punch jig with a 2-hole row at every Y in `hole_ys`.
 // Holes sit at X = ±hole_pitch/2 (centered in the channel).
 // Channel opens DOWNWARD (toward Z=0, the build plate).

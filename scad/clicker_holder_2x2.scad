@@ -9,4 +9,4 @@ use <lib/clicker-holder.scad>
 
 $fn = 64;
 
-clicker_holder(kanix_grid_2x2);
+clicker_holder(kanix_grid_2x2, plate_t = 8, arc_y_offset = 2);

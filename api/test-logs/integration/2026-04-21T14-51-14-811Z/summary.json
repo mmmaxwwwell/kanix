@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-04-21T14:51:14.811Z",
+  "duration_ms": 1851,
+  "type": "integration",
+  "pass": 0,
+  "fail": 0,
+  "skip": 0,
+  "total": 0,
+  "command": "/home/max/git/kanix/api/node_modules/vitest/vitest.mjs run src/cart.integration.test.ts --no-file-parallelism --pool=forks --poolOptions.forks.singleFork=true",
+  "failures": [],
+  "results": []
+}

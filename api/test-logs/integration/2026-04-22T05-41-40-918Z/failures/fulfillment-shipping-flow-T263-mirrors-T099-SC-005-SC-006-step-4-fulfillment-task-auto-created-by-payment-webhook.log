@@ -1,0 +1,14 @@
+Test: fulfillment + shipping flow (T263, mirrors T099/SC-005/SC-006) > step 4: fulfillment task auto-created by payment webhook
+File: src/flows/fulfillment-shipping.integration.test.ts
+Duration: 2ms
+ASSERTION FAILURE
+  Message:  Failed query: select "id", "order_id", "status", "priority", "assigned_admin_user_id", "notes", "blocked_reason", "pre_blocked_status", "created_at", "updated_at" from "fulfillment_task" where "fulfillment_task"."order_id" = $1 order by "fulfillment_task"."created_at" desc
+params: 
+STACK TRACE
+Error: Failed query: select "id", "order_id", "status", "priority", "assigned_admin_user_id", "notes", "blocked_reason", "pre_blocked_status", "created_at", "updated_at" from "fulfillment_task" where "fulfillment_task"."order_id" = $1 order by "fulfillment_task"."created_at" desc
+params: 
+    at PostgresJsPreparedQuery.queryWithCache (file:///home/max/git/kanix/api/node_modules/.pnpm/drizzle-orm@0.45.2_postgres@3.4.9/node_modules/src/pg-core/session.ts:73:11)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/drizzle-orm@0.45.2_postgres@3.4.9/node_modules/src/postgres-js/session.ts:58:17
+    at /home/max/git/kanix/api/src/flows/fulfillment-shipping.integration.test.ts:561:19
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20

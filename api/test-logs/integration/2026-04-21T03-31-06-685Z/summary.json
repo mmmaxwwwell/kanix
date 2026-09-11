@@ -1,0 +1,204 @@
+{
+  "timestamp": "2026-04-21T03:31:06.685Z",
+  "duration_ms": 4934,
+  "type": "integration",
+  "pass": 26,
+  "fail": 2,
+  "skip": 1,
+  "total": 29,
+  "command": "vitest",
+  "failures": [
+    "GitHub OAuth: link GitHub account (T033) > create customer → link GitHub → verify github_user_id stored",
+    "GitHub OAuth: link GitHub account (T033) > duplicate link prevented — same customer cannot re-link"
+  ],
+  "results": [
+    {
+      "name": "admin auth + capability-based permissions (T034) > unauthenticated request to admin endpoint returns 401",
+      "file": "src/auth/admin-auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 6
+    },
+    {
+      "name": "admin auth + capability-based permissions (T034) > non-admin user accessing admin endpoint returns 403 (not 401)",
+      "file": "src/auth/admin-auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 268
+    },
+    {
+      "name": "admin auth + capability-based permissions (T034) > super_admin login succeeds with correct role claim and full capabilities",
+      "file": "src/auth/admin-auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 383
+    },
+    {
+      "name": "admin auth + capability-based permissions (T034) > support role can read orders but cannot adjust inventory (403 with ERR_INSUFFICIENT_PERMISSIONS)",
+      "file": "src/auth/admin-auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 188
+    },
+    {
+      "name": "admin auth + capability-based permissions (T034) > fulfillment role can manage fulfillment and adjust inventory but cannot refund orders",
+      "file": "src/auth/admin-auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 240
+    },
+    {
+      "name": "admin auth + capability-based permissions (T034) > session expiry: expired/invalid token returns 401 on admin endpoint",
+      "file": "src/auth/admin-auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 281
+    },
+    {
+      "name": "admin auth + capability-based permissions (T034) > permission matrix: role capability assignments match spec for all tiers",
+      "file": "src/auth/admin-auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    },
+    {
+      "name": "admin audit log middleware (T035) > admin creates a product → audit log entry exists with correct before (null) and after (product JSON)",
+      "file": "src/auth/audit-log.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 580
+    },
+    {
+      "name": "admin audit log middleware (T035) > failed requests do not create audit log entries",
+      "file": "src/auth/audit-log.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 475
+    },
+    {
+      "name": "admin audit log middleware (T035) > read-only admin endpoints do not create audit log entries (no auditContext set)",
+      "file": "src/auth/audit-log.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 501
+    },
+    {
+      "name": "customer auth: email/password + email verification (T032) > signup creates user and customer record",
+      "file": "src/auth/auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 455
+    },
+    {
+      "name": "customer auth: email/password + email verification (T032) > unauthenticated request to protected endpoint returns 401",
+      "file": "src/auth/auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 13
+    },
+    {
+      "name": "customer auth: email/password + email verification (T032) > login returns valid session tokens with correct shape",
+      "file": "src/auth/auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 272
+    },
+    {
+      "name": "customer auth: email/password + email verification (T032) > logged-in but unverified user gets 403 on protected endpoint",
+      "file": "src/auth/auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 319
+    },
+    {
+      "name": "customer auth: email/password + email verification (T032) > verified user can access protected endpoint with correct customer data",
+      "file": "src/auth/auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 422
+    },
+    {
+      "name": "customer auth: email/password + email verification (T032) > bad credentials return 401 with correct error",
+      "file": "src/auth/auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 302
+    },
+    {
+      "name": "customer auth: email/password + email verification (T032) > signin with non-existent email returns wrong credentials error",
+      "file": "src/auth/auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 12
+    },
+    {
+      "name": "customer auth: email/password + email verification (T032) > rate-limit rejects after exceeding max requests",
+      "file": "src/auth/auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 84
+    },
+    {
+      "name": "email conflict handling (T054e, T205) > signup with an existing email returns GENERAL_ERROR with ERR_EMAIL_CONFLICT",
+      "file": "src/auth/email-conflict.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 88
+    },
+    {
+      "name": "email conflict handling (T054e, T205) > existing user's password and session are unaffected after conflict attempt",
+      "file": "src/auth/email-conflict.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 6
+    },
+    {
+      "name": "email conflict handling (T054e, T205) > case-insensitive conflict detection — mixed-case email rejected",
+      "file": "src/auth/email-conflict.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 5
+    },
+    {
+      "name": "email conflict handling (T054e, T205) > conflict response does not leak whether email exists via email/password or third-party (enumeration defense)",
+      "file": "src/auth/email-conflict.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 9
+    },
+    {
+      "name": "email conflict handling (T054e, T205) > email verification conflict — account B verifying email already claimed by account A",
+      "file": "src/auth/email-conflict.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 427
+    },
+    {
+      "name": "GitHub OAuth: link GitHub account (T033) > create customer → link GitHub → verify github_user_id stored",
+      "file": "src/auth/github-link.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 861,
+      "failure_log": "test-logs/integration/2026-04-21T03-31-06-685Z/failures/GitHub-OAuth-link-GitHub-account-T033-create-customer-link-GitHub-verify-github_user_id-stored.log",
+      "error": {
+        "message": "expected 409 to be 200 // Object.is equality",
+        "expected": "200",
+        "actual": "409",
+        "stack": "AssertionError: expected 409 to be 200 // Object.is equality\n    at /home/max/git/kanix/api/src/auth/github-link.integration.test.ts:142:28\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "GitHub OAuth: link GitHub account (T033) > duplicate link prevented — same customer cannot re-link",
+      "file": "src/auth/github-link.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 6,
+      "failure_log": "test-logs/integration/2026-04-21T03-31-06-685Z/failures/GitHub-OAuth-link-GitHub-account-T033-duplicate-link-prevented-same-customer-cannot-re-link.log",
+      "error": {
+        "message": "expected 'GENERAL_ERROR' to be 'OK' // Object.is equality",
+        "expected": "OK",
+        "actual": "GENERAL_ERROR",
+        "stack": "AssertionError: expected 'GENERAL_ERROR' to be 'OK' // Object.is equality\n    at signupAndVerify (/home/max/git/kanix/api/src/auth/github-link.integration.test.ts:89:31)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at /home/max/git/kanix/api/src/auth/github-link.integration.test.ts:158:25\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "GitHub OAuth: link GitHub account (T033) > duplicate link prevented — different customer cannot use same GitHub ID",
+      "file": "src/auth/github-link.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 483
+    },
+    {
+      "name": "GitHub OAuth: link GitHub account (T033) > unauthenticated request gets 401",
+      "file": "src/auth/github-link.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    },
+    {
+      "name": "GitHub OAuth: link GitHub account (T033) > missing code field gets 400",
+      "file": "src/auth/github-link.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 652
+    },
+    {
+      "name": "guest order → account linking (T036) > on email verification, guest orders are linked to the new customer",
+      "file": "src/auth/guest-order-link.integration.test.ts",
+      "status": "skipped",
+      "duration_ms": 0
+    }
+  ]
+}

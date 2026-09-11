@@ -7,7 +7,11 @@ import preact from '@astrojs/preact';
 export default defineConfig({
   site: 'https://mmmaxwwwell.github.io',
   base: '/kanix/',
-  integrations: [preact()],
+  // compat: true aliases react/react-dom to preact/compat so React-only
+  // libraries (e.g. @dnd-kit/core, used by the belt editor) work in Preact
+  // islands. Without this, @dnd-kit's DndContext resolves to an object that
+  // Preact's diff throws on ("Invalid type passed to createElement()").
+  integrations: [preact({ compat: true })],
   server: {
     port: 4321,
     // strictPort: bail out instead of silently picking another port. Combined

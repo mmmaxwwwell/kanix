@@ -1,0 +1,10 @@
+{
+  "name": "kanix-leash-jigs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kanix BioThane jig + build-instruction generator (strap specs → printable jig STLs + per-product assembly docs)",
+  "type": "module",
+  "scripts": {
+    "generate": "node generate.js"
+  }
+}

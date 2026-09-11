@@ -1,0 +1,173 @@
+{
+  "slug": "traffic-handle",
+  "exampleSize": false,
+  "variants": [
+    {
+      "slug": "traffic-handle",
+      "variant": "1ft",
+      "widthMm": 24.8,
+      "cutLengthMm": 657.4,
+      "finishedLengthMm": 304.79999999999995,
+      "tipToTipMm": 329.59999999999997,
+      "holes": [
+        {
+          "x": 6.6,
+          "y": -5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 6.6,
+          "y": 5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 18.2,
+          "y": -5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 18.2,
+          "y": 5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 158.99999999999997,
+          "y": -5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 158.99999999999997,
+          "y": 5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 170.59999999999997,
+          "y": -5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 170.59999999999997,
+          "y": 5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 337.7999999999999,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 337.7999999999999,
+          "y": 5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 349.3999999999999,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 349.3999999999999,
+          "y": 5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 261.5999999999999,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 261.5999999999999,
+          "y": 5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 273.19999999999993,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 273.19999999999993,
+          "y": 5.8,
+          "feature": "endLoop"
+        }
+      ],
+      "hardware": [
+        {
+          "type": "loopFold",
+          "x": 76.19999999999999,
+          "label": "Handle loop"
+        },
+        {
+          "type": "swivelCarabiner",
+          "x": 317.9,
+          "label": "Swivel carabiner"
+        }
+      ],
+      "assembly": {
+        "id": "assembled",
+        "segments": [
+          {
+            "kind": "straight",
+            "lengthMm": 6.59999999999998
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 75.7168146928204
+          },
+          {
+            "kind": "arc",
+            "radiusMm": 4,
+            "sweepDeg": 180
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 75.7168146928204
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 90.99999999999994
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 37.61681469282042
+          },
+          {
+            "kind": "arc",
+            "radiusMm": 4,
+            "sweepDeg": 180
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 37.61681469282042
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 6.600000000000023
+          }
+        ],
+        "widthMm": 24.8,
+        "caption": "Assembled",
+        "markers": [
+          {
+            "type": "loopFold",
+            "sMm": 88.59999999999997,
+            "label": "Handle loop"
+          },
+          {
+            "type": "swivelCarabiner",
+            "sMm": 305.4999999999999,
+            "label": "Swivel carabiner"
+          }
+        ]
+      },
+      "counts": {
+        "chicagoScrews": 8,
+        "swivelCarabiners": 1,
+        "orings": 0,
+        "cobraBuckles": 0,
+        "quickReleaseBuckles": 0,
+        "doubleRings": 0
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 ---
-import type { Belt, Module } from "../lib/editor/types";
+import type { Belt, Module, Attachment } from "../lib/editor/types";
 import type { ModuleDisplayInfo } from "../lib/editor/loadout-bridge";
 
 interface Props {
@@ -8,17 +8,63 @@ interface Props {
   /** Maps module ID → display info (page links, STL preview paths). */
   displayMap?: Record<string, ModuleDisplayInfo>;
   compact?: boolean;
+  /**
+   * When true, each module row shows edit + remove buttons that dispatch
+   * against the belt editor store (window.__editorStore). Callers should
+   * pass `editable={true}` from the belt-editor page and leave it off for
+   * read-only marketing/preset renders.
+   */
+  editable?: boolean;
+  /**
+   * Attachment catalog for resolving attachment slugs to human-readable
+   * names. Only needed in editable mode when the bubble lists a module's
+   * attachments; marketing pages can leave it undefined.
+   */
+  attachments?: Attachment[];
 }
 
-const { belt, modules, displayMap = {}, compact = false } = Astro.props;
+const {
+  belt,
+  modules,
+  displayMap = {},
+  compact = false,
+  editable = false,
+  attachments = [],
+} = Astro.props;
+
+const attachmentMap = new Map(attachments.map((a) => [a.slug, a]));
+
+function resolveAttachmentName(slug: string, variantId?: string): string {
+  const att = attachmentMap.get(slug);
+  if (!att) return slug;
+  if (variantId && att.variants) {
+    const v = att.variants.find((v) => v.id === variantId);
+    if (v) return `${att.name} — ${v.label}`;
+  }
+  return att.name;
+}
 const baseUrl = import.meta.env.BASE_URL;
 
 const moduleMap = new Map(modules.map((m) => [m.id, m]));
+
+interface AttachmentRow {
+  name: string;
+  slug: string;
+  variantId?: string;
+}
 
 interface ModuleRow {
   name: string;
   href?: string;
   stl: string | null;
+  /** Index of the slot in belt.slots — used by edit/remove buttons in editable mode. */
+  slotIdx: number;
+  /** Module ID for the pencil-icon deep link (single slots only). */
+  moduleId?: string;
+  /** Plate label rendered under the module name (editable mode only). */
+  plateLabel?: string;
+  /** Attachments on this module. Rendered as chips inside the bubble. */
+  attachments?: AttachmentRow[];
 }
 
 interface Cluster {
@@ -50,7 +96,8 @@ function addToCluster(angle: number, key: string, row: ModuleRow): void {
   });
 }
 
-for (const slot of belt.slots) {
+for (let slotIdx = 0; slotIdx < belt.slots.length; slotIdx++) {
+  const slot = belt.slots[slotIdx];
   if (slot.kind === "group") {
     const firstId = slot.candidateModuleIds[0];
     const firstMod = firstId ? moduleMap.get(firstId) : undefined;
@@ -58,8 +105,9 @@ for (const slot of belt.slots) {
     const stl = display?.stlFile ?? (firstMod?.mount.stlFile ?? null);
     const name = slot.label;
     const href = display?.href;
+    // Groups render as one row per group slot; no attachment list.
     const key = `group:${name}`;
-    addToCluster(slot.angleDeg, key, { name, href, stl });
+    addToCluster(slot.angleDeg, key, { name, href, stl, slotIdx });
     continue;
   }
   // Single slot
@@ -68,8 +116,30 @@ for (const slot of belt.slots) {
   const name = mod?.name ?? "Unknown Module";
   const stl = display?.stlFile ?? (mod?.mount.stlFile ?? null);
   const href = display?.href;
-  const key = mod ? `mount:${mod.mount.slug}:${slot.angleDeg}` : `slot:${slot.moduleId}`;
-  addToCluster(slot.angleDeg, key, { name, href, stl });
+  const plateLabel = mod?.mount
+    ? `${mod.mount.kind === "plate" ? "Plate" : "Clip"} ${mod.mount.grid}`
+    : undefined;
+  const attachments = mod?.attachments.map((p) => ({
+    name: resolveAttachmentName(p.attachmentSlug, p.variantId),
+    slug: p.attachmentSlug,
+    variantId: p.variantId,
+  }));
+  // Cluster by mount+angle so two modules stacked on the same plate collapse
+  // into one bubble — matches the physical belt where a shared plate hosts
+  // multiple attachments across its cells. Each row inside the bubble still
+  // renders its own module and attachment chips.
+  const key = mod
+    ? `mount:${mod.mount.slug}:${slot.angleDeg}`
+    : `slot:${slot.moduleId}`;
+  addToCluster(slot.angleDeg, key, {
+    name,
+    href,
+    stl,
+    slotIdx,
+    moduleId: slot.moduleId,
+    plateLabel,
+    attachments,
+  });
 }
 
 function norm(a: number): number {
@@ -100,7 +170,11 @@ const id = `belt-layout-${belt.slug}`;
 // Belt visual sizing. Held in two places: as a CSS clamp() on the wrapper
 // (drives layout) and as the SVG viewBox (intrinsic to the drawing). Each
 // is self-consistent; they don't need to agree on pixels.
-const beltWrapClass = compact
+// The editable variant (belt editor) gets a bigger ring so the whole
+// component uses the wider container it's rendered into.
+const beltWrapClass = editable
+  ? "w-[clamp(240px,34vw,520px)]"
+  : compact
   ? "w-[clamp(140px,30vw,200px)]"
   : "w-[clamp(160px,28vw,260px)]";
 const beltMobileWrapClass = "w-[clamp(60px,19vw,90px)]";
@@ -117,6 +191,7 @@ const dots = clusters.map((c) => {
     idx: c.idx,
     cx: BELT_CX + BELT_RX * Math.sin(rad),
     cy: BELT_CY - BELT_RY * Math.cos(rad),
+    slotIndices: c.rows.map((r) => r.slotIdx).join(","),
   };
 });
 ---
@@ -145,9 +220,71 @@ const dots = clusters.map((c) => {
             class="belt-bubble relative z-10 flex flex-col gap-2 rounded-xl bg-neutral-900 border border-amber-500/40 p-3 shadow-md w-full"
             data-bubble-idx={`${c.idx}`}
             data-bubble-side="left"
+            data-bubble-angle={String(c.angle)}
           >
+            {editable && (() => {
+              // Bubble-level header: plate grid, edit-first-module, delete-cluster.
+              const firstRow = c.rows[0];
+              const plateGrid = firstRow?.plateLabel?.replace(/^(Plate|Clip) /, "");
+              const primaryModuleId = firstRow?.moduleId;
+              const slotIndices = c.rows.map((r) => String(r.slotIdx)).join(",");
+              return (
+                <div class="belt-bubble__header flex items-center justify-between gap-2 pb-2 border-b border-neutral-800">
+                  <span class="text-[0.7rem] font-bold uppercase tracking-wider text-amber-500">
+                    {plateGrid ?? "Plate"}
+                  </span>
+                  <div class="flex items-center gap-1">
+                    {primaryModuleId && (
+                      <button
+                        type="button"
+                        data-belt-action="add-attachment"
+                        data-module-id={primaryModuleId}
+                        class="p-1 rounded border border-amber-500/40 text-amber-500 hover:bg-amber-500/10 transition-colors"
+                        aria-label="Add attachment to this plate"
+                        title="Add attachment"
+                      >
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+                          <line x1="12" y1="5" x2="12" y2="19" />
+                          <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                      </button>
+                    )}
+                    {primaryModuleId && (
+                      <a
+                        href={`${baseUrl}belt-editor/new/?moduleId=${encodeURIComponent(primaryModuleId)}`}
+                        class="p-1 rounded text-neutral-400 hover:text-amber-400 hover:bg-neutral-800 transition-colors"
+                        aria-label="Edit module"
+                        title="Edit module"
+                      >
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 20h9" />
+                          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                        </svg>
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      data-belt-action="remove-cluster"
+                      data-slot-indices={slotIndices}
+                      class="p-1 rounded text-neutral-400 hover:text-red-400 hover:bg-neutral-800 transition-colors"
+                      aria-label="Delete plate from belt"
+                      title="Delete plate"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              );
+            })()}
             {c.rows.map((row) => (
-              <div class="belt-row flex items-center gap-2 flex-row-reverse">
+              <div
+                class="belt-row flex items-center gap-2 flex-row-reverse"
+                data-slot-idx={String(row.slotIdx)}
+                data-module-id={row.moduleId ?? ""}
+              >
                 {row.stl ? (
                   <div
                     class="belt-layout-preview shrink-0 rounded-md bg-neutral-950 border border-neutral-800 overflow-hidden w-12 h-12 sm:w-14 sm:h-14"
@@ -167,8 +304,18 @@ const dots = clusters.map((c) => {
                   href={row.href}
                   class="text-sm text-white hover:text-amber-400 transition-colors leading-tight text-right min-w-0"
                 >
-                  {row.name}
+                  <span class="text-sm text-white leading-tight">{row.name}</span>
                 </a>
+                {editable && row.attachments && row.attachments.length > 0 && (
+                  <ul class="flex flex-col gap-1 min-w-0 mt-1">
+                    {row.attachments.map((att) => (
+                      <li class="flex items-center gap-1 text-[0.72rem] text-neutral-300">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500/70 shrink-0" aria-hidden="true"></span>
+                        <span class="truncate">{att.name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
           </div>
@@ -189,7 +336,15 @@ const dots = clusters.map((c) => {
           {/* Buckle at the front (top) */}
           <rect x={BELT_CX - 4} y={BELT_CY - BELT_RY - 2} width="8" height="4.5" rx="0.8" fill="#1f2937" stroke="#f59e0b" stroke-width="0.7" />
           {dots.map((d) => (
-            <circle cx={d.cx.toFixed(3)} cy={d.cy.toFixed(3)} r="2.4" fill="#f59e0b" data-dot-idx={`${d.idx}`} />
+            <circle
+              cx={d.cx.toFixed(3)}
+              cy={d.cy.toFixed(3)}
+              r="2.4"
+              fill="#f59e0b"
+              data-dot-idx={`${d.idx}`}
+              data-slot-indices={d.slotIndices}
+              style={editable ? "cursor: grab;" : undefined}
+            />
           ))}
         </svg>
       </div>
@@ -201,9 +356,14 @@ const dots = clusters.map((c) => {
             class="belt-bubble relative z-10 flex flex-col gap-2 rounded-xl bg-neutral-900 border border-amber-500/40 p-3 shadow-md w-full"
             data-bubble-idx={`${c.idx}`}
             data-bubble-side="right"
+            data-bubble-angle={String(c.angle)}
           >
             {c.rows.map((row) => (
-              <div class="belt-row flex items-center gap-2">
+              <div
+                class="belt-row flex items-center gap-2"
+                data-slot-idx={String(row.slotIdx)}
+                data-module-id={row.moduleId ?? ""}
+              >
                 {row.stl ? (
                   <div
                     class="belt-layout-preview shrink-0 rounded-md bg-neutral-950 border border-neutral-800 overflow-hidden w-12 h-12 sm:w-14 sm:h-14"
@@ -223,8 +383,18 @@ const dots = clusters.map((c) => {
                   href={row.href}
                   class="text-sm text-white hover:text-amber-400 transition-colors leading-tight min-w-0"
                 >
-                  {row.name}
+                  <span class="text-sm text-white leading-tight">{row.name}</span>
                 </a>
+                {editable && row.attachments && row.attachments.length > 0 && (
+                  <ul class="flex flex-col gap-1 min-w-0 mt-1">
+                    {row.attachments.map((att) => (
+                      <li class="flex items-center gap-1 text-[0.72rem] text-neutral-300">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500/70 shrink-0" aria-hidden="true"></span>
+                        <span class="truncate">{att.name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
           </div>
@@ -263,7 +433,15 @@ const dots = clusters.map((c) => {
           <ellipse cx={BELT_CX} cy={BELT_CY} rx={BELT_RX - 4} ry={BELT_RY - 4} fill="none" stroke="#f59e0b" stroke-width="0.8" stroke-opacity="0.35" />
           <rect x={BELT_CX - 4} y={BELT_CY - BELT_RY - 2} width="8" height="4.5" rx="0.8" fill="#1f2937" stroke="#f59e0b" stroke-width="0.7" />
           {dots.map((d) => (
-            <circle cx={d.cx.toFixed(3)} cy={d.cy.toFixed(3)} r="2.4" fill="#f59e0b" data-dot-idx={`${d.idx}`} />
+            <circle
+              cx={d.cx.toFixed(3)}
+              cy={d.cy.toFixed(3)}
+              r="2.4"
+              fill="#f59e0b"
+              data-dot-idx={`${d.idx}`}
+              data-slot-indices={d.slotIndices}
+              style={editable ? "cursor: grab;" : undefined}
+            />
           ))}
         </svg>
       </div>
@@ -273,9 +451,14 @@ const dots = clusters.map((c) => {
             class="belt-bubble relative z-10 flex flex-col gap-2 rounded-xl bg-neutral-900 border border-amber-500/40 p-3 shadow-md w-full"
             data-bubble-idx={`${c.idx}`}
             data-bubble-side="right"
+            data-bubble-angle={String(c.angle)}
           >
             {c.rows.map((row) => (
-              <div class="belt-row flex items-center gap-2">
+              <div
+                class="belt-row flex items-center gap-2"
+                data-slot-idx={String(row.slotIdx)}
+                data-module-id={row.moduleId ?? ""}
+              >
                 {row.stl ? (
                   <div
                     class="belt-layout-preview shrink-0 rounded-md bg-neutral-950 border border-neutral-800 overflow-hidden w-10 h-10"
@@ -295,8 +478,18 @@ const dots = clusters.map((c) => {
                   href={row.href}
                   class="text-xs text-white hover:text-amber-400 transition-colors leading-tight min-w-0"
                 >
-                  {row.name}
+                  <span class="text-sm text-white leading-tight">{row.name}</span>
                 </a>
+                {editable && row.attachments && row.attachments.length > 0 && (
+                  <ul class="flex flex-col gap-1 min-w-0 mt-1">
+                    {row.attachments.map((att) => (
+                      <li class="flex items-center gap-1 text-[0.72rem] text-neutral-300">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500/70 shrink-0" aria-hidden="true"></span>
+                        <span class="truncate">{att.name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
           </div>
@@ -324,9 +517,71 @@ const dots = clusters.map((c) => {
             class="belt-bubble relative z-10 flex flex-col gap-2 rounded-xl bg-neutral-900 border border-amber-500/40 p-3 shadow-md w-full"
             data-bubble-idx={`${c.idx}`}
             data-bubble-side="left"
+            data-bubble-angle={String(c.angle)}
           >
+            {editable && (() => {
+              // Bubble-level header: plate grid, edit-first-module, delete-cluster.
+              const firstRow = c.rows[0];
+              const plateGrid = firstRow?.plateLabel?.replace(/^(Plate|Clip) /, "");
+              const primaryModuleId = firstRow?.moduleId;
+              const slotIndices = c.rows.map((r) => String(r.slotIdx)).join(",");
+              return (
+                <div class="belt-bubble__header flex items-center justify-between gap-2 pb-2 border-b border-neutral-800">
+                  <span class="text-[0.7rem] font-bold uppercase tracking-wider text-amber-500">
+                    {plateGrid ?? "Plate"}
+                  </span>
+                  <div class="flex items-center gap-1">
+                    {primaryModuleId && (
+                      <button
+                        type="button"
+                        data-belt-action="add-attachment"
+                        data-module-id={primaryModuleId}
+                        class="p-1 rounded border border-amber-500/40 text-amber-500 hover:bg-amber-500/10 transition-colors"
+                        aria-label="Add attachment to this plate"
+                        title="Add attachment"
+                      >
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+                          <line x1="12" y1="5" x2="12" y2="19" />
+                          <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                      </button>
+                    )}
+                    {primaryModuleId && (
+                      <a
+                        href={`${baseUrl}belt-editor/new/?moduleId=${encodeURIComponent(primaryModuleId)}`}
+                        class="p-1 rounded text-neutral-400 hover:text-amber-400 hover:bg-neutral-800 transition-colors"
+                        aria-label="Edit module"
+                        title="Edit module"
+                      >
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 20h9" />
+                          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                        </svg>
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      data-belt-action="remove-cluster"
+                      data-slot-indices={slotIndices}
+                      class="p-1 rounded text-neutral-400 hover:text-red-400 hover:bg-neutral-800 transition-colors"
+                      aria-label="Delete plate from belt"
+                      title="Delete plate"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              );
+            })()}
             {c.rows.map((row) => (
-              <div class="belt-row flex items-center gap-2 flex-row-reverse">
+              <div
+                class="belt-row flex items-center gap-2 flex-row-reverse"
+                data-slot-idx={String(row.slotIdx)}
+                data-module-id={row.moduleId ?? ""}
+              >
                 {row.stl ? (
                   <div
                     class="belt-layout-preview shrink-0 rounded-md bg-neutral-950 border border-neutral-800 overflow-hidden w-10 h-10"
@@ -346,8 +601,18 @@ const dots = clusters.map((c) => {
                   href={row.href}
                   class="text-xs text-white hover:text-amber-400 transition-colors leading-tight text-right min-w-0"
                 >
-                  {row.name}
+                  <span class="text-sm text-white leading-tight">{row.name}</span>
                 </a>
+                {editable && row.attachments && row.attachments.length > 0 && (
+                  <ul class="flex flex-col gap-1 min-w-0 mt-1">
+                    {row.attachments.map((att) => (
+                      <li class="flex items-center gap-1 text-[0.72rem] text-neutral-300">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500/70 shrink-0" aria-hidden="true"></span>
+                        <span class="truncate">{att.name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
           </div>
@@ -365,7 +630,15 @@ const dots = clusters.map((c) => {
           <ellipse cx={BELT_CX} cy={BELT_CY} rx={BELT_RX - 4} ry={BELT_RY - 4} fill="none" stroke="#f59e0b" stroke-width="0.8" stroke-opacity="0.35" />
           <rect x={BELT_CX - 4} y={BELT_CY - BELT_RY - 2} width="8" height="4.5" rx="0.8" fill="#1f2937" stroke="#f59e0b" stroke-width="0.7" />
           {dots.map((d) => (
-            <circle cx={d.cx.toFixed(3)} cy={d.cy.toFixed(3)} r="2.4" fill="#f59e0b" data-dot-idx={`${d.idx}`} />
+            <circle
+              cx={d.cx.toFixed(3)}
+              cy={d.cy.toFixed(3)}
+              r="2.4"
+              fill="#f59e0b"
+              data-dot-idx={`${d.idx}`}
+              data-slot-indices={d.slotIndices}
+              style={editable ? "cursor: grab;" : undefined}
+            />
           ))}
         </svg>
       </div>
@@ -1057,4 +1330,277 @@ const dots = clusters.map((c) => {
         .querySelectorAll<HTMLElement>(".belt-layout-preview[data-belt-stl]")
         .forEach(mountPreview);
     });
+
+  /**
+   * External redraw hook. GalleryPage dispatches this after mutating the
+   * panel DOM (adding/removing bubbles or attachment chips) so the trace
+   * polylines re-route through the new bubble positions.
+   */
+  document.addEventListener("belt-panel:redraw", () => {
+    requestAnimationFrame(() => {
+      document
+        .querySelectorAll<HTMLElement>(".belt-layout-panel [data-stage]")
+        .forEach(layoutStage);
+    });
+  });
+
+  /**
+   * Drag-to-reposition on the ring dots. When editable, dots become drag
+   * handles: pointerdown captures, pointermove follows the ring, pointerup
+   * dispatches `changeSlotAngle` for every slot in the cluster (data-slot-
+   * indices) and re-sorts the bubble.
+   */
+  interface DragState {
+    dot: SVGCircleElement;
+    svg: SVGSVGElement;
+    slotIndices: number[];
+    bubbleIdx: string;
+    lastAngle: number;
+  }
+  let drag: DragState | null = null;
+
+  function angleFromClient(svg: SVGSVGElement, clientX: number, clientY: number): number {
+    const rect = svg.getBoundingClientRect();
+    const px = ((clientX - rect.left) / rect.width) * 100;
+    const py = ((clientY - rect.top) / rect.height) * 100;
+    const rad = Math.atan2(px - 50, -(py - 50));
+    let deg = Math.round((rad * 180) / Math.PI);
+    if (deg < 0) deg += 360;
+    return deg;
+  }
+
+  document.addEventListener("pointerdown", (event) => {
+    const target = event.target as Element | null;
+    // Ignore non-editable dots — SSR pages without editable=true don't set
+    // the grab cursor style, and their dots have no slot-indices attribute.
+    if (!(target instanceof SVGCircleElement)) return;
+    if (!target.dataset.slotIndices) return;
+    const svg = target.ownerSVGElement;
+    if (!svg || !svg.classList.contains("belt-svg")) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const slotIndices = target.dataset.slotIndices
+      .split(",")
+      .map((s) => Number(s.trim()))
+      .filter((n) => Number.isFinite(n));
+    drag = {
+      dot: target,
+      svg,
+      slotIndices,
+      bubbleIdx: target.dataset.dotIdx ?? "",
+      lastAngle: angleFromClient(svg, event.clientX, event.clientY),
+    };
+    (svg as unknown as { setPointerCapture?: (id: number) => void }).setPointerCapture?.(
+      event.pointerId,
+    );
+    target.style.cursor = "grabbing";
+  });
+
+  document.addEventListener("pointermove", (event) => {
+    if (!drag) return;
+    const deg = angleFromClient(drag.svg, event.clientX, event.clientY);
+    drag.lastAngle = deg;
+    const rad = (deg * Math.PI) / 180;
+    const cx = 50 + 38 * Math.sin(rad);
+    const cy = 50 - 38 * Math.cos(rad);
+    // Move every dot with this cluster idx (desktop + mobile stages).
+    document
+      .querySelectorAll<SVGCircleElement>(
+        `svg.belt-svg circle[data-dot-idx='${drag.bubbleIdx}']`,
+      )
+      .forEach((el) => {
+        el.setAttribute("cx", cx.toFixed(3));
+        el.setAttribute("cy", cy.toFixed(3));
+      });
+  });
+
+  document.addEventListener("pointerup", () => {
+    if (!drag) return;
+    const store = (window as unknown as { __editorStore?: EditorStoreLike })
+      .__editorStore;
+    const finalAngle = drag.lastAngle;
+    if (store) {
+      for (const idx of drag.slotIndices) {
+        const slot = store.state.value.belt.slots[idx];
+        if (!slot) continue;
+        store.dispatch({
+          type: "changeSlotAngle",
+          index: idx,
+          previousAngle: slot.angleDeg,
+          newAngle: finalAngle,
+        });
+      }
+      store.save();
+    }
+    // Update the bubble's data-bubble-angle so subsequent inserts sort correctly.
+    document
+      .querySelectorAll<HTMLElement>(
+        `.belt-bubble[data-bubble-idx='${drag.bubbleIdx}']`,
+      )
+      .forEach((bubble) => {
+        const norm = finalAngle > 180 ? finalAngle - 360 : finalAngle;
+        bubble.dataset.bubbleAngle = String(norm);
+        // Re-sort within its column: swap out and back in at the right position.
+        const column = bubble.parentElement as HTMLElement | null;
+        if (!column) return;
+        const side = bubble.dataset.bubbleSide as "left" | "right" | undefined;
+        bubble.remove();
+        const siblings = Array.from(
+          column.querySelectorAll<HTMLElement>(".belt-bubble"),
+        );
+        const cmp = (a: number, b: number) => (side === "right" ? a - b : b - a);
+        const insertBefore = siblings.find((el) => {
+          const sib = Number(el.dataset.bubbleAngle);
+          return cmp(norm, sib) < 0;
+        });
+        if (insertBefore) column.insertBefore(bubble, insertBefore);
+        else column.appendChild(bubble);
+      });
+    drag.dot.style.cursor = "grab";
+    drag = null;
+    document.dispatchEvent(new CustomEvent("belt-panel:redraw"));
+  });
+
+  /**
+   * Editable-mode click delegation. Only fires when the panel was rendered
+   * with `editable={true}` — that's the only path that emits
+   * data-belt-action buttons. Actions dispatch through the editor store
+   * (exposed as window.__editorStore by GalleryPage) and then trigger a
+   * DOM cleanup + trace redraw so the layout stays consistent without a
+   * full re-render of the Astro-templated bubbles.
+   */
+  interface EditorStoreLike {
+    dispatch: (action: unknown) => void;
+    save: () => void;
+    state: { value: { belt: { slots: Array<{ angleDeg: number }> } } };
+  }
+  document.addEventListener("click", (event) => {
+    const target = event.target as HTMLElement | null;
+    // + attachment button: emit a custom event and let the host page open a
+    // picker modal. The panel itself doesn't ship a modal.
+    const addBtn = target?.closest(
+      "[data-belt-action='add-attachment']",
+    ) as HTMLElement | null;
+    if (addBtn) {
+      event.preventDefault();
+      const moduleId = addBtn.dataset.moduleId;
+      if (!moduleId) return;
+      document.dispatchEvent(
+        new CustomEvent("belt-panel:add-attachment", {
+          detail: { moduleId },
+        }),
+      );
+      return;
+    }
+    // Bubble-level delete: remove every slot indexed in data-slot-indices,
+    // then drop the whole bubble + its ring dots.
+    const clusterBtn = target?.closest(
+      "[data-belt-action='remove-cluster']",
+    ) as HTMLElement | null;
+    if (clusterBtn) {
+      event.preventDefault();
+      const store = (window as unknown as { __editorStore?: EditorStoreLike })
+        .__editorStore;
+      if (!store) return;
+      const raw = clusterBtn.dataset.slotIndices ?? "";
+      const idxs = raw
+        .split(",")
+        .map((s) => Number(s.trim()))
+        .filter((n) => Number.isFinite(n))
+        .sort((a, b) => b - a); // descending so earlier removes don't shift later
+      for (const idx of idxs) {
+        const slot = store.state.value.belt.slots[idx];
+        if (!slot) continue;
+        store.dispatch({ type: "removeSlot", index: idx, slot });
+      }
+      store.save();
+      const bubble = clusterBtn.closest(".belt-bubble") as HTMLElement | null;
+      const bubbleIdx = bubble?.dataset.bubbleIdx;
+      if (bubble) bubble.remove();
+      if (bubbleIdx !== undefined) {
+        document
+          .querySelectorAll<SVGCircleElement>(
+            `svg.belt-svg circle[data-dot-idx='${bubbleIdx}']`,
+          )
+          .forEach((el) => el.remove());
+        document
+          .querySelectorAll<HTMLElement>(
+            `.belt-bubble[data-bubble-idx='${bubbleIdx}']`,
+          )
+          .forEach((el) => el.remove());
+      }
+      // Adjust remaining slot indices for the shift.
+      const minIdx = Math.min(...idxs);
+      const shift = idxs.length;
+      document
+        .querySelectorAll<HTMLElement>("[data-slot-idx]")
+        .forEach((el) => {
+          const cur = Number(el.dataset.slotIdx);
+          if (Number.isFinite(cur) && cur > minIdx) {
+            el.dataset.slotIdx = String(cur - shift);
+          }
+        });
+      document.dispatchEvent(new CustomEvent("belt-panel:redraw"));
+      return;
+    }
+    const btn = target?.closest(
+      "[data-belt-action='remove']",
+    ) as HTMLElement | null;
+    if (!btn) return;
+    event.preventDefault();
+    const store = (window as unknown as { __editorStore?: EditorStoreLike })
+      .__editorStore;
+    if (!store) {
+      console.warn("belt-panel: no editor store on window; skipping remove");
+      return;
+    }
+    const idx = Number(btn.dataset.slotIdx);
+    const slot = store.state.value.belt.slots[idx];
+    if (!slot) return;
+    store.dispatch({ type: "removeSlot", index: idx, slot });
+    store.save();
+    // Detach the row's DOM subtree; if its bubble ends up empty, drop the
+    // bubble too AND remove every ring dot that referred to that cluster.
+    // The layoutStage RAF pass will redraw the trace polylines for the
+    // surviving bubbles.
+    const row = btn.closest(".belt-row") as HTMLElement | null;
+    const bubble = row?.closest(".belt-bubble") as HTMLElement | null;
+    row?.remove();
+    if (bubble && !bubble.querySelector(".belt-row")) {
+      const bubbleIdx = bubble.dataset.bubbleIdx;
+      bubble.remove();
+      if (bubbleIdx !== undefined) {
+        // Bubbles + dots share `data-*-idx` across every stage (desktop +
+        // mobile). Remove every matching dot on every belt SVG.
+        document
+          .querySelectorAll<SVGCircleElement>(
+            `svg.belt-svg circle[data-dot-idx='${bubbleIdx}']`,
+          )
+          .forEach((el) => el.remove());
+        // If this was one of a pair of bubbles (mobile stages duplicate),
+        // remove them all so no phantom cluster remains.
+        document
+          .querySelectorAll<HTMLElement>(
+            `.belt-bubble[data-bubble-idx='${bubbleIdx}']`,
+          )
+          .forEach((el) => el.remove());
+      }
+    }
+    // Slot indices in the surviving rows shift down by one for every row
+    // whose slot came after the removed one. Fix them up so subsequent
+    // removes still target the right slot.
+    document
+      .querySelectorAll<HTMLElement>(".belt-row[data-slot-idx]")
+      .forEach((el) => {
+        const cur = Number(el.dataset.slotIdx);
+        if (cur > idx) el.dataset.slotIdx = String(cur - 1);
+        el.querySelectorAll<HTMLElement>("[data-slot-idx]").forEach((inner) => {
+          const innerCur = Number(inner.dataset.slotIdx);
+          if (innerCur > idx) inner.dataset.slotIdx = String(innerCur - 1);
+        });
+      });
+    // Kick every stage so the trace polylines rerun their per-line routing
+    // now that a bubble was removed.
+    document.dispatchEvent(new CustomEvent("belt-panel:redraw"));
+  });
 </script>

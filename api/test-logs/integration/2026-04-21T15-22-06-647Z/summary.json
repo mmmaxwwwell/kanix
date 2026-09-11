@@ -1,0 +1,61 @@
+{
+  "timestamp": "2026-04-21T15:22:06.647Z",
+  "duration_ms": 2269,
+  "type": "integration",
+  "pass": 8,
+  "fail": 0,
+  "skip": 0,
+  "total": 8,
+  "command": "/home/max/git/kanix/api/node_modules/vitest/vitest.mjs run src/cart.integration.test.ts --pool=forks --poolOptions.forks.singleFork=true",
+  "failures": [],
+  "results": [
+    {
+      "name": "cart API (T046) > POST /api/cart creates a guest cart with token",
+      "file": "src/cart.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 31
+    },
+    {
+      "name": "cart API (T046) > POST /api/cart/items adds item to cart and validates availability",
+      "file": "src/cart.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 33
+    },
+    {
+      "name": "cart API (T046) > POST /api/cart/items rejects out-of-stock variant",
+      "file": "src/cart.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 13
+    },
+    {
+      "name": "cart API (T046) > create guest cart → add items → verify totals",
+      "file": "src/cart.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 49
+    },
+    {
+      "name": "cart API (T046) > DELETE /api/cart/items/:id removes item from cart",
+      "file": "src/cart.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 22
+    },
+    {
+      "name": "cart API (T046) > GET /api/cart returns 404 without X-Cart-Token",
+      "file": "src/cart.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "cart API (T046) > GET /api/cart validates inventory on read (flags stale items)",
+      "file": "src/cart.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 34
+    },
+    {
+      "name": "cart API (T046) > POST /api/cart/items merges quantity for duplicate variant",
+      "file": "src/cart.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 38
+    }
+  ]
+}

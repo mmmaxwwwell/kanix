@@ -1,0 +1,17 @@
+Test: smoke test: server boots and responds > starts server, /health returns 200, /ready returns 503, SIGTERM shuts down cleanly
+File: src/smoke.test.ts
+Duration: 159ms
+ASSERTION FAILURE
+  Message:  expected { database: 'disconnected', …(1) } to deeply equal { database: 'disconnected' }
+  Expected: Object {
+  "database": "disconnected",
+}
+  Actual:   Object {
+  "database": "disconnected",
+  "payment": "ok",
+}
+STACK TRACE
+AssertionError: expected { database: 'disconnected', …(1) } to deeply equal { database: 'disconnected' }
+    at /home/max/git/kanix/api/src/smoke.test.ts:71:37
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20

@@ -1,0 +1,12 @@
+Test: Reservation expiry race — re-reserved (T054b) > should re-reserve and confirm order when stock is available
+File: src/reservation-expiry-race.integration.test.ts
+Duration: 6ms
+ASSERTION FAILURE
+  Message:  expected 401 to be 200 // Object.is equality
+  Expected: 200
+  Actual:   401
+STACK TRACE
+AssertionError: expected 401 to be 200 // Object.is equality
+    at /home/max/git/kanix/api/src/reservation-expiry-race.integration.test.ts:454:28
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20

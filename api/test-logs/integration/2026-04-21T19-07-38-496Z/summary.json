@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-04-21T19:07:38.496Z",
+  "duration_ms": 1,
+  "type": "integration",
+  "pass": 0,
+  "fail": 0,
+  "skip": 0,
+  "total": 0,
+  "command": "vitest run -- --reporter=verbose --testPathPattern=low-stock-alert.integration",
+  "failures": [],
+  "results": []
+}

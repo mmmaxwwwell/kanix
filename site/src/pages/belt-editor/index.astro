@@ -3,11 +3,25 @@ import Base from "../../layouts/Base.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import GalleryPage from "../../components/editor/GalleryPage";
+import BeltLayoutPanel from "../../components/BeltLayoutPanel.astro";
 import { plates } from "../../data/plates";
 import { beltClips } from "../../data/belt-clips";
 import { loadouts } from "../../data/loadouts";
+import { loadoutToBelt } from "../../lib/editor/loadout-bridge";
+import { editorAttachments } from "../../data/attachments-with-holes";
 
 const baseUrl = import.meta.env.BASE_URL;
+
+// Pre-render an editable BeltLayoutPanel for every preset belt. GalleryPage
+// (client:only Preact) reads the ?belt= URL param on mount, un-hides the
+// matching container by removing the `hidden` attribute, and lets
+// BeltLayoutPanel's own client script wire up the edit/remove buttons via
+// the store exposed on window.__editorStore. User-created belts don't have
+// a pre-render — they fall back to the interactive `<GalleryPage>` view.
+const presetPanels = loadouts.map((l) => {
+  const { belt, modules, displayMap } = loadoutToBelt(l, baseUrl);
+  return { slug: l.slug, belt, modules, displayMap };
+});
 ---
 
 <Base
@@ -16,11 +30,40 @@ const baseUrl = import.meta.env.BASE_URL;
 >
   <Header activePath="belt-editor" />
 
-  <main id="main" class="pt-20 pb-16 px-4 sm:px-6">
-    <div class="max-w-4xl mx-auto">
-      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2">Belt Editor</h1>
-      <p class="text-neutral-400 mb-8">Browse presets or create your own modules and belts.</p>
-      <GalleryPage client:only="preact" plates={plates} beltClips={beltClips} />
+  <main id="main" class="pt-20 pb-16 px-4 sm:px-6" data-belt-view-active={false}>
+    <div class="belt-editor-container mx-auto">
+      {/* Landing heading — hidden by the .belt-view-active CSS below when
+          a belt is loaded so the belt panel gets the whole viewport. */}
+      <div class="belt-editor-landing-heading">
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2">Belt Editor</h1>
+        <p class="text-neutral-400 mb-8">Browse presets or create your own modules and belts.</p>
+      </div>
+      <GalleryPage
+        client:only="preact"
+        plates={plates}
+        beltClips={beltClips}
+        attachments={editorAttachments}
+      />
+
+      {/* Pre-rendered editable belt panels (one per preset). GalleryPage
+          reveals the one matching ?belt=<slug> and hides the others. */}
+      <div id="belt-panel-slot" class="mt-4">
+        {presetPanels.map(({ slug, belt, modules, displayMap }) => (
+          <div
+            data-active-belt-slug={slug}
+            hidden
+            class="belt-panel-container"
+          >
+            <BeltLayoutPanel
+              belt={belt}
+              modules={modules}
+              displayMap={displayMap}
+              editable={true}
+              attachments={editorAttachments}
+            />
+          </div>
+        ))}
+      </div>
       {/* SSR fallback for JS-disabled visitors / crawlers (FR-653, SC-007).
           GalleryPage uses client:only so it renders nothing at build time.
           This static section is hidden once JS hydrates the gallery. */}

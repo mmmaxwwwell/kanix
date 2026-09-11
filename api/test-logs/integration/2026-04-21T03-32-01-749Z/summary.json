@@ -1,0 +1,103 @@
+{
+  "timestamp": "2026-04-21T03:32:01.749Z",
+  "duration_ms": 3423,
+  "type": "integration",
+  "pass": 15,
+  "fail": 0,
+  "skip": 0,
+  "total": 15,
+  "command": "vitest",
+  "failures": [],
+  "results": [
+    {
+      "name": "admin auth + capability-based permissions (T034) > unauthenticated request to admin endpoint returns 401",
+      "file": "src/auth/admin-auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 3
+    },
+    {
+      "name": "admin auth + capability-based permissions (T034) > non-admin user accessing admin endpoint returns 403 (not 401)",
+      "file": "src/auth/admin-auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 193
+    },
+    {
+      "name": "admin auth + capability-based permissions (T034) > super_admin login succeeds with correct role claim and full capabilities",
+      "file": "src/auth/admin-auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 237
+    },
+    {
+      "name": "admin auth + capability-based permissions (T034) > support role can read orders but cannot adjust inventory (403 with ERR_INSUFFICIENT_PERMISSIONS)",
+      "file": "src/auth/admin-auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 188
+    },
+    {
+      "name": "admin auth + capability-based permissions (T034) > fulfillment role can manage fulfillment and adjust inventory but cannot refund orders",
+      "file": "src/auth/admin-auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 184
+    },
+    {
+      "name": "admin auth + capability-based permissions (T034) > session expiry: expired/invalid token returns 401 on admin endpoint",
+      "file": "src/auth/admin-auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 203
+    },
+    {
+      "name": "admin auth + capability-based permissions (T034) > permission matrix: role capability assignments match spec for all tiers",
+      "file": "src/auth/admin-auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    },
+    {
+      "name": "customer auth: email/password + email verification (T032) > signup creates user and customer record",
+      "file": "src/auth/auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 232
+    },
+    {
+      "name": "customer auth: email/password + email verification (T032) > unauthenticated request to protected endpoint returns 401",
+      "file": "src/auth/auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 3
+    },
+    {
+      "name": "customer auth: email/password + email verification (T032) > login returns valid session tokens with correct shape",
+      "file": "src/auth/auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 170
+    },
+    {
+      "name": "customer auth: email/password + email verification (T032) > logged-in but unverified user gets 403 on protected endpoint",
+      "file": "src/auth/auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 211
+    },
+    {
+      "name": "customer auth: email/password + email verification (T032) > verified user can access protected endpoint with correct customer data",
+      "file": "src/auth/auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 220
+    },
+    {
+      "name": "customer auth: email/password + email verification (T032) > bad credentials return 401 with correct error",
+      "file": "src/auth/auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 156
+    },
+    {
+      "name": "customer auth: email/password + email verification (T032) > signin with non-existent email returns wrong credentials error",
+      "file": "src/auth/auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 10
+    },
+    {
+      "name": "customer auth: email/password + email verification (T032) > rate-limit rejects after exceeding max requests",
+      "file": "src/auth/auth.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 74
+    }
+  ]
+}

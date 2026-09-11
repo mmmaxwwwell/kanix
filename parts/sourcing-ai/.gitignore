@@ -1,0 +1,7 @@
+node_modules/
+# Extraction output can contain REAL prices and supplier identities. Never
+# commit it — it belongs in the private costs package, not in this repo.
+output/
+*.secret.json
+# Added by code-review-graph
+.code-review-graph/

@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-04-21T18:38:52.971Z",
+  "duration_ms": 1941,
+  "type": "integration",
+  "pass": 0,
+  "fail": 0,
+  "skip": 0,
+  "total": 0,
+  "command": "vitest",
+  "failures": [],
+  "results": []
+}

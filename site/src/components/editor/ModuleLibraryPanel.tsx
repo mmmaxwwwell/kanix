@@ -4,7 +4,8 @@ import type { Module } from '../../lib/editor/types';
 
 export interface ModuleLibraryPanelProps {
   modules: Module[];
-  beltWidth: 38 | 52;
+  /** Belt strap height in mm (parametric — historically 38 | 52 only). */
+  beltWidth: number;
   onGroupSelected?: (moduleIds: string[]) => void;
 }
 
@@ -101,11 +102,14 @@ export default function ModuleLibraryPanel({
     selectedIds.value = new Set();
   }
 
+  // Mountless entries (e.g. the heel-lead) aren't draggable onto a plated
+  // belt slot; keep them out of the drag library.
+  const draggableModules = modules.filter((m) => m.mount);
   const visibleModules = filter.value
-    ? modules.filter((m) =>
+    ? draggableModules.filter((m) =>
         m.name.toLowerCase().includes(filter.value.toLowerCase())
       )
-    : modules;
+    : draggableModules;
 
   const selectedCount = selectedIds.value.size;
 

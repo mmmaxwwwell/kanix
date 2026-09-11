@@ -75,6 +75,8 @@ function countModuleHoles(
 ): Accumulator {
   const acc: Accumulator = {};
   const mount = module.mount;
+  // Some modules (e.g. the heel-lead) have no mount — nothing to tally.
+  if (!mount) return acc;
 
   // Track which mount holes are "in use" (aligned with any placement)
   const usedMountHoleNames = new Set<string>();
@@ -123,6 +125,7 @@ function countModuleHoles(
  */
 function countBeltMountHoles(module: Module): Accumulator {
   const acc: Accumulator = {};
+  if (!module.mount) return acc;
   for (const bh of module.mount.beltMountHoles) {
     const lengthMm = defaultLength(bh.boltSize);
     addToAcc(acc, bh.boltSize, lengthMm, 1, 0);

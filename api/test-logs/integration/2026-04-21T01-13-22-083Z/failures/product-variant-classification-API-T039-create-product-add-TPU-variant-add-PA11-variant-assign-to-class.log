@@ -1,0 +1,12 @@
+Test: product variant + classification API (T039) > create product → add TPU variant → add PA11 variant → assign to class
+File: src/catalog/variant-class.integration.test.ts
+Duration: 730ms
+ASSERTION FAILURE
+  Message:  expected 500 to be 201 // Object.is equality
+  Expected: 201
+  Actual:   500
+STACK TRACE
+AssertionError: expected 500 to be 201 // Object.is equality
+    at /home/max/git/kanix/api/src/catalog/variant-class.integration.test.ts:285:29
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20

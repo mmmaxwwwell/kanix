@@ -30,14 +30,16 @@ function beltWidth(belt: string): 38 | 52 {
 
 /**
  * Create a stable synthetic module ID from a loadout module entry.
- * Uses the slug (or group label) to produce deterministic IDs so the
- * same loadout always generates the same Belt.
+ * Uses the slug + index to produce deterministic IDs. Index is required
+ * because a loadout can list the same slug twice (e.g. two carabiner-clips
+ * at different angles); without the index they'd collide as duplicate keys
+ * in the editor's module map.
  */
 function syntheticModuleId(entry: LoadoutModule, index: number): string {
   if (entry.choices && entry.choices.length > 0) {
     return `loadout-group-${index}`;
   }
-  return `loadout-${entry.slug ?? `entry-${index}`}`;
+  return `loadout-${entry.slug ?? 'entry'}-${index}`;
 }
 
 /**
@@ -70,7 +72,11 @@ export function loadoutToBelt(
         candidateIds.push(modId);
 
         const stlFile = 'stlFile' in c.module ? (c.module.stlFile ?? undefined) : undefined;
-        const mountStl = entry.plate ?? stlFile ?? 'unknown.stl';
+        // Empty string when neither plate STL nor module STL is available (e.g.
+    // noModel attachments like the heel lead). BeltLayoutPanel treats an
+    // empty stl as "no preview" and shows an N/A tile — an "unknown.stl"
+    // placeholder would trigger a 404 on the STLLoader fetch instead.
+    const mountStl = entry.plate ?? stlFile ?? '';
 
         modules.push({
           id: modId,
@@ -110,7 +116,11 @@ export function loadoutToBelt(
     const mod = entry.module;
     const modId = syntheticModuleId(loadout.modules[i], i);
     const stlFile = 'stlFile' in mod ? (mod.stlFile ?? undefined) : undefined;
-    const mountStl = entry.plate ?? stlFile ?? 'unknown.stl';
+    // Empty string when neither plate STL nor module STL is available (e.g.
+    // noModel attachments like the heel lead). BeltLayoutPanel treats an
+    // empty stl as "no preview" and shows an N/A tile — an "unknown.stl"
+    // placeholder would trigger a 404 on the STLLoader fetch instead.
+    const mountStl = entry.plate ?? stlFile ?? '';
 
     // Handle variant entries (may produce multiple instances on one plate)
     const variantIds: Array<string | undefined> =
@@ -139,12 +149,21 @@ export function loadoutToBelt(
         }
       }
 
+      // Mount slug is derived from the plate STL so every loadout entry
+      // sharing the same plate at the same angle collapses into a single
+      // bubble in BeltLayoutPanel (its cluster key is `mount:<slug>:<angle>`).
+      // Without this, two attachments on the same plate (e.g. C3 + tiny loop)
+      // would each get their own bubble and trace to the belt.
+      const mountSlug = mountStl
+        ? `bridge-plate-${mountStl}`
+        : `bridge-mount-${thisId}`;
+
       modules.push({
         id: thisId,
         name,
         mount: {
           kind: 'plate',
-          slug: `bridge-mount-${thisId}`,
+          slug: mountSlug,
           name: `Mount for ${name}`,
           grid: '3x3',
           thickness: 6.5,

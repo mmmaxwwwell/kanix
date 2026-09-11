@@ -1,0 +1,179 @@
+---
+import {
+  type BespokeProduct,
+  bespokeSharedSpec,
+  getBespokePart,
+} from "../data/bespoke";
+import StrapDiagram from "./StrapDiagram.astro";
+import BuildInstructions from "./BuildInstructions.astro";
+
+interface Props {
+  /** The product to render. */
+  product: BespokeProduct;
+  /**
+   * Whether to render the product's name as the page `<h1>`. Set `false` when
+   * the enclosing page (e.g. a single-product line page) already supplies the
+   * heading, so the product name isn't repeated.
+   */
+  showHeading?: boolean;
+}
+
+const { product, showHeading = true } = Astro.props;
+
+// Which shared-spec clauses apply. Collars/straps carry the fit clause;
+// leashes/heel leads carry the carabiner + assembly clauses.
+const group = product.madeToMeasure ? "collars-and-straps" : "leashes-and-heel-leads";
+const spec = bespokeSharedSpec.filter(
+  (s) => s.applies === "all" || s.applies === group,
+);
+
+// Resolve each BOM entry's part for the parts list.
+const bom = product.bom.map((entry) => ({
+  ...entry,
+  part: getBespokePart(entry.partId),
+}));
+---
+
+{showHeading && (
+  <Fragment>
+    <div class="flex items-center gap-3 mb-3 flex-wrap">
+      <h1 class="text-3xl sm:text-4xl font-black tracking-tight">{product.name}</h1>
+      <span class="px-2.5 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wider bg-amber-500/10 text-amber-500 rounded-full border border-amber-500/20">
+        {product.madeToMeasure ? "Made to measure" : "Stock"}
+      </span>
+    </div>
+    <p class="text-amber-500 text-lg font-medium mb-6">{product.tagline}</p>
+    <p class="text-neutral-400 text-lg leading-relaxed mb-10">{product.description}</p>
+  </Fragment>
+)}
+
+{/* ── Schematic diagram (to scale, computed from the build jigs) ── */}
+<StrapDiagram slug={product.slug} variant="full" />
+
+{/* ── How it's built (jigs + steps, computed from the same model) ── */}
+<BuildInstructions slug={product.slug} />
+
+{/* ── CTA (placeholder — configurator/checkout is the next increment) ── */}
+<div class="bg-neutral-900 border border-amber-500/30 rounded-xl p-6 mb-12">
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div>
+      <p class="text-white font-semibold text-lg mb-1">
+        {product.madeToMeasure ? "Configure yours" : "Request yours"}
+      </p>
+      <p class="text-neutral-400 text-sm leading-relaxed">
+        {product.madeToMeasure
+          ? "Enter your dog's measurements and pick your options; built to order."
+          : "Pick your options and we'll make it and ship it."}
+      </p>
+    </div>
+    <span
+      class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-neutral-800 text-neutral-400 font-semibold rounded-lg cursor-not-allowed whitespace-nowrap flex-shrink-0"
+      aria-disabled="true"
+      title="Configurator and checkout are coming soon"
+    >
+      {product.madeToMeasure ? "Configure" : "Request yours"}
+      <span class="text-[0.6rem] uppercase tracking-wider bg-amber-500/10 text-amber-500 rounded-full px-1.5 py-0.5">Soon</span>
+    </span>
+  </div>
+</div>
+
+{/* ── Length ───────────────────────────────────────────────── */}
+{product.length && (
+  <section aria-labelledby="length-heading" class="mb-10">
+    <h2 id="length-heading" class="text-xl font-bold tracking-tight mb-4">Length</h2>
+    <span class="inline-block px-4 py-2 bg-neutral-900 border border-neutral-800 rounded-lg text-neutral-200 font-medium">
+      {product.length}
+    </span>
+  </section>
+)}
+
+{/* ── Options ──────────────────────────────────────────────── */}
+<section aria-labelledby="options-heading" class="mb-10">
+  <h2 id="options-heading" class="text-xl font-bold tracking-tight mb-4">Options</h2>
+  <ul class="rounded-xl overflow-hidden border border-neutral-800">
+    {product.options.map((option, idx) => (
+      <li
+        class:list={[
+          "flex items-center justify-between gap-3 py-3 px-4",
+          idx % 2 === 0 ? "bg-neutral-900/30" : "bg-neutral-900/60",
+          idx > 0 ? "border-t border-neutral-800/80" : "",
+        ]}
+      >
+        <span class="text-neutral-200">{option.label}</span>
+        {option.note && (
+          <span class="text-xs font-semibold text-neutral-400 bg-neutral-800 rounded-full px-2.5 py-0.5 flex-shrink-0">
+            {option.note}
+          </span>
+        )}
+      </li>
+    ))}
+  </ul>
+</section>
+
+{/* ── Spec ─────────────────────────────────────────────────── */}
+<section aria-labelledby="spec-heading" class="mb-10">
+  <h2 id="spec-heading" class="text-xl font-bold tracking-tight mb-4">Spec</h2>
+  <dl class="rounded-xl overflow-hidden border border-neutral-800">
+    {spec.map((clause, idx) => (
+      <div
+        class:list={[
+          "flex flex-col sm:flex-row sm:gap-4 py-3 px-4",
+          idx % 2 === 0 ? "bg-neutral-900/30" : "bg-neutral-900/60",
+          idx > 0 ? "border-t border-neutral-800/80" : "",
+        ]}
+      >
+        <dt class="text-[0.65rem] font-semibold tracking-wider uppercase text-amber-500 sm:w-28 sm:flex-shrink-0 sm:pt-0.5 mb-1 sm:mb-0">
+          {clause.label}
+        </dt>
+        <dd class="text-neutral-300 text-sm leading-relaxed">{clause.detail}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+{/* ── Bill of materials ────────────────────────────────────── */}
+<section aria-labelledby="bom-heading" class="mb-10">
+  <h2 id="bom-heading" class="text-xl font-bold tracking-tight mb-2">What it's built from</h2>
+  <p class="text-neutral-500 text-sm mb-4">
+    The parts that go into each unit. Material cost is computed per order; no fixed price yet.
+  </p>
+  <ul class="rounded-xl overflow-hidden border border-neutral-800">
+    {bom.map((entry, idx) => (
+      <li
+        class:list={[
+          "flex items-center justify-between gap-3 py-3 px-4",
+          idx % 2 === 0 ? "bg-neutral-900/30" : "bg-neutral-900/60",
+          idx > 0 ? "border-t border-neutral-800/80" : "",
+        ]}
+      >
+        <span class="text-neutral-200 min-w-0">
+          {entry.part?.url ? (
+            <a
+              href={entry.part.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-amber-400 transition-colors"
+            >
+              {entry.part?.label ?? entry.partId}
+            </a>
+          ) : (
+            entry.part?.label ?? entry.partId
+          )}
+        </span>
+        <span class="text-xs font-semibold text-neutral-400 bg-neutral-800 rounded-full px-2.5 py-0.5 flex-shrink-0 whitespace-nowrap">
+          {entry.quantity}
+        </span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+{/* ── Note ─────────────────────────────────────────────────── */}
+<div class="bg-neutral-900 border border-neutral-800 rounded-xl p-6">
+  <h3 class="text-sm font-semibold text-neutral-400 uppercase tracking-wider mb-3">Note</h3>
+  <p class="text-neutral-500 text-xs leading-relaxed">
+    Kanix™ BioThane goods are made to order. Configurator and checkout are
+    coming soon; for now this page captures the spec. BioThane is sourced
+    from buckleguy.com; hardware is sourced as listed above.
+  </p>
+</div>

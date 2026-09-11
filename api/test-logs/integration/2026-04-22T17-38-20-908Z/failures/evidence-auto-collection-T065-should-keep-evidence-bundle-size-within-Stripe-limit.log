@@ -1,0 +1,7 @@
+Test: evidence auto-collection (T065) > should keep evidence bundle size within Stripe limit
+File: src/evidence-auto-collection.integration.test.ts
+Duration: 1ms
+ASSERTION FAILURE
+  Message:  Evidence incomplete — missing types: policy_acceptance
+STACK TRACE
+(no stack)

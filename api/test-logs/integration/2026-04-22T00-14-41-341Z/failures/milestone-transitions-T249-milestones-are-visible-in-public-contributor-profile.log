@@ -1,0 +1,12 @@
+Test: milestone transitions (T249) > milestones are visible in public contributor profile
+File: src/contributor-milestones.integration.test.ts
+Duration: 9ms
+ASSERTION FAILURE
+  Message:  expected 3 to be greater than or equal to 4
+  Expected: 4
+  Actual:   3
+STACK TRACE
+AssertionError: expected 3 to be greater than or equal to 4
+    at /home/max/git/kanix/api/src/contributor-milestones.integration.test.ts:595:36
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20

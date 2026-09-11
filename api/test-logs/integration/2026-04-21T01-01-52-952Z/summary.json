@@ -1,0 +1,224 @@
+{
+  "timestamp": "2026-04-21T01:01:52.952Z",
+  "duration_ms": 2170,
+  "type": "integration",
+  "pass": 0,
+  "fail": 15,
+  "skip": 0,
+  "total": 15,
+  "command": "vitest",
+  "failures": [
+    "admin inventory balance + adjustment API (T040) > should list balances (initially empty)",
+    "admin inventory balance + adjustment API (T040) > should restock +100 and verify balance",
+    "admin inventory balance + adjustment API (T040) > should shrinkage -5 and verify balance",
+    "admin inventory balance + adjustment API (T040) > should filter balances by variant_id",
+    "admin inventory balance + adjustment API (T040) > should filter balances by location_id",
+    "admin inventory balance + adjustment API (T040) > should detect low stock when available < safety_stock",
+    "admin inventory balance + adjustment API (T040) > should return low_stock_only balances via filter",
+    "admin inventory balance + adjustment API (T040) > should prevent negative available (CHECK constraint)",
+    "admin inventory balance + adjustment API (T040) > should create audit log entry for adjustment",
+    "admin inventory balance + adjustment API (T040) > should create inventory_movement ledger entries",
+    "admin inventory balance + adjustment API (T040) > should reject invalid adjustment_type",
+    "admin inventory balance + adjustment API (T040) > should reject zero quantity_delta",
+    "admin inventory balance + adjustment API (T040) > should reject missing required fields",
+    "admin inventory balance + adjustment API (T040) > should return original result for duplicate idempotency_key header (T054c)",
+    "admin inventory balance + adjustment API (T040) > should allow different idempotency keys to create separate adjustments"
+  ],
+  "results": [
+    {
+      "name": "admin inventory balance + adjustment API (T040) > should list balances (initially empty)",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 9,
+      "failure_log": "test-logs/integration/2026-04-21T01-01-52-952Z/failures/admin-inventory-balance-adjustment-API-T040-should-list-balances-initially-empty.log",
+      "error": {
+        "message": "expected 500 to be 200 // Object.is equality",
+        "expected": "200",
+        "actual": "500",
+        "stack": "AssertionError: expected 500 to be 200 // Object.is equality\n    at /home/max/git/kanix/api/src/admin-inventory.integration.test.ts:232:24\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T040) > should restock +100 and verify balance",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 3,
+      "failure_log": "test-logs/integration/2026-04-21T01-01-52-952Z/failures/admin-inventory-balance-adjustment-API-T040-should-restock-100-and-verify-balance.log",
+      "error": {
+        "message": "expected 500 to be 201 // Object.is equality",
+        "expected": "201",
+        "actual": "500",
+        "stack": "AssertionError: expected 500 to be 201 // Object.is equality\n    at /home/max/git/kanix/api/src/admin-inventory.integration.test.ts:250:24\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T040) > should shrinkage -5 and verify balance",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 2,
+      "failure_log": "test-logs/integration/2026-04-21T01-01-52-952Z/failures/admin-inventory-balance-adjustment-API-T040-should-shrinkage-5-and-verify-balance.log",
+      "error": {
+        "message": "expected 500 to be 201 // Object.is equality",
+        "expected": "201",
+        "actual": "500",
+        "stack": "AssertionError: expected 500 to be 201 // Object.is equality\n    at /home/max/git/kanix/api/src/admin-inventory.integration.test.ts:277:24\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T040) > should filter balances by variant_id",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 2,
+      "failure_log": "test-logs/integration/2026-04-21T01-01-52-952Z/failures/admin-inventory-balance-adjustment-API-T040-should-filter-balances-by-variant_id.log",
+      "error": {
+        "message": "expected 500 to be 200 // Object.is equality",
+        "expected": "200",
+        "actual": "500",
+        "stack": "AssertionError: expected 500 to be 200 // Object.is equality\n    at /home/max/git/kanix/api/src/admin-inventory.integration.test.ts:289:24\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T040) > should filter balances by location_id",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 2,
+      "failure_log": "test-logs/integration/2026-04-21T01-01-52-952Z/failures/admin-inventory-balance-adjustment-API-T040-should-filter-balances-by-location_id.log",
+      "error": {
+        "message": "expected 500 to be 200 // Object.is equality",
+        "expected": "200",
+        "actual": "500",
+        "stack": "AssertionError: expected 500 to be 200 // Object.is equality\n    at /home/max/git/kanix/api/src/admin-inventory.integration.test.ts:300:24\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T040) > should detect low stock when available < safety_stock",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 6,
+      "failure_log": "test-logs/integration/2026-04-21T01-01-52-952Z/failures/admin-inventory-balance-adjustment-API-T040-should-detect-low-stock-when-available-safety_stock.log",
+      "error": {
+        "message": "expected 500 to be 201 // Object.is equality",
+        "expected": "201",
+        "actual": "500",
+        "stack": "AssertionError: expected 500 to be 201 // Object.is equality\n    at /home/max/git/kanix/api/src/admin-inventory.integration.test.ts:330:24\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T040) > should return low_stock_only balances via filter",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 2,
+      "failure_log": "test-logs/integration/2026-04-21T01-01-52-952Z/failures/admin-inventory-balance-adjustment-API-T040-should-return-low_stock_only-balances-via-filter.log",
+      "error": {
+        "message": "expected 500 to be 200 // Object.is equality",
+        "expected": "200",
+        "actual": "500",
+        "stack": "AssertionError: expected 500 to be 200 // Object.is equality\n    at /home/max/git/kanix/api/src/admin-inventory.integration.test.ts:340:24\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T040) > should prevent negative available (CHECK constraint)",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 2,
+      "failure_log": "test-logs/integration/2026-04-21T01-01-52-952Z/failures/admin-inventory-balance-adjustment-API-T040-should-prevent-negative-available-CHECK-constraint.log",
+      "error": {
+        "message": "expected 500 to be 422 // Object.is equality",
+        "expected": "422",
+        "actual": "500",
+        "stack": "AssertionError: expected 500 to be 422 // Object.is equality\n    at /home/max/git/kanix/api/src/admin-inventory.integration.test.ts:364:24\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T040) > should create audit log entry for adjustment",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 2,
+      "failure_log": "test-logs/integration/2026-04-21T01-01-52-952Z/failures/admin-inventory-balance-adjustment-API-T040-should-create-audit-log-entry-for-adjustment.log",
+      "error": {
+        "message": "expected 0 to be greater than or equal to 1",
+        "expected": "1",
+        "actual": "0",
+        "stack": "AssertionError: expected 0 to be greater than or equal to 1\n    at /home/max/git/kanix/api/src/admin-inventory.integration.test.ts:380:25\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T040) > should create inventory_movement ledger entries",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 1,
+      "failure_log": "test-logs/integration/2026-04-21T01-01-52-952Z/failures/admin-inventory-balance-adjustment-API-T040-should-create-inventory_movement-ledger-entries.log",
+      "error": {
+        "message": "expected 0 to be greater than or equal to 3",
+        "expected": "3",
+        "actual": "0",
+        "stack": "AssertionError: expected 0 to be greater than or equal to 3\n    at /home/max/git/kanix/api/src/admin-inventory.integration.test.ts:389:30\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T040) > should reject invalid adjustment_type",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 2,
+      "failure_log": "test-logs/integration/2026-04-21T01-01-52-952Z/failures/admin-inventory-balance-adjustment-API-T040-should-reject-invalid-adjustment_type.log",
+      "error": {
+        "message": "expected 500 to be 400 // Object.is equality",
+        "expected": "400",
+        "actual": "500",
+        "stack": "AssertionError: expected 500 to be 400 // Object.is equality\n    at /home/max/git/kanix/api/src/admin-inventory.integration.test.ts:408:24\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T040) > should reject zero quantity_delta",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 1,
+      "failure_log": "test-logs/integration/2026-04-21T01-01-52-952Z/failures/admin-inventory-balance-adjustment-API-T040-should-reject-zero-quantity_delta.log",
+      "error": {
+        "message": "expected 500 to be 400 // Object.is equality",
+        "expected": "400",
+        "actual": "500",
+        "stack": "AssertionError: expected 500 to be 400 // Object.is equality\n    at /home/max/git/kanix/api/src/admin-inventory.integration.test.ts:423:24\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T040) > should reject missing required fields",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 1,
+      "failure_log": "test-logs/integration/2026-04-21T01-01-52-952Z/failures/admin-inventory-balance-adjustment-API-T040-should-reject-missing-required-fields.log",
+      "error": {
+        "message": "expected 500 to be 400 // Object.is equality",
+        "expected": "400",
+        "actual": "500",
+        "stack": "AssertionError: expected 500 to be 400 // Object.is equality\n    at /home/max/git/kanix/api/src/admin-inventory.integration.test.ts:432:24\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T040) > should return original result for duplicate idempotency_key header (T054c)",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 1,
+      "failure_log": "test-logs/integration/2026-04-21T01-01-52-952Z/failures/admin-inventory-balance-adjustment-API-T040-should-return-original-result-for-duplicate-idempotency_key-header-T054c.log",
+      "error": {
+        "message": "expected 500 to be 201 // Object.is equality",
+        "expected": "201",
+        "actual": "500",
+        "stack": "AssertionError: expected 500 to be 201 // Object.is equality\n    at /home/max/git/kanix/api/src/admin-inventory.integration.test.ts:455:25\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T040) > should allow different idempotency keys to create separate adjustments",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 1,
+      "failure_log": "test-logs/integration/2026-04-21T01-01-52-952Z/failures/admin-inventory-balance-adjustment-API-T040-should-allow-different-idempotency-keys-to-create-separate-adjustments.log",
+      "error": {
+        "message": "expected 500 to be 201 // Object.is equality",
+        "expected": "201",
+        "actual": "500",
+        "stack": "AssertionError: expected 500 to be 201 // Object.is equality\n    at /home/max/git/kanix/api/src/admin-inventory.integration.test.ts:506:25\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    }
+  ]
+}

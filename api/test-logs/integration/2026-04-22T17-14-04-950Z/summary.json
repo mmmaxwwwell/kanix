@@ -1,0 +1,100 @@
+{
+  "timestamp": "2026-04-22T17:14:04.950Z",
+  "duration_ms": 1665,
+  "type": "integration",
+  "pass": 12,
+  "fail": 1,
+  "skip": 0,
+  "total": 13,
+  "command": "vitest",
+  "failures": [
+    "fulfillment → shipping status propagation (T060) > multi-shipment: order NOT completed until all shipments delivered"
+  ],
+  "results": [
+    {
+      "name": "fulfillment → shipping status propagation (T060) > transitions fulfillment_status → fulfilled when all lines are shipped",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 51
+    },
+    {
+      "name": "fulfillment → shipping status propagation (T060) > does NOT transition fulfillment_status when some lines are missing",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 42
+    },
+    {
+      "name": "fulfillment → shipping status propagation (T060) > does NOT transition fulfillment_status when quantity is insufficient",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 30
+    },
+    {
+      "name": "fulfillment → shipping status propagation (T060) > considers multiple shipments when checking fulfillment coverage",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 65
+    },
+    {
+      "name": "fulfillment → shipping status propagation (T060) > ignores voided shipments when calculating fulfillment",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 18
+    },
+    {
+      "name": "fulfillment → shipping status propagation (T060) > transitions shipping_status → delivered when all shipments delivered",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 61
+    },
+    {
+      "name": "fulfillment → shipping status propagation (T060) > does NOT transition shipping_status when some shipments not delivered",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 43
+    },
+    {
+      "name": "fulfillment → shipping status propagation (T060) > ignores voided shipments for delivered check",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 30
+    },
+    {
+      "name": "fulfillment → shipping status propagation (T060) > auto-completes order when fulfilled + delivered + confirmed",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 29
+    },
+    {
+      "name": "fulfillment → shipping status propagation (T060) > does NOT auto-complete when fulfillment not done",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 9
+    },
+    {
+      "name": "fulfillment → shipping status propagation (T060) > does NOT auto-complete when shipping not delivered",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 7
+    },
+    {
+      "name": "fulfillment → shipping status propagation (T060) > complete flow: shipment delivered → fulfillment fulfilled → order completed",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 46
+    },
+    {
+      "name": "fulfillment → shipping status propagation (T060) > multi-shipment: order NOT completed until all shipments delivered",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 63,
+      "failure_log": "test-logs/integration/2026-04-22T17-14-04-950Z/failures/fulfillment-shipping-status-propagation-T060-multi-shipment-order-NOT-completed-until-all-shipments-delivered.log",
+      "error": {
+        "message": "expected 'fulfilled' to be 'partially_fulfilled' // Object.is equality",
+        "expected": "partially_fulfilled",
+        "actual": "fulfilled",
+        "stack": "AssertionError: expected 'fulfilled' to be 'partially_fulfilled' // Object.is equality\n    at /home/max/git/kanix/api/src/fulfillment-propagation.integration.test.ts:516:43\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    }
+  ]
+}

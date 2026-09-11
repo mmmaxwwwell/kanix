@@ -1,0 +1,91 @@
+{
+  "timestamp": "2026-04-22T05:11:05.812Z",
+  "duration_ms": 2077,
+  "type": "integration",
+  "pass": 13,
+  "fail": 0,
+  "skip": 0,
+  "total": 13,
+  "command": "vitest",
+  "failures": [],
+  "results": [
+    {
+      "name": "reservation late-payment race — stock available (FR-E008) > step 1: checkout creates reservation against available inventory",
+      "file": "src/flows/reservation-late-payment.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 162
+    },
+    {
+      "name": "reservation late-payment race — stock available (FR-E008) > step 2: force-expire reservations via cleanup job",
+      "file": "src/flows/reservation-late-payment.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 9
+    },
+    {
+      "name": "reservation late-payment race — stock available (FR-E008) > step 3: late payment_intent.succeeded webhook → re-reserves and confirms order",
+      "file": "src/flows/reservation-late-payment.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 40
+    },
+    {
+      "name": "reservation late-payment race — stock available (FR-E008) > step 4: verify reservation state — expired originals + consumed re-reservations",
+      "file": "src/flows/reservation-late-payment.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "reservation late-payment race — stock available (FR-E008) > step 5: verify inventory balance after re-reserve + consume",
+      "file": "src/flows/reservation-late-payment.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "reservation late-payment race — stock available (FR-E008) > step 6: no admin alert queued (re-reservation succeeded)",
+      "file": "src/flows/reservation-late-payment.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "reservation late-payment race — stock exhausted (FR-E008) > step 1: checkout creates reservation with limited stock",
+      "file": "src/flows/reservation-late-payment.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 102
+    },
+    {
+      "name": "reservation late-payment race — stock exhausted (FR-E008) > step 2: force-expire reservations via cleanup job",
+      "file": "src/flows/reservation-late-payment.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 7
+    },
+    {
+      "name": "reservation late-payment race — stock exhausted (FR-E008) > step 3: drain inventory so re-reservation will fail",
+      "file": "src/flows/reservation-late-payment.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    },
+    {
+      "name": "reservation late-payment race — stock exhausted (FR-E008) > step 4: late payment_intent.succeeded webhook → order flagged for manual review",
+      "file": "src/flows/reservation-late-payment.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 14
+    },
+    {
+      "name": "reservation late-payment race — stock exhausted (FR-E008) > step 5: admin alert queued with correct details",
+      "file": "src/flows/reservation-late-payment.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "reservation late-payment race — stock exhausted (FR-E008) > step 6: verify inventory balance unchanged (no re-reservation happened)",
+      "file": "src/flows/reservation-late-payment.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "reservation late-payment race — stock exhausted (FR-E008) > step 7: verify no new reservations created (only expired originals)",
+      "file": "src/flows/reservation-late-payment.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    }
+  ]
+}

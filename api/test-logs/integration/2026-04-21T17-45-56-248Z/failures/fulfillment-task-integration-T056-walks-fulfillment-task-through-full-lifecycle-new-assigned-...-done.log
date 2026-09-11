@@ -1,0 +1,16 @@
+Test: fulfillment task integration (T056) > walks fulfillment task through full lifecycle: new → assigned → ... → done
+File: src/fulfillment-task.integration.test.ts
+Duration: 19ms
+ASSERTION FAILURE
+  Message:  Failed query: update "fulfillment_task" set "status" = $1, "assigned_admin_user_id" = $2, "updated_at" = $3 where "fulfillment_task"."id" = $4
+params: assigned,00000000-0000-0000-0000-000000000001,2026-04-21T17:45:20.027Z,45123a24-72c1-40d9-bc26-7edf3b125726
+STACK TRACE
+Error: Failed query: update "fulfillment_task" set "status" = $1, "assigned_admin_user_id" = $2, "updated_at" = $3 where "fulfillment_task"."id" = $4
+params: assigned,00000000-0000-0000-0000-000000000001,2026-04-21T17:45:20.027Z,45123a24-72c1-40d9-bc26-7edf3b125726
+    at PostgresJsPreparedQuery.queryWithCache (file:///home/max/git/kanix/api/node_modules/.pnpm/drizzle-orm@0.45.2_postgres@3.4.9/node_modules/src/pg-core/session.ts:73:11)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at /home/max/git/kanix/api/src/db/queries/fulfillment-task.ts:487:7
+    at scope (file:///home/max/git/kanix/api/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/src/index.js:260:18)
+    at Function.begin (file:///home/max/git/kanix/api/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/src/index.js:243:14)
+    at /home/max/git/kanix/api/src/fulfillment-task.integration.test.ts:196:22
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20

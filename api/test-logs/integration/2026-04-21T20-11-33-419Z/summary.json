@@ -1,0 +1,133 @@
+{
+  "timestamp": "2026-04-21T20:11:33.419Z",
+  "duration_ms": 3027,
+  "type": "integration",
+  "pass": 20,
+  "fail": 0,
+  "skip": 0,
+  "total": 20,
+  "command": "vitest",
+  "failures": [],
+  "results": [
+    {
+      "name": "admin inventory balance + adjustment API (T226) > restock +100 increases on_hand and available with correct response shape",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 38
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T226) > shrinkage -5 decreases balance with audit reason",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 18
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T226) > rejects negative adjustment without reason",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 8
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T226) > lists balances filtered by variant_id with concrete field checks",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 8
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T226) > lists balances filtered by location_id",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 7
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T226) > detects low stock when available < safety_stock after adjustment",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 32
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T226) > returns low_stock_only balances via filter with correct fields",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 10
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T226) > prevents adjustment that would drive balance negative (returns 422)",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 8
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T226) > creates audit log entries for adjustments with correct entity type",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T226) > creates inventory_movement ledger entries for each adjustment",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T226) > rejects invalid adjustment_type with 400",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 5
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T226) > rejects zero quantity_delta with 400",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 4
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T226) > rejects missing required fields with 400",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 4
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T226) > returns original result for duplicate idempotency_key header (T054c)",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 18
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T226) > allows different idempotency keys to create separate adjustments",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 29
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T226) > returns adjustment history for a variant ordered by creation time",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 7
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T226) > returns empty adjustments array when variant has no history",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 5
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T226) > processes bulk adjustments for multiple variants",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 15
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T226) > bulk endpoint returns errors for invalid items alongside successes",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 17
+    },
+    {
+      "name": "admin inventory balance + adjustment API (T226) > bulk endpoint rejects empty array",
+      "file": "src/admin-inventory.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 4
+    }
+  ]
+}

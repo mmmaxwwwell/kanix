@@ -1,0 +1,199 @@
+{
+  "timestamp": "2026-04-21T22:42:02.706Z",
+  "duration_ms": 891,
+  "type": "integration",
+  "pass": 31,
+  "fail": 0,
+  "skip": 0,
+  "total": 31,
+  "command": "vitest",
+  "failures": [],
+  "results": [
+    {
+      "name": "support ticket integration (T061, FR-050) > validates all legal transitions from the TICKET_TRANSITIONS map",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > rejects all illegal transitions exhaustively",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > terminal states (closed, spam) have no outgoing transitions",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > creates a support ticket linked to customer and order",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 5
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > creates a ticket with default normal priority",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > finds a ticket by ID with full field set",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 4
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > returns null for non-existent ticket",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > lists tickets filtered by status",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 19
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > lists tickets filtered by customer ID",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > lists tickets filtered by order ID",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > lists tickets filtered by priority",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > search by customer returns empty for unknown customer",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > customer2 cannot see customer1's tickets",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > full ticket lifecycle: create -> reply -> internal note -> resolve -> close",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 34
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > rejects invalid transition (open -> closed directly)",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 4
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > rejects transition on non-existent ticket",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > supports reopen: resolved -> open",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 9
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > supports waiting_on_customer -> open (customer reply)",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 8
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > supports waiting_on_internal -> open",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 7
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > open -> spam (terminal)",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 4
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > rejects message on closed ticket",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 12
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > rejects message on spam ticket",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 7
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > rejects message on non-existent ticket",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > creates ticket linked to order_id and finds via order filter",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > combined filter: status + customerId returns only matching tickets",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > marks ticket as SLA-breached when no admin response within threshold",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 6
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > does NOT mark ticket as SLA-breached when admin has responded",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 7
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > SLA check is idempotent — already-breached tickets are skipped",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 7
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > SLA check skips resolved/closed tickets",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 7
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > SLA check does not flag tickets within threshold",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 3
+    },
+    {
+      "name": "support ticket integration (T061, FR-050) > records audit trail with actor for every transition",
+      "file": "src/support-ticket.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 8
+    }
+  ]
+}

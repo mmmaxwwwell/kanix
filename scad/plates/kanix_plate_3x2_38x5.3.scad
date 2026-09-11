@@ -7,4 +7,8 @@
 include <../lib/presets.scad>
 use <../lib/kanix-plate.scad>
 
-kanix_plate_from_presets(kanix_grid_3x2, kanix_belt_38x5_3);
+// latch_bump_d overrides the auto-size (which would give 3.71 on this 5.3mm
+// belt). At 5mm the bump spans all but 0.15mm of the latch block's height —
+// the recess lips print as knife edges. Deliberate; tune here.
+kanix_plate_from_presets(kanix_grid_3x2, kanix_belt_38x5_3, middle_clip_male_shrink = 0.2,
+                         latch_bump_d = 5);

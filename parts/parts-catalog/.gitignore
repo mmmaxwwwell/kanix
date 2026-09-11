@@ -1,0 +1,6 @@
+node_modules/
+# Safety net: if anyone ever checks the private costs package out INSIDE this
+# repo (it is meant to be a separate private repo), never let it be committed.
+parts-costs-private/
+*.secret.json
+costs.secret.*

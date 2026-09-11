@@ -70,9 +70,13 @@ function buildMeshSpec(
   const stlFile = variant ? variant.stlFile : att.stlFile;
   const stlUrl = `/models/${stlFile}`;
 
-  // Compute world position from mount holes (originCell → mount hole position)
+  // Compute world position from mount holes (originCell → mount hole position).
+  // Mountless modules (e.g. the heel-lead) resolve to the origin — nothing to
+  // collide with, and buildMeshSpec is a best-effort projection anyway.
   const holeName = `bolt_${placement.originCell.col + 1}_${placement.originCell.row + 1}`;
-  const mountHole = module.mount.holes.find((h) => h.name === holeName);
+  const mountHole = module.mount
+    ? module.mount.holes.find((h) => h.name === holeName)
+    : undefined;
   const tx = mountHole?.x ?? 0;
   const ty = mountHole?.y ?? 0;
   const tz = mountHole?.z ?? 0;
@@ -103,6 +107,9 @@ export function validateSnap(
   lookup: AttachmentLookup,
 ): SnapError[] {
   const errors: SnapError[] = [];
+
+  // Mountless modules have no snap surface — nothing to validate.
+  if (!module.mount) return errors;
 
   for (let i = 0; i < module.attachments.length; i++) {
     const placement = module.attachments[i];

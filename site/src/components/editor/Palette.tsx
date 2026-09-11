@@ -1,9 +1,51 @@
+import type { ComponentChildren } from 'preact';
 import { useSignal } from '@preact/signals';
+import { useDraggable } from '@dnd-kit/core';
 import type { Attachment, AttachmentCategory } from '../../lib/editor/types';
 
 export interface PaletteProps {
   attachments: Attachment[];
   onSelect?: (attachmentSlug: string, variantId?: string) => void;
+}
+
+/**
+ * A palette option wrapper that participates in the parent DndContext.
+ * Click still fires onSelect (accessible / mobile fallback); pointer-drag
+ * enters `PlateEditor.useDndMonitor` via the `attachmentSlug` data key.
+ */
+function DraggableOption({
+  id,
+  attachmentSlug,
+  variantId,
+  isActive,
+  onClick,
+  children,
+}: {
+  id: string;
+  attachmentSlug: string;
+  variantId?: string;
+  isActive: boolean;
+  onClick: () => void;
+  children: ComponentChildren;
+}) {
+  const { attributes, listeners, setNodeRef, isDragging } = useDraggable({
+    id: `palette-${attachmentSlug}${variantId ? `-${variantId}` : ''}`,
+    data: { type: 'attachment', attachmentSlug, variantId },
+  });
+  return (
+    <div
+      ref={setNodeRef}
+      {...(attributes as unknown as Record<string, unknown>)}
+      {...listeners}
+      id={id}
+      role="option"
+      aria-selected={isActive}
+      class={isDragging ? 'palette-option palette-option--dragging' : 'palette-option'}
+      onClick={onClick}
+    >
+      {children}
+    </div>
+  );
 }
 
 /** Display label per category for group headings (FR-301). */
@@ -147,15 +189,16 @@ export default function Palette({ attachments, onSelect }: PaletteProps) {
             {group.items.map((item) => {
               const idx = flatVisible.indexOf(item);
               return (
-                <div
+                <DraggableOption
                   key={item.key}
                   id={`palette-option-${item.key}`}
-                  role="option"
-                  aria-selected={idx === activeIndex.value}
+                  attachmentSlug={item.attachmentSlug}
+                  variantId={item.variantId}
+                  isActive={idx === activeIndex.value}
                   onClick={() => onSelect?.(item.attachmentSlug, item.variantId)}
                 >
                   {item.label}
-                </div>
+                </DraggableOption>
               );
             })}
           </div>

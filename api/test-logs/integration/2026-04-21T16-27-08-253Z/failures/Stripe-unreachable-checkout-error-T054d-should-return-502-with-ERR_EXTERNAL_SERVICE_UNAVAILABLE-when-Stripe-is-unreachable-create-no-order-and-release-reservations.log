@@ -1,0 +1,12 @@
+Test: Stripe unreachable checkout error (T054d) > should return 502 with ERR_EXTERNAL_SERVICE_UNAVAILABLE when Stripe is unreachable, create no order, and release reservations
+File: src/stripe-unreachable.integration.test.ts
+Duration: 170ms
+ASSERTION FAILURE
+  Message:  expected 500 to be 502 // Object.is equality
+  Expected: 502
+  Actual:   500
+STACK TRACE
+AssertionError: expected 500 to be 502 // Object.is equality
+    at /home/max/git/kanix/api/src/stripe-unreachable.integration.test.ts:196:28
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20

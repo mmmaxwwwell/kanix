@@ -1,0 +1,18 @@
+{
+  "name": "kanix-sourcing-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI sourcing ingest \u2014 turns purchase records, supplier listings, and free-form notes into real landed part costs for the private costs package.",
+  "type": "module",
+  "bin": {
+    "kanix-sourcing": "./cli.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "extract": "node cli.js extract"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.70.0",
+    "kanix-parts-catalog": "file:../parts-catalog"
+  }
+}

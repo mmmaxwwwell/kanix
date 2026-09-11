@@ -114,3 +114,10 @@ test/e2e/.state/setup-failure.log
 
 # stl-pipeline Python cache
 stl-pipeline/**/__pycache__/
+
+# ── Private costs package ────────────────────────────────────────────────────
+# Kanix's REAL part costs, suppliers, MOQs, and lead times are a trade secret
+# and must never enter this (public) repo. The private package is its own git
+# repo checked out here; this entry is the guard that keeps it out of ours.
+# See parts/cost-analysis/PRIVATE-COSTS.md.
+parts/parts-costs-private/

@@ -8,14 +8,20 @@
       "env": {
         "ANDROID_USER_HOME": ".dev/android-user-home",
         "ANDROID_AVD_HOME": ".dev/android-user-home/avd",
-        "ANDROID_BUILD_ROOT": "admin"
+        "ANDROID_BUILD_ROOT": "admin",
+        "MCP_PREFER_SNAPSHOT": "1",
+        "MCP_ANDROID_DEFAULT_NO_VISION": "1"
       }
     },
     "mcp-browser": {
       "command": "mcp-browser",
       "args": [
         "--headless"
-      ]
+      ],
+      "env": {
+        "MCP_PREFER_SNAPSHOT": "1",
+        "MCP_BROWSER_NO_AUTO_SCREENSHOT": "1"
+      }
     },
     "code-review-graph": {
       "command": "code-review-graph",

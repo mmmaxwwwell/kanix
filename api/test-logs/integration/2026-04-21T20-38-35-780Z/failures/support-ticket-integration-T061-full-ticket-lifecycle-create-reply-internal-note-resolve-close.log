@@ -1,0 +1,15 @@
+Test: support ticket integration (T061) > full ticket lifecycle: create → reply → internal note → resolve → close
+File: src/support-ticket.integration.test.ts
+Duration: 16ms
+ASSERTION FAILURE
+  Message:  Failed query: insert into "support_ticket_message" ("id", "ticket_id", "author_type", "customer_id", "admin_user_id", "body", "is_internal_note", "created_at") values (default, $1, $2, $3, $4, $5, $6, default) returning "id", "ticket_id", "author_type", "customer_id", "admin_user_id", "body", "is_internal_note", "created_at"
+params: ef5ab943-5ed2-4f0f-8f8b-aeb4103b7893,admin,,00000000-0000-0000-0000-000000000001,I'm sorry to hear that. We'll send a replacement right away.,false
+STACK TRACE
+Error: Failed query: insert into "support_ticket_message" ("id", "ticket_id", "author_type", "customer_id", "admin_user_id", "body", "is_internal_note", "created_at") values (default, $1, $2, $3, $4, $5, $6, default) returning "id", "ticket_id", "author_type", "customer_id", "admin_user_id", "body", "is_internal_note", "created_at"
+params: ef5ab943-5ed2-4f0f-8f8b-aeb4103b7893,admin,,00000000-0000-0000-0000-000000000001,I'm sorry to hear that. We'll send a replacement right away.,false
+    at PostgresJsPreparedQuery.queryWithCache (file:///home/max/git/kanix/api/node_modules/.pnpm/drizzle-orm@0.45.2_postgres@3.4.9/node_modules/src/pg-core/session.ts:73:11)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/drizzle-orm@0.45.2_postgres@3.4.9/node_modules/src/postgres-js/session.ts:58:17
+    at createTicketMessage (/home/max/git/kanix/api/src/db/queries/support-ticket.ts:366:17)
+    at /home/max/git/kanix/api/src/support-ticket.integration.test.ts:232:24
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20

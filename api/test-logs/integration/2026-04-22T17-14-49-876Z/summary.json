@@ -1,0 +1,91 @@
+{
+  "timestamp": "2026-04-22T17:14:49.876Z",
+  "duration_ms": 1642,
+  "type": "integration",
+  "pass": 13,
+  "fail": 0,
+  "skip": 0,
+  "total": 13,
+  "command": "vitest",
+  "failures": [],
+  "results": [
+    {
+      "name": "fulfillment → shipping status propagation (T060) > transitions fulfillment_status → fulfilled when all lines are shipped",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 50
+    },
+    {
+      "name": "fulfillment → shipping status propagation (T060) > does NOT transition fulfillment_status when some lines are missing",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 36
+    },
+    {
+      "name": "fulfillment → shipping status propagation (T060) > does NOT transition fulfillment_status when quantity is insufficient",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 29
+    },
+    {
+      "name": "fulfillment → shipping status propagation (T060) > considers multiple shipments when checking fulfillment coverage",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 57
+    },
+    {
+      "name": "fulfillment → shipping status propagation (T060) > ignores voided shipments when calculating fulfillment",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 18
+    },
+    {
+      "name": "fulfillment → shipping status propagation (T060) > transitions shipping_status → delivered when all shipments delivered",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 50
+    },
+    {
+      "name": "fulfillment → shipping status propagation (T060) > does NOT transition shipping_status when some shipments not delivered",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 41
+    },
+    {
+      "name": "fulfillment → shipping status propagation (T060) > ignores voided shipments for delivered check",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 39
+    },
+    {
+      "name": "fulfillment → shipping status propagation (T060) > auto-completes order when fulfilled + delivered + confirmed",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 33
+    },
+    {
+      "name": "fulfillment → shipping status propagation (T060) > does NOT auto-complete when fulfillment not done",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 5
+    },
+    {
+      "name": "fulfillment → shipping status propagation (T060) > does NOT auto-complete when shipping not delivered",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 5
+    },
+    {
+      "name": "fulfillment → shipping status propagation (T060) > complete flow: shipment delivered → fulfillment fulfilled → order completed",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 42
+    },
+    {
+      "name": "fulfillment → shipping status propagation (T060) > multi-shipment: order NOT completed until all shipments delivered",
+      "file": "src/fulfillment-propagation.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 69
+    }
+  ]
+}

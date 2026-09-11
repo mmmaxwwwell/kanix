@@ -1,0 +1,31 @@
+{
+  "timestamp": "2026-04-22T20:21:57.078Z",
+  "duration_ms": 321,
+  "type": "integration",
+  "pass": 3,
+  "fail": 0,
+  "skip": 0,
+  "total": 3,
+  "command": "/home/max/git/kanix/api/node_modules/vitest/vitest.mjs run src/test-reporter.test.ts",
+  "failures": [],
+  "results": [
+    {
+      "name": "SpecKitReporter > should be loadable as a module",
+      "file": "src/test-reporter.test.ts",
+      "status": "passed",
+      "duration_ms": 8
+    },
+    {
+      "name": "SpecKitReporter > should implement required Reporter methods",
+      "file": "src/test-reporter.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "SpecKitReporter > should produce the canonical summary.json schema on onFinished",
+      "file": "src/test-reporter.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    }
+  ]
+}

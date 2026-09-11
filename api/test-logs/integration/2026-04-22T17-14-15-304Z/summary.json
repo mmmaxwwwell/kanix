@@ -1,0 +1,55 @@
+{
+  "timestamp": "2026-04-22T17:14:15.304Z",
+  "duration_ms": 3146,
+  "type": "integration",
+  "pass": 7,
+  "fail": 0,
+  "skip": 0,
+  "total": 7,
+  "command": "vitest",
+  "failures": [],
+  "results": [
+    {
+      "name": "product variant + classification API (T039) > create product → add TPU variant → add PA11 variant → assign to class",
+      "file": "src/catalog/variant-class.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 125
+    },
+    {
+      "name": "product variant + classification API (T039) > variant status transitions: draft → active → inactive → archived",
+      "file": "src/catalog/variant-class.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 57
+    },
+    {
+      "name": "product variant + classification API (T039) > rejects invalid variant status transition (archived → active)",
+      "file": "src/catalog/variant-class.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 12
+    },
+    {
+      "name": "product variant + classification API (T039) > variant creation requires sku, title, price_minor",
+      "file": "src/catalog/variant-class.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 9
+    },
+    {
+      "name": "product variant + classification API (T039) > product class CRUD: create → get → update → delete",
+      "file": "src/catalog/variant-class.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 91
+    },
+    {
+      "name": "product variant + classification API (T039) > remove product from class",
+      "file": "src/catalog/variant-class.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 25
+    },
+    {
+      "name": "product variant + classification API (T039) > returns 404 for variant on non-existent product",
+      "file": "src/catalog/variant-class.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 10
+    }
+  ]
+}

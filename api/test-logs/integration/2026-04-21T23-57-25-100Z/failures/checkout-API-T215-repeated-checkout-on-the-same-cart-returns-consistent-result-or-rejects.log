@@ -1,0 +1,12 @@
+Test: checkout API (T215) > repeated checkout on the same cart returns consistent result or rejects
+File: src/checkout.integration.test.ts
+Duration: 38ms
+ASSERTION FAILURE
+  Message:  expected 500 to be 201 // Object.is equality
+  Expected: 201
+  Actual:   500
+STACK TRACE
+AssertionError: expected 500 to be 201 // Object.is equality
+    at /home/max/git/kanix/api/src/checkout.integration.test.ts:573:29
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20

@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-04-21T03:32:57.114Z",
+  "duration_ms": 2131,
+  "type": "integration",
+  "pass": 5,
+  "fail": 0,
+  "skip": 0,
+  "total": 5,
+  "command": "vitest",
+  "failures": [],
+  "results": [
+    {
+      "name": "email conflict handling (T054e, T205) > signup with an existing email returns GENERAL_ERROR with ERR_EMAIL_CONFLICT",
+      "file": "src/auth/email-conflict.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 21
+    },
+    {
+      "name": "email conflict handling (T054e, T205) > existing user's password and session are unaffected after conflict attempt",
+      "file": "src/auth/email-conflict.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 4
+    },
+    {
+      "name": "email conflict handling (T054e, T205) > case-insensitive conflict detection — mixed-case email rejected",
+      "file": "src/auth/email-conflict.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 5
+    },
+    {
+      "name": "email conflict handling (T054e, T205) > conflict response does not leak whether email exists via email/password or third-party (enumeration defense)",
+      "file": "src/auth/email-conflict.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 8
+    },
+    {
+      "name": "email conflict handling (T054e, T205) > email verification conflict — account B verifying email already claimed by account A",
+      "file": "src/auth/email-conflict.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 251
+    }
+  ]
+}

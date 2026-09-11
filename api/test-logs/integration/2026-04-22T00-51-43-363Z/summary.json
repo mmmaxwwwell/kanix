@@ -1,0 +1,196 @@
+{
+  "timestamp": "2026-04-22T00:51:43.363Z",
+  "duration_ms": 56805,
+  "type": "integration",
+  "pass": 8,
+  "fail": 11,
+  "skip": 0,
+  "total": 19,
+  "command": "vitest",
+  "failures": [
+    "Notification dispatch service (T252) > low-stock alert dispatches email to admin with email preference",
+    "Notification dispatch service (T252) > low-stock alert dispatches WebSocket message to admin with push preference",
+    "Notification dispatch service (T252) > admin with 'both' preference receives email AND WebSocket on low-stock alert",
+    "Notification dispatch service (T252) > low-stock alert broadcasts to all connected admins",
+    "Notification dispatch service (T252) > customer WebSocket does not receive inventory.low_stock events",
+    "Notification dispatch service (T252) > admin WebSocket receives domain events published on entity channels",
+    "Notification dispatch service (T252) > customer WebSocket receives events published to their channel",
+    "Notification dispatch service (T252) > customer does not receive events for a different customer",
+    "Notification dispatch service (T252) > reconnecting admin receives buffered messages via lastSequenceId",
+    "Notification dispatch service (T252) > email-only admin does not produce WebSocket messages for alerts",
+    "Notification dispatch service (T252) > dispatchAlert routes different event types correctly"
+  ],
+  "results": [
+    {
+      "name": "Notification dispatch service (T252) > GET /api/admin/settings/alerts returns current preference",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 25
+    },
+    {
+      "name": "Notification dispatch service (T252) > PUT /api/admin/settings/alerts updates preference and round-trips",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 23
+    },
+    {
+      "name": "Notification dispatch service (T252) > rejects invalid channel value with 400",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 4
+    },
+    {
+      "name": "Notification dispatch service (T252) > non-admin user cannot access alert preference GET",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 3
+    },
+    {
+      "name": "Notification dispatch service (T252) > non-admin user cannot access alert preference PUT",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 4
+    },
+    {
+      "name": "Notification dispatch service (T252) > unauthenticated request to alert preference returns 401",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    },
+    {
+      "name": "Notification dispatch service (T252) > low-stock alert dispatches email to admin with email preference",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 67,
+      "failure_log": "test-logs/integration/2026-04-22T00-51-43-363Z/failures/Notification-dispatch-service-T252-low-stock-alert-dispatches-email-to-admin-with-email-preference.log",
+      "error": {
+        "message": "expected 'test-nd-both-admin-1776819048602@kani…' to be 'test-nd-email-admin-1776819048602@kan…' // Object.is equality",
+        "expected": "test-nd-email-admin-1776819048602@kanix.dev",
+        "actual": "test-nd-both-admin-1776819048602@kanix.dev",
+        "stack": "AssertionError: expected 'test-nd-both-admin-1776819048602@kani…' to be 'test-nd-email-admin-1776819048602@kan…' // Object.is equality\n    at /home/max/git/kanix/api/src/notification-dispatch.integration.test.ts:494:26\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "Notification dispatch service (T252) > low-stock alert dispatches WebSocket message to admin with push preference",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 5228,
+      "failure_log": "test-logs/integration/2026-04-22T00-51-43-363Z/failures/Notification-dispatch-service-T252-low-stock-alert-dispatches-WebSocket-message-to-admin-with-push-preference.log",
+      "error": {
+        "message": "Timed out waiting for WS message",
+        "stack": "Error: Timed out waiting for WS message\n    at Timeout._onTimeout (/home/max/git/kanix/api/src/notification-dispatch.integration.test.ts:123:20)\n    at listOnTimeout (node:internal/timers:585:17)\n    at processTimers (node:internal/timers:521:7)"
+      }
+    },
+    {
+      "name": "Notification dispatch service (T252) > admin with 'both' preference receives email AND WebSocket on low-stock alert",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 5230,
+      "failure_log": "test-logs/integration/2026-04-22T00-51-43-363Z/failures/Notification-dispatch-service-T252-admin-with-both-preference-receives-email-AND-WebSocket-on-low-stock-alert.log",
+      "error": {
+        "message": "Timed out waiting for WS message",
+        "stack": "Error: Timed out waiting for WS message\n    at Timeout._onTimeout (/home/max/git/kanix/api/src/notification-dispatch.integration.test.ts:123:20)\n    at listOnTimeout (node:internal/timers:585:17)\n    at processTimers (node:internal/timers:521:7)"
+      }
+    },
+    {
+      "name": "Notification dispatch service (T252) > low-stock alert broadcasts to all connected admins",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 5463,
+      "failure_log": "test-logs/integration/2026-04-22T00-51-43-363Z/failures/Notification-dispatch-service-T252-low-stock-alert-broadcasts-to-all-connected-admins.log",
+      "error": {
+        "message": "Timed out waiting for WS message",
+        "stack": "Error: Timed out waiting for WS message\n    at Timeout._onTimeout (/home/max/git/kanix/api/src/notification-dispatch.integration.test.ts:123:20)\n    at listOnTimeout (node:internal/timers:585:17)\n    at processTimers (node:internal/timers:521:7)"
+      }
+    },
+    {
+      "name": "Notification dispatch service (T252) > customer WebSocket does not receive inventory.low_stock events",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 5246,
+      "failure_log": "test-logs/integration/2026-04-22T00-51-43-363Z/failures/Notification-dispatch-service-T252-customer-WebSocket-does-not-receive-inventory.low_stock-events.log",
+      "error": {
+        "message": "Timed out waiting for WS message",
+        "stack": "Error: Timed out waiting for WS message\n    at Timeout._onTimeout (/home/max/git/kanix/api/src/notification-dispatch.integration.test.ts:123:20)\n    at listOnTimeout (node:internal/timers:585:17)\n    at processTimers (node:internal/timers:521:7)"
+      }
+    },
+    {
+      "name": "Notification dispatch service (T252) > admin WebSocket receives domain events published on entity channels",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 5238,
+      "failure_log": "test-logs/integration/2026-04-22T00-51-43-363Z/failures/Notification-dispatch-service-T252-admin-WebSocket-receives-domain-events-published-on-entity-channels.log",
+      "error": {
+        "message": "Timed out waiting for WS message",
+        "stack": "Error: Timed out waiting for WS message\n    at Timeout._onTimeout (/home/max/git/kanix/api/src/notification-dispatch.integration.test.ts:123:20)\n    at listOnTimeout (node:internal/timers:585:17)\n    at processTimers (node:internal/timers:521:7)"
+      }
+    },
+    {
+      "name": "Notification dispatch service (T252) > customer WebSocket receives events published to their channel",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 5237,
+      "failure_log": "test-logs/integration/2026-04-22T00-51-43-363Z/failures/Notification-dispatch-service-T252-customer-WebSocket-receives-events-published-to-their-channel.log",
+      "error": {
+        "message": "Timed out waiting for WS message",
+        "stack": "Error: Timed out waiting for WS message\n    at Timeout._onTimeout (/home/max/git/kanix/api/src/notification-dispatch.integration.test.ts:123:20)\n    at listOnTimeout (node:internal/timers:585:17)\n    at processTimers (node:internal/timers:521:7)"
+      }
+    },
+    {
+      "name": "Notification dispatch service (T252) > customer does not receive events for a different customer",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 5221,
+      "failure_log": "test-logs/integration/2026-04-22T00-51-43-363Z/failures/Notification-dispatch-service-T252-customer-does-not-receive-events-for-a-different-customer.log",
+      "error": {
+        "message": "Timed out waiting for WS message",
+        "stack": "Error: Timed out waiting for WS message\n    at Timeout._onTimeout (/home/max/git/kanix/api/src/notification-dispatch.integration.test.ts:123:20)\n    at listOnTimeout (node:internal/timers:585:17)\n    at processTimers (node:internal/timers:521:7)"
+      }
+    },
+    {
+      "name": "Notification dispatch service (T252) > low-stock alert email body contains variant SKU and product title",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 83
+    },
+    {
+      "name": "Notification dispatch service (T252) > reconnecting admin receives buffered messages via lastSequenceId",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 5230,
+      "failure_log": "test-logs/integration/2026-04-22T00-51-43-363Z/failures/Notification-dispatch-service-T252-reconnecting-admin-receives-buffered-messages-via-lastSequenceId.log",
+      "error": {
+        "message": "Timed out waiting for WS message",
+        "stack": "Error: Timed out waiting for WS message\n    at Timeout._onTimeout (/home/max/git/kanix/api/src/notification-dispatch.integration.test.ts:123:20)\n    at listOnTimeout (node:internal/timers:585:17)\n    at processTimers (node:internal/timers:521:7)"
+      }
+    },
+    {
+      "name": "Notification dispatch service (T252) > admin with no preference row defaults to 'both' in getAllAdminAlertTargets",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 265
+    },
+    {
+      "name": "Notification dispatch service (T252) > email-only admin does not produce WebSocket messages for alerts",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 5218,
+      "failure_log": "test-logs/integration/2026-04-22T00-51-43-363Z/failures/Notification-dispatch-service-T252-email-only-admin-does-not-produce-WebSocket-messages-for-alerts.log",
+      "error": {
+        "message": "Timed out waiting for WS message",
+        "stack": "Error: Timed out waiting for WS message\n    at Timeout._onTimeout (/home/max/git/kanix/api/src/notification-dispatch.integration.test.ts:123:20)\n    at listOnTimeout (node:internal/timers:585:17)\n    at processTimers (node:internal/timers:521:7)"
+      }
+    },
+    {
+      "name": "Notification dispatch service (T252) > dispatchAlert routes different event types correctly",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 5227,
+      "failure_log": "test-logs/integration/2026-04-22T00-51-43-363Z/failures/Notification-dispatch-service-T252-dispatchAlert-routes-different-event-types-correctly.log",
+      "error": {
+        "message": "Timed out waiting for WS message",
+        "stack": "Error: Timed out waiting for WS message\n    at Timeout._onTimeout (/home/max/git/kanix/api/src/notification-dispatch.integration.test.ts:123:20)\n    at listOnTimeout (node:internal/timers:585:17)\n    at processTimers (node:internal/timers:521:7)"
+      }
+    }
+  ]
+}

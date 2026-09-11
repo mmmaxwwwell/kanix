@@ -1,0 +1,196 @@
+{
+  "timestamp": "2026-04-22T00:56:26.715Z",
+  "duration_ms": 6491,
+  "type": "integration",
+  "pass": 8,
+  "fail": 11,
+  "skip": 0,
+  "total": 19,
+  "command": "vitest",
+  "failures": [
+    "Notification dispatch service (T252) > low-stock alert dispatches email to admin with email preference",
+    "Notification dispatch service (T252) > low-stock alert dispatches WebSocket message to admin with push preference",
+    "Notification dispatch service (T252) > admin with 'both' preference receives email AND WebSocket on low-stock alert",
+    "Notification dispatch service (T252) > low-stock alert broadcasts to all connected admins",
+    "Notification dispatch service (T252) > customer WebSocket does not receive inventory.low_stock events",
+    "Notification dispatch service (T252) > admin WebSocket receives domain events published on entity channels",
+    "Notification dispatch service (T252) > customer WebSocket receives events published to their channel",
+    "Notification dispatch service (T252) > customer does not receive events for a different customer",
+    "Notification dispatch service (T252) > reconnecting admin receives buffered messages via lastSequenceId",
+    "Notification dispatch service (T252) > email-only admin does not produce WebSocket messages for alerts",
+    "Notification dispatch service (T252) > dispatchAlert routes different event types correctly"
+  ],
+  "results": [
+    {
+      "name": "Notification dispatch service (T252) > GET /api/admin/settings/alerts returns current preference",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 28
+    },
+    {
+      "name": "Notification dispatch service (T252) > PUT /api/admin/settings/alerts updates preference and round-trips",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 28
+    },
+    {
+      "name": "Notification dispatch service (T252) > rejects invalid channel value with 400",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 5
+    },
+    {
+      "name": "Notification dispatch service (T252) > non-admin user cannot access alert preference GET",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 5
+    },
+    {
+      "name": "Notification dispatch service (T252) > non-admin user cannot access alert preference PUT",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 4
+    },
+    {
+      "name": "Notification dispatch service (T252) > unauthenticated request to alert preference returns 401",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    },
+    {
+      "name": "Notification dispatch service (T252) > low-stock alert dispatches email to admin with email preference",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 68,
+      "failure_log": "test-logs/integration/2026-04-22T00-56-26-715Z/failures/Notification-dispatch-service-T252-low-stock-alert-dispatches-email-to-admin-with-email-preference.log",
+      "error": {
+        "message": "expected 'test-nd-both-admin-1776819382249@kani…' to be 'test-nd-email-admin-1776819382249@kan…' // Object.is equality",
+        "expected": "test-nd-email-admin-1776819382249@kanix.dev",
+        "actual": "test-nd-both-admin-1776819382249@kanix.dev",
+        "stack": "AssertionError: expected 'test-nd-both-admin-1776819382249@kani…' to be 'test-nd-email-admin-1776819382249@kan…' // Object.is equality\n    at /home/max/git/kanix/api/src/notification-dispatch.integration.test.ts:498:26\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "Notification dispatch service (T252) > low-stock alert dispatches WebSocket message to admin with push preference",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 228,
+      "failure_log": "test-logs/integration/2026-04-22T00-56-26-715Z/failures/Notification-dispatch-service-T252-low-stock-alert-dispatches-WebSocket-message-to-admin-with-push-preference.log",
+      "error": {
+        "message": "WS closed before message: code=4001 reason=Unauthorized: invalid token",
+        "stack": "Error: WS closed before message: code=4001 reason=Unauthorized: invalid token\n    at WebSocket.<anonymous> (/home/max/git/kanix/api/src/notification-dispatch.integration.test.ts:132:14)\n    at Object.onceWrapper (node:events:634:26)\n    at WebSocket.emit (node:events:519:28)\n    at WebSocket.emitClose (/home/max/git/kanix/api/node_modules/.pnpm/ws@8.20.0/node_modules/ws/lib/websocket.js:273:10)\n    at Socket.socketOnClose (/home/max/git/kanix/api/node_modules/.pnpm/ws@8.20.0/node_modules/ws/lib/websocket.js:1346:15)\n    at Socket.emit (node:events:519:28)\n    at TCP.<anonymous> (node:net:346:12)"
+      }
+    },
+    {
+      "name": "Notification dispatch service (T252) > admin with 'both' preference receives email AND WebSocket on low-stock alert",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 206,
+      "failure_log": "test-logs/integration/2026-04-22T00-56-26-715Z/failures/Notification-dispatch-service-T252-admin-with-both-preference-receives-email-AND-WebSocket-on-low-stock-alert.log",
+      "error": {
+        "message": "WS closed before message: code=4001 reason=Unauthorized: invalid token",
+        "stack": "Error: WS closed before message: code=4001 reason=Unauthorized: invalid token\n    at WebSocket.<anonymous> (/home/max/git/kanix/api/src/notification-dispatch.integration.test.ts:132:14)\n    at Object.onceWrapper (node:events:634:26)\n    at WebSocket.emit (node:events:519:28)\n    at WebSocket.emitClose (/home/max/git/kanix/api/node_modules/.pnpm/ws@8.20.0/node_modules/ws/lib/websocket.js:273:10)\n    at Socket.socketOnClose (/home/max/git/kanix/api/node_modules/.pnpm/ws@8.20.0/node_modules/ws/lib/websocket.js:1346:15)\n    at Socket.emit (node:events:519:28)\n    at TCP.<anonymous> (node:net:346:12)"
+      }
+    },
+    {
+      "name": "Notification dispatch service (T252) > low-stock alert broadcasts to all connected admins",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 426,
+      "failure_log": "test-logs/integration/2026-04-22T00-56-26-715Z/failures/Notification-dispatch-service-T252-low-stock-alert-broadcasts-to-all-connected-admins.log",
+      "error": {
+        "message": "WS closed before message: code=4001 reason=Unauthorized: invalid token",
+        "stack": "Error: WS closed before message: code=4001 reason=Unauthorized: invalid token\n    at WebSocket.<anonymous> (/home/max/git/kanix/api/src/notification-dispatch.integration.test.ts:132:14)\n    at Object.onceWrapper (node:events:634:26)\n    at WebSocket.emit (node:events:519:28)\n    at WebSocket.emitClose (/home/max/git/kanix/api/node_modules/.pnpm/ws@8.20.0/node_modules/ws/lib/websocket.js:273:10)\n    at Socket.socketOnClose (/home/max/git/kanix/api/node_modules/.pnpm/ws@8.20.0/node_modules/ws/lib/websocket.js:1346:15)\n    at Socket.emit (node:events:519:28)\n    at TCP.<anonymous> (node:net:346:12)"
+      }
+    },
+    {
+      "name": "Notification dispatch service (T252) > customer WebSocket does not receive inventory.low_stock events",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 207,
+      "failure_log": "test-logs/integration/2026-04-22T00-56-26-715Z/failures/Notification-dispatch-service-T252-customer-WebSocket-does-not-receive-inventory.low_stock-events.log",
+      "error": {
+        "message": "WS closed before message: code=4001 reason=Unauthorized: invalid token",
+        "stack": "Error: WS closed before message: code=4001 reason=Unauthorized: invalid token\n    at WebSocket.<anonymous> (/home/max/git/kanix/api/src/notification-dispatch.integration.test.ts:132:14)\n    at Object.onceWrapper (node:events:634:26)\n    at WebSocket.emit (node:events:519:28)\n    at WebSocket.emitClose (/home/max/git/kanix/api/node_modules/.pnpm/ws@8.20.0/node_modules/ws/lib/websocket.js:273:10)\n    at Socket.socketOnClose (/home/max/git/kanix/api/node_modules/.pnpm/ws@8.20.0/node_modules/ws/lib/websocket.js:1346:15)\n    at Socket.emit (node:events:519:28)\n    at TCP.<anonymous> (node:net:346:12)"
+      }
+    },
+    {
+      "name": "Notification dispatch service (T252) > admin WebSocket receives domain events published on entity channels",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 209,
+      "failure_log": "test-logs/integration/2026-04-22T00-56-26-715Z/failures/Notification-dispatch-service-T252-admin-WebSocket-receives-domain-events-published-on-entity-channels.log",
+      "error": {
+        "message": "WS closed before message: code=4001 reason=Unauthorized: invalid token",
+        "stack": "Error: WS closed before message: code=4001 reason=Unauthorized: invalid token\n    at WebSocket.<anonymous> (/home/max/git/kanix/api/src/notification-dispatch.integration.test.ts:132:14)\n    at Object.onceWrapper (node:events:634:26)\n    at WebSocket.emit (node:events:519:28)\n    at WebSocket.emitClose (/home/max/git/kanix/api/node_modules/.pnpm/ws@8.20.0/node_modules/ws/lib/websocket.js:273:10)\n    at Socket.socketOnClose (/home/max/git/kanix/api/node_modules/.pnpm/ws@8.20.0/node_modules/ws/lib/websocket.js:1346:15)\n    at Socket.emit (node:events:519:28)\n    at TCP.<anonymous> (node:net:346:12)"
+      }
+    },
+    {
+      "name": "Notification dispatch service (T252) > customer WebSocket receives events published to their channel",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 219,
+      "failure_log": "test-logs/integration/2026-04-22T00-56-26-715Z/failures/Notification-dispatch-service-T252-customer-WebSocket-receives-events-published-to-their-channel.log",
+      "error": {
+        "message": "WS closed before message: code=4001 reason=Unauthorized: invalid token",
+        "stack": "Error: WS closed before message: code=4001 reason=Unauthorized: invalid token\n    at WebSocket.<anonymous> (/home/max/git/kanix/api/src/notification-dispatch.integration.test.ts:132:14)\n    at Object.onceWrapper (node:events:634:26)\n    at WebSocket.emit (node:events:519:28)\n    at WebSocket.emitClose (/home/max/git/kanix/api/node_modules/.pnpm/ws@8.20.0/node_modules/ws/lib/websocket.js:273:10)\n    at Socket.socketOnClose (/home/max/git/kanix/api/node_modules/.pnpm/ws@8.20.0/node_modules/ws/lib/websocket.js:1346:15)\n    at Socket.emit (node:events:519:28)\n    at TCP.<anonymous> (node:net:346:12)"
+      }
+    },
+    {
+      "name": "Notification dispatch service (T252) > customer does not receive events for a different customer",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 199,
+      "failure_log": "test-logs/integration/2026-04-22T00-56-26-715Z/failures/Notification-dispatch-service-T252-customer-does-not-receive-events-for-a-different-customer.log",
+      "error": {
+        "message": "WS closed before message: code=4001 reason=Unauthorized: invalid token",
+        "stack": "Error: WS closed before message: code=4001 reason=Unauthorized: invalid token\n    at WebSocket.<anonymous> (/home/max/git/kanix/api/src/notification-dispatch.integration.test.ts:132:14)\n    at Object.onceWrapper (node:events:634:26)\n    at WebSocket.emit (node:events:519:28)\n    at WebSocket.emitClose (/home/max/git/kanix/api/node_modules/.pnpm/ws@8.20.0/node_modules/ws/lib/websocket.js:273:10)\n    at Socket.socketOnClose (/home/max/git/kanix/api/node_modules/.pnpm/ws@8.20.0/node_modules/ws/lib/websocket.js:1346:15)\n    at Socket.emit (node:events:519:28)\n    at TCP.<anonymous> (node:net:346:12)"
+      }
+    },
+    {
+      "name": "Notification dispatch service (T252) > low-stock alert email body contains variant SKU and product title",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 91
+    },
+    {
+      "name": "Notification dispatch service (T252) > reconnecting admin receives buffered messages via lastSequenceId",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 202,
+      "failure_log": "test-logs/integration/2026-04-22T00-56-26-715Z/failures/Notification-dispatch-service-T252-reconnecting-admin-receives-buffered-messages-via-lastSequenceId.log",
+      "error": {
+        "message": "WS closed before message: code=4001 reason=Unauthorized: invalid token",
+        "stack": "Error: WS closed before message: code=4001 reason=Unauthorized: invalid token\n    at WebSocket.<anonymous> (/home/max/git/kanix/api/src/notification-dispatch.integration.test.ts:132:14)\n    at Object.onceWrapper (node:events:634:26)\n    at WebSocket.emit (node:events:519:28)\n    at WebSocket.emitClose (/home/max/git/kanix/api/node_modules/.pnpm/ws@8.20.0/node_modules/ws/lib/websocket.js:273:10)\n    at Socket.socketOnClose (/home/max/git/kanix/api/node_modules/.pnpm/ws@8.20.0/node_modules/ws/lib/websocket.js:1346:15)\n    at Socket.emit (node:events:519:28)\n    at TCP.<anonymous> (node:net:346:12)"
+      }
+    },
+    {
+      "name": "Notification dispatch service (T252) > admin with no preference row defaults to 'both' in getAllAdminAlertTargets",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 204
+    },
+    {
+      "name": "Notification dispatch service (T252) > email-only admin does not produce WebSocket messages for alerts",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 202,
+      "failure_log": "test-logs/integration/2026-04-22T00-56-26-715Z/failures/Notification-dispatch-service-T252-email-only-admin-does-not-produce-WebSocket-messages-for-alerts.log",
+      "error": {
+        "message": "WS closed before message: code=4001 reason=Unauthorized: invalid token",
+        "stack": "Error: WS closed before message: code=4001 reason=Unauthorized: invalid token\n    at WebSocket.<anonymous> (/home/max/git/kanix/api/src/notification-dispatch.integration.test.ts:132:14)\n    at Object.onceWrapper (node:events:634:26)\n    at WebSocket.emit (node:events:519:28)\n    at WebSocket.emitClose (/home/max/git/kanix/api/node_modules/.pnpm/ws@8.20.0/node_modules/ws/lib/websocket.js:273:10)\n    at Socket.socketOnClose (/home/max/git/kanix/api/node_modules/.pnpm/ws@8.20.0/node_modules/ws/lib/websocket.js:1346:15)\n    at Socket.emit (node:events:519:28)\n    at TCP.<anonymous> (node:net:346:12)"
+      }
+    },
+    {
+      "name": "Notification dispatch service (T252) > dispatchAlert routes different event types correctly",
+      "file": "src/notification-dispatch.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 222,
+      "failure_log": "test-logs/integration/2026-04-22T00-56-26-715Z/failures/Notification-dispatch-service-T252-dispatchAlert-routes-different-event-types-correctly.log",
+      "error": {
+        "message": "WS closed before message: code=4001 reason=Unauthorized: invalid token",
+        "stack": "Error: WS closed before message: code=4001 reason=Unauthorized: invalid token\n    at WebSocket.<anonymous> (/home/max/git/kanix/api/src/notification-dispatch.integration.test.ts:132:14)\n    at Object.onceWrapper (node:events:634:26)\n    at WebSocket.emit (node:events:519:28)\n    at WebSocket.emitClose (/home/max/git/kanix/api/node_modules/.pnpm/ws@8.20.0/node_modules/ws/lib/websocket.js:273:10)\n    at Socket.socketOnClose (/home/max/git/kanix/api/node_modules/.pnpm/ws@8.20.0/node_modules/ws/lib/websocket.js:1346:15)\n    at Socket.emit (node:events:519:28)\n    at TCP.<anonymous> (node:net:346:12)"
+      }
+    }
+  ]
+}

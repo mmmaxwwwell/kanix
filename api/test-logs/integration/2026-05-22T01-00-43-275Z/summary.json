@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-05-22T01:00:43.275Z",
+  "duration_ms": 45107,
+  "type": "integration",
+  "pass": 0,
+  "fail": 0,
+  "skip": 0,
+  "total": 0,
+  "command": "vitest run --config vitest.integration.config.ts",
+  "failures": [],
+  "results": []
+}

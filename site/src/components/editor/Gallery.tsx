@@ -1,12 +1,15 @@
+import type { JSX } from 'preact';
 import { useSignal } from '@preact/signals';
 import type { ReadonlySignal } from '@preact/signals';
-import type { Belt, Module, Mount, Plate, BeltClip } from '../../lib/editor/types';
+import type { Belt, Module, Mount, Plate, BeltClip, Attachment as EditorAttachment, AttachmentPlacement } from '../../lib/editor/types';
 
 export interface GalleryProps {
   /** Plate registry (resolved server-side; node:fs cannot run in client bundles). */
   plates: Plate[];
   /** Belt-clip registry (resolved server-side; node:fs cannot run in client bundles). */
   beltClips: BeltClip[];
+  /** Attachment registry (holes populated at build time). */
+  attachments: EditorAttachment[];
   /** All belts (user + system merged). */
   allBelts: ReadonlySignal<Belt[]>;
   /** All modules (user + system merged). */
@@ -39,28 +42,45 @@ export interface GalleryProps {
   hasPresetOverride?: (slug: string) => boolean;
   /** Called when user clicks "Validate now" on an unvalidated module (FR-283). */
   onValidateModule?: (moduleId: string) => Promise<boolean>;
-  /** Currently active belt width (for compatibility filtering in New Module dialog). */
-  activeBeltWidth?: 38 | 52 | null;
+  /**
+   * Currently active belt height in mm (for compatibility filtering in the
+   * New Module dialog). Parametric — historically 38 | 52 only, but any
+   * positive value is possible now that Belt.width is a number.
+   */
+  activeBeltWidth?: number | null;
   /** Called when user clicks "Export". */
   onExport?: () => void;
   /** Called when user clicks "Import". */
   onImport?: () => void;
+  /**
+   * Which section(s) to show. `'belts'` and `'modules'` render only the
+   * matching column; omitting the prop renders both (legacy behaviour).
+   */
+  view?: 'belts' | 'modules';
 }
 
 type MountKind = 'plate' | 'belt-clip';
 type Grid = '3x2' | '4x2' | '3x3' | '4x3';
 
-/** Grids compatible with a given belt width per FR-150, FR-151. */
-function compatibleGrids(beltWidth: 38 | 52 | null | undefined): Grid[] {
+/**
+ * Grids compatible with a given belt height per FR-150, FR-151.
+ *
+ * Belt height is parametric, but bundled mounts only exist for 38 and 52. A
+ * custom-height belt returns no grids — the user has to design a mount at
+ * that height before the New Module dialog can offer one.
+ */
+function compatibleGrids(beltWidth: number | null | undefined): Grid[] {
   if (beltWidth === 38) return ['3x2', '4x2'];
   if (beltWidth === 52) return ['3x3', '4x3'];
-  return ['3x2', '4x2', '3x3', '4x3'];
+  if (beltWidth == null) return ['3x2', '4x2', '3x3', '4x3'];
+  return [];
 }
 
-/** Available thicknesses for a plate given belt width per FR-152. */
-function compatibleThicknesses(beltWidth: 38 | 52): Array<5.3 | 6.5 | 12> {
+/** Available thicknesses for a plate given belt height per FR-152. */
+function compatibleThicknesses(beltWidth: number): Array<5.3 | 6.5 | 12> {
   if (beltWidth === 38) return [5.3];
-  return [6.5, 12];
+  if (beltWidth === 52) return [6.5, 12];
+  return [];
 }
 
 /** Derive belt width from a grid per FR-150/FR-151. */
@@ -76,6 +96,7 @@ function generateId(): string {
 export default function Gallery({
   plates,
   beltClips,
+  attachments,
   allBelts,
   allModules,
   isSystemBelt,
@@ -95,6 +116,7 @@ export default function Gallery({
   activeBeltWidth,
   onExport,
   onImport,
+  view,
 }: GalleryProps) {
   /** Find the matching plate from the registry. */
   function findPlate(grid: Grid, thickness: number): Plate | undefined {
@@ -109,7 +131,17 @@ export default function Gallery({
 
   const showNewBeltDialog = useSignal(false);
   const showNewModuleDialog = useSignal(false);
-  const newBeltWidth = useSignal<38 | 52>(38);
+  /** Plate slug chosen in the New Module dialog. */
+  const newModulePlateSlug = useSignal<string>('plate-3x2-38x5.3');
+  /** Attachment slug (+ optional variantId) chosen for the initial placement. */
+  const newModuleAttachmentSlug = useSignal<string>('');
+  const newModuleAttachmentVariantId = useSignal<string | undefined>(undefined);
+  /** Custom module name; empty = auto-fill from the attachment. */
+  const newModuleName = useSignal<string>('');
+  /** Attachment picker search filter. */
+  const newModuleSearch = useSignal<string>('');
+  /** Belt height in mm for the New Belt dialog. Parametric; 38 and 52 are quick-picks. */
+  const newBeltWidth = useSignal<number>(38);
   const newModuleMountKind = useSignal<MountKind>('plate');
   const newModuleGrid = useSignal<Grid>('3x2');
   const newModuleThickness = useSignal<number>(5.3);
@@ -139,26 +171,58 @@ export default function Gallery({
     showNewBeltDialog.value = false;
   }
 
-  function handleNewModule() {
-    let mount: Mount;
-    if (newModuleMountKind.value === 'plate') {
-      const plate = findPlate(newModuleGrid.value, newModuleThickness.value);
-      if (!plate) return;
-      mount = plate;
-    } else {
-      const clip = findBeltClip(newModuleGrid.value);
-      if (!clip) return;
-      mount = clip;
-    }
+  /**
+   * Only two plates are supported by the module editor's plate picker at the
+   * moment — both 38mm belt. The New Module dialog reflects that constraint.
+   */
+  const supportedPlates = plates.filter(
+    (p) => p.beltWidth === 38 && (p.grid === '3x2' || p.grid === '4x2'),
+  );
 
+  /** Resolve the currently-selected attachment record (may be undefined). */
+  function currentAttachment(): EditorAttachment | undefined {
+    if (!newModuleAttachmentSlug.value) return undefined;
+    return attachments.find((a) => a.slug === newModuleAttachmentSlug.value);
+  }
+
+  function currentVariantLabel(): string | undefined {
+    const att = currentAttachment();
+    if (!att || !newModuleAttachmentVariantId.value) return undefined;
+    return att.variants?.find((v) => v.id === newModuleAttachmentVariantId.value)?.label;
+  }
+
+  /** Auto-fill the module name from attachment name if the user hasn't typed one. */
+  function autoName(): string {
+    const att = currentAttachment();
+    if (!att) return 'New Module';
+    const variantLabel = currentVariantLabel();
+    return variantLabel ? `${att.name} (${variantLabel})` : att.name;
+  }
+
+  function handleNewModule() {
+    const plate = plates.find((p) => p.slug === newModulePlateSlug.value);
+    if (!plate) return;
+    const att = currentAttachment();
+    if (!att) return;
+    const placement: AttachmentPlacement = {
+      attachmentSlug: att.slug,
+      variantId: newModuleAttachmentVariantId.value,
+      originCell: { row: 0, col: 0 },
+      rotation: 0,
+    };
     const module: Module = {
       id: generateId(),
-      name: 'New Module',
-      mount,
-      attachments: [],
+      name: newModuleName.value.trim() || autoName(),
+      mount: plate,
+      attachments: [placement],
     };
     onNewModule?.(module);
     showNewModuleDialog.value = false;
+    // Reset for next open.
+    newModuleAttachmentSlug.value = '';
+    newModuleAttachmentVariantId.value = undefined;
+    newModuleName.value = '';
+    newModuleSearch.value = '';
   }
 
   function handleDeleteBelt(slug: string) {
@@ -231,8 +295,12 @@ export default function Gallery({
     ? compatibleThicknesses(currentBeltWidth)
     : [];
 
+  const showBelts = view !== 'modules';
+  const showModules = view !== 'belts';
+
   return (
     <div class="gallery">
+      {showBelts && (
       <section class="gallery__belts">
         <h2>Belts</h2>
         <ul class="gallery__list" role="list">
@@ -249,6 +317,7 @@ export default function Gallery({
                   <span class="gallery__badge">Preset</span>
                 )}
                 <span class="gallery__card-meta">{belt.width}mm · {belt.slots.length} module{belt.slots.length !== 1 ? 's' : ''}</span>
+                <span class="gallery__card-hint">Open belt &rarr;</span>
               </button>
               {!isSystemBelt(belt.slug) && (
                 <button
@@ -287,11 +356,19 @@ export default function Gallery({
           New Belt
         </button>
       </section>
+      )}
 
+      {showModules && (
       <section class="gallery__modules">
         <h2>Modules</h2>
         <ul class="gallery__list" role="list">
-          {allModules.value.map((mod) => (
+          {allModules.value
+            .filter((m) => m.mount)
+            // Belt-generated modules (mod-<beltslug>-<idx>) exist so slots
+            // on preset belts resolve to a real Module; they aren't
+            // user-facing recipes and shouldn't appear in the gallery.
+            .filter((m) => !m.id.startsWith('mod-'))
+            .map((mod) => (
             <li key={mod.id} class="gallery__item">
               <button
                 type="button"
@@ -308,6 +385,7 @@ export default function Gallery({
                   <span class="gallery__badge gallery__badge--warning">Unvalidated</span>
                 )}
                 <span class="gallery__card-meta">{mod.mount ? `${mod.mount.kind === 'plate' ? 'Plate' : 'Belt Clip'} ${mod.mount.grid}` : 'No mount'}</span>
+                <span class="gallery__card-hint">Edit in 3D &rarr;</span>
               </button>
               {mod.validatedCollisions === false && onValidateModule && (
                 <button
@@ -347,6 +425,7 @@ export default function Gallery({
           New Module
         </button>
       </section>
+      )}
 
       <section class="gallery__io">
         <button
@@ -370,20 +449,64 @@ export default function Gallery({
           <div role="dialog" aria-label="New Belt" class="gallery__dialog">
             <h3>New Belt</h3>
             <div class="gallery__field">
-              <label htmlFor="new-belt-width">Belt width</label>
-              <select
-                id="new-belt-width"
-                value={String(newBeltWidth.value)}
-                onChange={(e) => {
-                  newBeltWidth.value = Number((e.target as HTMLSelectElement).value) as 38 | 52;
-                }}
+              <label id="new-belt-height-label">Belt height (mm)</label>
+              <div
+                class="gallery__chip-row"
+                role="radiogroup"
+                aria-labelledby="new-belt-height-label"
               >
-                <option value="38">38mm (1.5" duty)</option>
-                <option value="52">52mm (2" duty)</option>
-              </select>
+                {[
+                  { value: 38, label: '38mm (1.5" duty)' },
+                  { value: 52, label: '52mm (2" duty)' },
+                ].map((preset) => {
+                  const selected = newBeltWidth.value === preset.value;
+                  return (
+                    <button
+                      key={preset.value}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      class={`gallery__chip${selected ? ' gallery__chip--selected' : ''}`}
+                      onClick={() => { newBeltWidth.value = preset.value; }}
+                    >
+                      {preset.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <label
+                htmlFor="new-belt-width-custom"
+                class="gallery__field-sub"
+              >
+                Or custom
+              </label>
+              <input
+                id="new-belt-width-custom"
+                type="number"
+                min="1"
+                step="0.1"
+                value={String(newBeltWidth.value)}
+                aria-label="Custom belt height in millimeters"
+                onInput={(e) => {
+                  const n = Number((e.target as HTMLInputElement).value);
+                  if (Number.isFinite(n) && n > 0) newBeltWidth.value = n;
+                }}
+              />
+              {newBeltWidth.value !== 38 && newBeltWidth.value !== 52 && (
+                <p class="gallery__field-hint" role="note">
+                  Bundled mounts only exist for 38mm and 52mm. Custom-height belts
+                  will show no compatible modules until you author a matching mount.
+                </p>
+              )}
             </div>
             <div class="gallery__dialog-actions">
-              <button type="button" onClick={handleNewBelt}>Create</button>
+              <button
+                type="button"
+                onClick={handleNewBelt}
+                disabled={!(newBeltWidth.value > 0)}
+              >
+                Create
+              </button>
               <button type="button" onClick={() => { showNewBeltDialog.value = false; }}>Cancel</button>
             </div>
           </div>
@@ -392,49 +515,126 @@ export default function Gallery({
 
       {showNewModuleDialog.value && (
         <div class="gallery__dialog-backdrop" role="presentation">
-          <div role="dialog" aria-label="New Module" class="gallery__dialog">
+          <div role="dialog" aria-label="New Module" class="gallery__dialog gallery__dialog--wide">
             <h3>New Module</h3>
+            <p class="gallery__dialog-hint">
+              A module is a plate plus one or more attachments. Pick both to
+              get started — you can add more attachments in the module editor.
+            </p>
             <div class="gallery__field">
-              <label htmlFor="new-module-mount-kind">Mount type</label>
-              <select
-                id="new-module-mount-kind"
-                value={newModuleMountKind.value}
-                onChange={(e) => handleMountKindChange((e.target as HTMLSelectElement).value as MountKind)}
+              <label id="new-module-plate-label">Plate</label>
+              <div
+                class="gallery__chip-row"
+                role="radiogroup"
+                aria-labelledby="new-module-plate-label"
               >
-                <option value="plate">Plate</option>
-                <option value="belt-clip">Belt Clip</option>
-              </select>
-            </div>
-            <div class="gallery__field">
-              <label htmlFor="new-module-grid">Grid</label>
-              <select
-                id="new-module-grid"
-                value={newModuleGrid.value}
-                onChange={(e) => handleGridChange((e.target as HTMLSelectElement).value as Grid)}
-              >
-                {grids.map((g) => (
-                  <option key={g} value={g}>{g} ({beltWidthForGrid(g)}mm belt)</option>
-                ))}
-              </select>
-            </div>
-            {newModuleMountKind.value === 'plate' && thicknesses.length > 0 && (
-              <div class="gallery__field">
-                <label htmlFor="new-module-thickness">Thickness</label>
-                <select
-                  id="new-module-thickness"
-                  value={String(newModuleThickness.value)}
-                  onChange={(e) => {
-                    newModuleThickness.value = Number((e.target as HTMLSelectElement).value);
-                  }}
-                >
-                  {thicknesses.map((t) => (
-                    <option key={t} value={String(t)}>{t}mm</option>
-                  ))}
-                </select>
+                {supportedPlates.map((p) => {
+                  const selected = newModulePlateSlug.value === p.slug;
+                  return (
+                    <button
+                      key={p.slug}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      class={`gallery__chip${selected ? ' gallery__chip--selected' : ''}`}
+                      onClick={() => { newModulePlateSlug.value = p.slug; }}
+                    >
+                      {p.grid} · {p.beltWidth}mm × {p.thickness}mm
+                    </button>
+                  );
+                })}
               </div>
-            )}
+            </div>
+            <div class="gallery__field">
+              <label htmlFor="new-module-attachment-search">Initial attachment</label>
+              <input
+                id="new-module-attachment-search"
+                type="search"
+                placeholder="Search attachments…"
+                value={newModuleSearch.value}
+                onInput={(e) => { newModuleSearch.value = (e.target as HTMLInputElement).value; }}
+              />
+              <div class="gallery__attachment-grid" role="listbox" aria-label="Attachment options">
+                {(() => {
+                  const q = newModuleSearch.value.toLowerCase().trim();
+                  const filtered = attachments.filter((a) => {
+                    if (a.slug === 'kanix-plate') return false;
+                    if (a.noModel) return false;
+                    if (!q) return true;
+                    return a.name.toLowerCase().includes(q);
+                  });
+                  if (filtered.length === 0) {
+                    return (
+                      <p class="gallery__attachment-empty">
+                        No attachments match "{newModuleSearch.value}".
+                      </p>
+                    );
+                  }
+                  return filtered.flatMap((a) => {
+                    const items: JSX.Element[] = [];
+                    if (a.variants && a.variants.length > 0) {
+                      for (const v of a.variants) {
+                        const selected =
+                          newModuleAttachmentSlug.value === a.slug &&
+                          newModuleAttachmentVariantId.value === v.id;
+                        items.push(
+                          <button
+                            key={`${a.slug}/${v.id}`}
+                            type="button"
+                            role="option"
+                            aria-selected={selected}
+                            class={`gallery__attachment-card${selected ? ' gallery__attachment-card--selected' : ''}`}
+                            onClick={() => {
+                              newModuleAttachmentSlug.value = a.slug;
+                              newModuleAttachmentVariantId.value = v.id;
+                            }}
+                          >
+                            <span class="gallery__attachment-name">{a.name}</span>
+                            <span class="gallery__attachment-variant">{v.label}</span>
+                          </button>,
+                        );
+                      }
+                    } else {
+                      const selected = newModuleAttachmentSlug.value === a.slug;
+                      items.push(
+                        <button
+                          key={a.slug}
+                          type="button"
+                          role="option"
+                          aria-selected={selected}
+                          class={`gallery__attachment-card${selected ? ' gallery__attachment-card--selected' : ''}`}
+                          onClick={() => {
+                            newModuleAttachmentSlug.value = a.slug;
+                            newModuleAttachmentVariantId.value = undefined;
+                          }}
+                        >
+                          <span class="gallery__attachment-name">{a.name}</span>
+                        </button>,
+                      );
+                    }
+                    return items;
+                  });
+                })()}
+              </div>
+            </div>
+            <div class="gallery__field">
+              <label htmlFor="new-module-name">Module name</label>
+              <input
+                id="new-module-name"
+                type="text"
+                placeholder={autoName()}
+                value={newModuleName.value}
+                onInput={(e) => { newModuleName.value = (e.target as HTMLInputElement).value; }}
+              />
+            </div>
             <div class="gallery__dialog-actions">
-              <button type="button" onClick={handleNewModule}>Create</button>
+              <button
+                type="button"
+                onClick={handleNewModule}
+                disabled={!newModuleAttachmentSlug.value}
+              >
+                Create
+              </button>
               <button type="button" onClick={() => { showNewModuleDialog.value = false; }}>Cancel</button>
             </div>
           </div>

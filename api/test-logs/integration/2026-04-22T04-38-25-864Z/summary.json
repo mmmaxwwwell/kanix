@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-04-22T04:38:25.864Z",
+  "duration_ms": 1863,
+  "type": "integration",
+  "pass": 2,
+  "fail": 0,
+  "skip": 0,
+  "total": 2,
+  "command": "vitest",
+  "failures": [],
+  "results": [
+    {
+      "name": "Reservation expiry race — flagged for review (FR-E008) > should flag order for review when reservations expired and stock unavailable",
+      "file": "src/reservation-expiry-race.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 21
+    },
+    {
+      "name": "Reservation expiry race — re-reserved (FR-E008) > should re-reserve and confirm order when stock is available",
+      "file": "src/reservation-expiry-race.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 37
+    }
+  ]
+}

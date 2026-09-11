@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-04-22T01:25:54.433Z",
+  "duration_ms": 0,
+  "type": "integration",
+  "pass": 0,
+  "fail": 0,
+  "skip": 0,
+  "total": 0,
+  "command": "vitest run -- --reporter=verbose src/domain-events.integration.test.ts",
+  "failures": [],
+  "results": []
+}

@@ -390,6 +390,14 @@
           exit 1
         '';
 
+        # One-command demo launcher. Thin wrapper around the checked-in
+        # scripts/demo.sh so the script stays the single source of truth
+        # (no escaping the whole thing into a Nix string). Exposed both as
+        # a package and as `nix run .#demo`.
+        demo = pkgs.writeShellScriptBin "demo" ''
+          exec bash "$PWD/scripts/demo.sh" "$@"
+        '';
+
         # Token-efficiency defaults (see parallel_runner.PlatformRuntime._default_mcp_env).
         # Servers that don't recognize these flags ignore them; when they do recognize
         # them, screenshots are no longer auto-attached to every tool response and
@@ -427,7 +435,13 @@
       {
         packages = {
           inherit mcp-android mcp-browser mcp-android-config mcp-browser-config
-                  start-emulator emulator-wrapper;
+                  start-emulator emulator-wrapper demo;
+        };
+
+        # `nix run .#demo -- admin --ui-only` etc.
+        apps.demo = {
+          type = "app";
+          program = "${demo}/bin/demo";
         };
 
         devShells.default = pkgs.mkShell {

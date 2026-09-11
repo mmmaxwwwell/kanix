@@ -1,0 +1,14 @@
+{
+  "name": "kanix-box",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kanix laser box-net + label engraving generator",
+  "scripts": {
+    "generate": "node generate.js",
+    "watch": "watchexec -w generate.js -w presets.js -w templates -- node generate.js",
+    "preview": "node preview.js"
+  },
+  "dependencies": {
+    "livereload": "^0.9.3"
+  }
+}

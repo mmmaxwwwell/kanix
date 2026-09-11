@@ -1,0 +1,7 @@
+Test: evidence auto-collection (T065) > should generate evidence bundle for a dispute with complete evidence
+File: src/evidence-auto-collection.integration.test.ts
+Duration: 2ms
+ASSERTION FAILURE
+  Message:  Evidence incomplete — missing types: policy_acceptance
+STACK TRACE
+(no stack)

@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-04-21T21:08:55.029Z",
+  "duration_ms": 0,
+  "type": "integration",
+  "pass": 0,
+  "fail": 0,
+  "skip": 0,
+  "total": 0,
+  "command": "vitest run -- --reporter=verbose --testPathPattern=shipment.integration",
+  "failures": [],
+  "results": []
+}

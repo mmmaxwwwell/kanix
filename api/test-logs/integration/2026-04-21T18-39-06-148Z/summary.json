@@ -1,0 +1,61 @@
+{
+  "timestamp": "2026-04-21T18:39:06.148Z",
+  "duration_ms": 3257,
+  "type": "integration",
+  "pass": 8,
+  "fail": 0,
+  "skip": 0,
+  "total": 8,
+  "command": "vitest",
+  "failures": [],
+  "results": [
+    {
+      "name": "order cancellation API (T053) > should cancel an unpaid order, release reservations, and restore inventory balance",
+      "file": "src/order-cancel.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 43
+    },
+    {
+      "name": "order cancellation API (T053) > should cancel a paid order with full refund via Stripe",
+      "file": "src/order-cancel.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 26
+    },
+    {
+      "name": "order cancellation API (T053) > should write an audit log entry on successful cancellation",
+      "file": "src/order-cancel.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    },
+    {
+      "name": "order cancellation API (T053) > should reject cancellation of shipped order with 400 ERR_ORDER_ALREADY_SHIPPED",
+      "file": "src/order-cancel.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 8
+    },
+    {
+      "name": "order cancellation API (T053) > should reject cancellation of already-canceled order with ERR_INVALID_TRANSITION",
+      "file": "src/order-cancel.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 5
+    },
+    {
+      "name": "order cancellation API (T053) > should return 404 for non-existent order",
+      "file": "src/order-cancel.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 4
+    },
+    {
+      "name": "order cancellation API (T053) > should require reason field in request body",
+      "file": "src/order-cancel.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    },
+    {
+      "name": "order cancellation API (T053) > should require admin authentication to cancel",
+      "file": "src/order-cancel.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    }
+  ]
+}

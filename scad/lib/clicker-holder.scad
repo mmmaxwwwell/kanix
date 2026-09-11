@@ -84,7 +84,7 @@ module clicker_holder(
 
     // U-arc cutout geometry (shared with bumps so they stay co-centered).
     arc_or       = 23 / 2;
-    arc_kerf     = 0.2;
+    arc_kerf     = 1.0;
     arc_ir       = arc_or - arc_kerf;
     arc_bottom_y = pocket_bottom + wall_bottom + 3.5 + arc_y_offset;
     arc_center_y = arc_bottom_y + arc_or;
@@ -191,12 +191,15 @@ module clicker_holder(
                 cube([bump_d * 2, bump_d * 2, bump_h]);
         }
 
-        // Sacrificial 0.2mm radial rods spanning the arc cutout, sitting
-        // flush against the front wall's front and back faces. The user
-        // clips them out after printing — they hold the bridge while FDM
-        // lays the layers above the arc cutout. Rods extend slightly past
-        // the outer edge of the cut so each end lands in solid material.
-        rod_d        = 0.2;
+        // Sacrificial radial rods spanning the arc cutout, sitting flush
+        // against the front wall's front and back faces. The user clips
+        // them out after printing — they hold the bridge while FDM lays
+        // the layers above the arc cutout. Rods extend slightly past the
+        // outer edge of the cut so each end lands in solid material.
+        // Sized for 0.4mm nozzle @ 0.28mm layer height: 0.6mm gives ~1.5
+        // extrusion widths and ~2 layers, so the slicer actually renders
+        // them instead of optimizing them out.
+        rod_d        = 0.6;
         rod_overhang = 0.5;
         rod_len      = arc_or + rod_overhang;
         // Rod sits flush against the wall face, extending into the wall.

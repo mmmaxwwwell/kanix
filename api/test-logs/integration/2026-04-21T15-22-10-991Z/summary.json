@@ -1,0 +1,79 @@
+{
+  "timestamp": "2026-04-21T15:22:10.991Z",
+  "duration_ms": 2769,
+  "type": "integration",
+  "pass": 11,
+  "fail": 0,
+  "skip": 0,
+  "total": 11,
+  "command": "/home/max/git/kanix/api/node_modules/vitest/vitest.mjs run src/admin-customers.integration.test.ts --pool=forks --poolOptions.forks.singleFork=true",
+  "failures": [],
+  "results": [
+    {
+      "name": "admin customer detail APIs (T071b) > lists customers",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 26
+    },
+    {
+      "name": "admin customer detail APIs (T071b) > searches customers by name",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 11
+    },
+    {
+      "name": "admin customer detail APIs (T071b) > searches customers by email",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 10
+    },
+    {
+      "name": "admin customer detail APIs (T071b) > filters customers by status",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 12
+    },
+    {
+      "name": "admin customer detail APIs (T071b) > requires authentication for customer list",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 3
+    },
+    {
+      "name": "admin customer detail APIs (T071b) > returns customer detail with stats",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 10
+    },
+    {
+      "name": "admin customer detail APIs (T071b) > returns 404 for non-existent customer",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 10
+    },
+    {
+      "name": "admin customer detail APIs (T071b) > returns customer orders",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 10
+    },
+    {
+      "name": "admin customer detail APIs (T071b) > returns 404 for orders of non-existent customer",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 7
+    },
+    {
+      "name": "admin customer detail APIs (T071b) > returns customer tickets",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 12
+    },
+    {
+      "name": "admin customer detail APIs (T071b) > returns 404 for tickets of non-existent customer",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 7
+    }
+  ]
+}

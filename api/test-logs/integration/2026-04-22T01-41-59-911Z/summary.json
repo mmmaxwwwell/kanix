@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-04-22T01:41:59.911Z",
+  "duration_ms": 2661,
+  "type": "integration",
+  "pass": 6,
+  "fail": 0,
+  "skip": 0,
+  "total": 6,
+  "command": "vitest",
+  "failures": [],
+  "results": [
+    {
+      "name": "guest checkout flow (T260, mirrors T096/SC-001) > step 1: public catalog returns the seeded product with variants",
+      "file": "src/flows/guest-checkout.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 145
+    },
+    {
+      "name": "guest checkout flow (T260, mirrors T096/SC-001) > step 2: create guest cart and add items (2×A + 1×B)",
+      "file": "src/flows/guest-checkout.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 54
+    },
+    {
+      "name": "guest checkout flow (T260, mirrors T096/SC-001) > step 3: checkout produces order with correct totals and client_secret",
+      "file": "src/flows/guest-checkout.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 115
+    },
+    {
+      "name": "guest checkout flow (T260, mirrors T096/SC-001) > step 4: DB has order in pending_payment with frozen snapshots",
+      "file": "src/flows/guest-checkout.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 9
+    },
+    {
+      "name": "guest checkout flow (T260, mirrors T096/SC-001) > step 5: Stripe webhook confirms payment → order status=confirmed, paymentStatus=paid",
+      "file": "src/flows/guest-checkout.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 76
+    },
+    {
+      "name": "guest checkout flow (T260, mirrors T096/SC-001) > step 6: price, tax, and shipping snapshots remain frozen after payment",
+      "file": "src/flows/guest-checkout.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 5
+    }
+  ]
+}

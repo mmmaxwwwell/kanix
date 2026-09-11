@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { margin: 0; }
+
+  /* Engraving area for a standard carabiner spine. Long and narrow.
+     Tunable from generate.js by editing the CARABINER block; this CSS is
+     authored at the same physical size so the PDF prints 1:1. */
+  html, body {
+    width: 2in;
+    height: 0.6in;
+    overflow: hidden;
+    background: #fff;            /* white = un-burned material */
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.07in;
+    padding: 0.05in 0.09in;
+  }
+
+  /* Pure-black artwork. The laser burns the black; white is left alone. */
+  .icon {
+    height: 0.4in;
+    width: auto;
+    /* logo1.svg is black artwork with anti-aliased edges; force the visible
+       pixels hard-black so the engrave is crisp. */
+    filter: brightness(0) saturate(100%);
+  }
+  .wordmark {
+    /* Matches the website header: Tailwind default sans (system-ui) at
+       font-extrabold (800) with tight tracking. */
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-weight: 800;
+    font-size: 22pt;
+    letter-spacing: -0.02em;
+    color: #000;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .wordmark sup {
+    font-size: 0.42em;
+    vertical-align: super;
+    font-weight: 700;
+  }
+  /* generate.js loads this template with ?notm to drop the trademark mark. */
+  body.notm .wordmark sup { display: none; }
+</style>
+</head>
+<body>
+  <img class="icon" src="../assets/logo-black.png" alt="">
+  <span class="wordmark">KANIX<sup>&trade;</sup></span>
+  <script>
+    if (location.search.includes("notm")) document.body.classList.add("notm");
+  </script>
+</body>
+</html>

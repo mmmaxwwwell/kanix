@@ -1,0 +1,12 @@
+Test: admin inventory balance + adjustment API (T040) > should filter balances by location_id
+File: src/admin-inventory.integration.test.ts
+Duration: 74ms
+ASSERTION FAILURE
+  Message:  expected undefined to be '61a1de23-d1f6-4f32-acea-b7a2e852fe30' // Object.is equality
+  Expected: 61a1de23-d1f6-4f32-acea-b7a2e852fe30
+  Actual:   undefined
+STACK TRACE
+AssertionError: expected undefined to be '61a1de23-d1f6-4f32-acea-b7a2e852fe30' // Object.is equality
+    at /home/max/git/kanix/api/src/admin-inventory.integration.test.ts:259:42
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20

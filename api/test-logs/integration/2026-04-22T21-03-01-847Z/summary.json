@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-04-22T21:03:01.847Z",
+  "duration_ms": 1,
+  "type": "integration",
+  "pass": 1,
+  "fail": 0,
+  "skip": 0,
+  "total": 1,
+  "command": "/home/max/git/kanix/api/node_modules/.pnpm/tinypool@1.1.1/node_modules/tinypool/dist/entry/process.js",
+  "failures": [],
+  "results": [
+    {
+      "name": "synthetic",
+      "file": "../../../../../tmp/synthetic.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    }
+  ]
+}

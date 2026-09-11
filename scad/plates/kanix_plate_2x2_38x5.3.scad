@@ -7,4 +7,4 @@
 include <../lib/presets.scad>
 use <../lib/kanix-plate.scad>
 
-kanix_plate_from_presets(kanix_grid_2x2, kanix_belt_38x5_3);
+kanix_plate_from_presets(kanix_grid_2x2, kanix_belt_38x5_3, middle_clip_male_shrink = 0.2);

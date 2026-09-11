@@ -1,0 +1,186 @@
+{
+  "timestamp": "2026-04-21T23:28:55.447Z",
+  "duration_ms": 1928,
+  "type": "integration",
+  "pass": 3,
+  "fail": 11,
+  "skip": 0,
+  "total": 14,
+  "command": "vitest",
+  "failures": [
+    "evidence bundle submission (T066) > POST /api/admin/disputes/:id/generate-bundle succeeds with complete evidence",
+    "evidence bundle submission (T066) > POST /api/admin/disputes/:id/generate-bundle returns 422 when evidence is incomplete",
+    "evidence bundle submission (T066) > POST /api/admin/disputes/:id/generate-bundle returns 404 for non-existent dispute",
+    "evidence bundle submission (T066) > POST /api/admin/disputes/:id/submit-bundle succeeds when bundle is generated",
+    "evidence bundle submission (T066) > POST /api/admin/disputes/:id/submit-bundle returns 422 when no bundle exists",
+    "evidence bundle submission (T066) > POST /api/admin/disputes/:id/submit-bundle returns 404 for non-existent dispute",
+    "evidence bundle submission (T066) > POST /api/admin/disputes/:id/submit-bundle captures Stripe rejection with specific error",
+    "evidence bundle submission (T066) > resubmit after correction succeeds on a previously rejected bundle",
+    "evidence bundle submission (T066) > POST /api/admin/disputes/:id/evidence is blocked (409) after bundle submission",
+    "evidence bundle submission (T066) > unauthenticated request to generate-bundle returns 401",
+    "evidence bundle submission (T066) > unauthenticated request to submit-bundle returns 401"
+  ],
+  "results": [
+    {
+      "name": "evidence bundle submission (T066) > GET /api/admin/disputes/:id/readiness returns complete readiness for order with all 5 evidence types",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 17
+    },
+    {
+      "name": "evidence bundle submission (T066) > GET /api/admin/disputes/:id/readiness returns incomplete readiness with missing types",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 5
+    },
+    {
+      "name": "evidence bundle submission (T066) > GET /api/admin/disputes/:id/readiness returns 404 for non-existent dispute",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 3
+    },
+    {
+      "name": "evidence bundle submission (T066) > POST /api/admin/disputes/:id/generate-bundle succeeds with complete evidence",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 9,
+      "failure_log": "test-logs/integration/2026-04-21T23-28-55-447Z/failures/evidence-bundle-submission-T066-POST-api-admin-disputes-id-generate-bundle-succeeds-with-complete-evidence.log",
+      "error": {
+        "message": "expected 500 to be 200 // Object.is equality",
+        "expected": "200",
+        "actual": "500",
+        "stack": "AssertionError: expected 500 to be 200 // Object.is equality\n    at /home/max/git/kanix/api/src/evidence-bundle.integration.test.ts:493:24\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "evidence bundle submission (T066) > POST /api/admin/disputes/:id/generate-bundle returns 422 when evidence is incomplete",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 2,
+      "failure_log": "test-logs/integration/2026-04-21T23-28-55-447Z/failures/evidence-bundle-submission-T066-POST-api-admin-disputes-id-generate-bundle-returns-422-when-evidence-is-incomplete.log",
+      "error": {
+        "message": "expected 500 to be 422 // Object.is equality",
+        "expected": "422",
+        "actual": "500",
+        "stack": "AssertionError: expected 500 to be 422 // Object.is equality\n    at /home/max/git/kanix/api/src/evidence-bundle.integration.test.ts:533:24\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "evidence bundle submission (T066) > POST /api/admin/disputes/:id/generate-bundle returns 404 for non-existent dispute",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 2,
+      "failure_log": "test-logs/integration/2026-04-21T23-28-55-447Z/failures/evidence-bundle-submission-T066-POST-api-admin-disputes-id-generate-bundle-returns-404-for-non-existent-dispute.log",
+      "error": {
+        "message": "expected 500 to be 404 // Object.is equality",
+        "expected": "404",
+        "actual": "500",
+        "stack": "AssertionError: expected 500 to be 404 // Object.is equality\n    at /home/max/git/kanix/api/src/evidence-bundle.integration.test.ts:561:24\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "evidence bundle submission (T066) > POST /api/admin/disputes/:id/submit-bundle succeeds when bundle is generated",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 2,
+      "failure_log": "test-logs/integration/2026-04-21T23-28-55-447Z/failures/evidence-bundle-submission-T066-POST-api-admin-disputes-id-submit-bundle-succeeds-when-bundle-is-generated.log",
+      "error": {
+        "message": "expected 500 to be 200 // Object.is equality",
+        "expected": "200",
+        "actual": "500",
+        "stack": "AssertionError: expected 500 to be 200 // Object.is equality\n    at /home/max/git/kanix/api/src/evidence-bundle.integration.test.ts:576:24\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "evidence bundle submission (T066) > POST /api/admin/disputes/:id/submit-bundle returns 422 when no bundle exists",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 2,
+      "failure_log": "test-logs/integration/2026-04-21T23-28-55-447Z/failures/evidence-bundle-submission-T066-POST-api-admin-disputes-id-submit-bundle-returns-422-when-no-bundle-exists.log",
+      "error": {
+        "message": "expected 500 to be 422 // Object.is equality",
+        "expected": "422",
+        "actual": "500",
+        "stack": "AssertionError: expected 500 to be 422 // Object.is equality\n    at /home/max/git/kanix/api/src/evidence-bundle.integration.test.ts:611:24\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "evidence bundle submission (T066) > POST /api/admin/disputes/:id/submit-bundle returns 404 for non-existent dispute",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 2,
+      "failure_log": "test-logs/integration/2026-04-21T23-28-55-447Z/failures/evidence-bundle-submission-T066-POST-api-admin-disputes-id-submit-bundle-returns-404-for-non-existent-dispute.log",
+      "error": {
+        "message": "expected 500 to be 404 // Object.is equality",
+        "expected": "404",
+        "actual": "500",
+        "stack": "AssertionError: expected 500 to be 404 // Object.is equality\n    at /home/max/git/kanix/api/src/evidence-bundle.integration.test.ts:623:24\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "evidence bundle submission (T066) > POST /api/admin/disputes/:id/submit-bundle captures Stripe rejection with specific error",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 5,
+      "failure_log": "test-logs/integration/2026-04-21T23-28-55-447Z/failures/evidence-bundle-submission-T066-POST-api-admin-disputes-id-submit-bundle-captures-Stripe-rejection-with-specific-error.log",
+      "error": {
+        "message": "expected 500 to be 200 // Object.is equality",
+        "expected": "200",
+        "actual": "500",
+        "stack": "AssertionError: expected 500 to be 200 // Object.is equality\n    at /home/max/git/kanix/api/src/evidence-bundle.integration.test.ts:650:27\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "evidence bundle submission (T066) > resubmit after correction succeeds on a previously rejected bundle",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 2,
+      "failure_log": "test-logs/integration/2026-04-21T23-28-55-447Z/failures/evidence-bundle-submission-T066-resubmit-after-correction-succeeds-on-a-previously-rejected-bundle.log",
+      "error": {
+        "message": "expected 500 to be 200 // Object.is equality",
+        "expected": "200",
+        "actual": "500",
+        "stack": "AssertionError: expected 500 to be 200 // Object.is equality\n    at /home/max/git/kanix/api/src/evidence-bundle.integration.test.ts:688:24\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "evidence bundle submission (T066) > POST /api/admin/disputes/:id/evidence is blocked (409) after bundle submission",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 11,
+      "failure_log": "test-logs/integration/2026-04-21T23-28-55-447Z/failures/evidence-bundle-submission-T066-POST-api-admin-disputes-id-evidence-is-blocked-409-after-bundle-submission.log",
+      "error": {
+        "message": "expected 201 to be 409 // Object.is equality",
+        "expected": "409",
+        "actual": "201",
+        "stack": "AssertionError: expected 201 to be 409 // Object.is equality\n    at /home/max/git/kanix/api/src/evidence-bundle.integration.test.ts:721:24\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "evidence bundle submission (T066) > unauthenticated request to generate-bundle returns 401",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 4,
+      "failure_log": "test-logs/integration/2026-04-21T23-28-55-447Z/failures/evidence-bundle-submission-T066-unauthenticated-request-to-generate-bundle-returns-401.log",
+      "error": {
+        "message": "expected 500 to be 401 // Object.is equality",
+        "expected": "401",
+        "actual": "500",
+        "stack": "AssertionError: expected 500 to be 401 // Object.is equality\n    at /home/max/git/kanix/api/src/evidence-bundle.integration.test.ts:736:24\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "evidence bundle submission (T066) > unauthenticated request to submit-bundle returns 401",
+      "file": "src/evidence-bundle.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 2,
+      "failure_log": "test-logs/integration/2026-04-21T23-28-55-447Z/failures/evidence-bundle-submission-T066-unauthenticated-request-to-submit-bundle-returns-401.log",
+      "error": {
+        "message": "expected 500 to be 401 // Object.is equality",
+        "expected": "401",
+        "actual": "500",
+        "stack": "AssertionError: expected 500 to be 401 // Object.is equality\n    at /home/max/git/kanix/api/src/evidence-bundle.integration.test.ts:744:24\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    }
+  ]
+}

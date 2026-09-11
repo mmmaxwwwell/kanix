@@ -1,0 +1,16 @@
+{
+  "name": "kanix-cost-analysis",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kanix material-cost generator — consumes the public parts catalog + an optional private costs package, emits per-product cost analyses.",
+  "type": "module",
+  "scripts": {
+    "generate": "node generate.js"
+  },
+  "dependencies": {
+    "kanix-parts-catalog": "file:../parts-catalog"
+  },
+  "optionalDependencies": {
+    "kanix-parts-costs-private": "git+ssh://git@github.com/mmmaxwwwell/kanix-parts-costs-private.git"
+  }
+}

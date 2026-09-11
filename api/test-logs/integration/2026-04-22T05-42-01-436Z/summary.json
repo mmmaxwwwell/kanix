@@ -1,0 +1,151 @@
+{
+  "timestamp": "2026-04-22T05:42:01.436Z",
+  "duration_ms": 2772,
+  "type": "integration",
+  "pass": 23,
+  "fail": 0,
+  "skip": 0,
+  "total": 23,
+  "command": "vitest",
+  "failures": [],
+  "results": [
+    {
+      "name": "admin customer APIs (T224) > lists customers with concrete field assertions",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 24
+    },
+    {
+      "name": "admin customer APIs (T224) > searches customers by name",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 13
+    },
+    {
+      "name": "admin customer APIs (T224) > searches customers by email",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 10
+    },
+    {
+      "name": "admin customer APIs (T224) > searches customers by order number",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 15
+    },
+    {
+      "name": "admin customer APIs (T224) > filters customers by status",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 11
+    },
+    {
+      "name": "admin customer APIs (T224) > requires authentication for customer list",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    },
+    {
+      "name": "admin customer APIs (T224) > returns customer detail with stats for super_admin (full PII)",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 7
+    },
+    {
+      "name": "admin customer APIs (T224) > returns 404 for non-existent customer",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 6
+    },
+    {
+      "name": "admin customer APIs (T224) > redacts PII for operator (support role) on customer detail",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 6
+    },
+    {
+      "name": "admin customer APIs (T224) > redacts PII for operator on customer list",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 10
+    },
+    {
+      "name": "admin customer APIs (T224) > returns customer orders with concrete field assertions",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 6
+    },
+    {
+      "name": "admin customer APIs (T224) > returns 404 for orders of non-existent customer",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 8
+    },
+    {
+      "name": "admin customer APIs (T224) > returns customer tickets with concrete field assertions",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 9
+    },
+    {
+      "name": "admin customer APIs (T224) > returns 404 for tickets of non-existent customer",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 5
+    },
+    {
+      "name": "admin customer APIs (T224) > returns customer addresses with concrete field assertions",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 8
+    },
+    {
+      "name": "admin customer APIs (T224) > returns 404 for addresses of non-existent customer",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 7
+    },
+    {
+      "name": "admin customer APIs (T224) > returns customer audit trail with auth events",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 8
+    },
+    {
+      "name": "admin customer APIs (T224) > returns 404 for audit trail of non-existent customer",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 4
+    },
+    {
+      "name": "admin customer APIs (T224) > bans a customer (super_admin)",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 16
+    },
+    {
+      "name": "admin customer APIs (T224) > unbans a customer (super_admin)",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 22
+    },
+    {
+      "name": "admin customer APIs (T224) > returns 404 when banning non-existent customer",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 7
+    },
+    {
+      "name": "admin customer APIs (T224) > rejects ban from operator (missing CUSTOMERS_MANAGE)",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 7
+    },
+    {
+      "name": "admin customer APIs (T224) > rejects unban from operator (missing CUSTOMERS_MANAGE)",
+      "file": "src/admin-customers.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 6
+    }
+  ]
+}

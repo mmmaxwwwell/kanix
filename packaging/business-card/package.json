@@ -1,0 +1,14 @@
+{
+  "name": "kanix-business-card",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kanix business card generator",
+  "scripts": {
+    "generate": "node generate.js"
+  },
+  "dependencies": {
+    "puppeteer": "^24.37.2",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.34.5"
+  }
+}

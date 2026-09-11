@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-04-21T04:56:09.551Z",
+  "duration_ms": 2,
+  "type": "integration",
+  "pass": 0,
+  "fail": 0,
+  "skip": 0,
+  "total": 0,
+  "command": "vitest run -- --run --reporter=default cart.integration",
+  "failures": [],
+  "results": []
+}

@@ -1,0 +1,14 @@
+Test: Notification dispatch service (T252) > customer WebSocket receives events published to their channel
+File: src/notification-dispatch.integration.test.ts
+Duration: 223ms
+ASSERTION FAILURE
+  Message:  WS closed before message: code=4001 reason=Unauthorized: invalid token
+STACK TRACE
+Error: WS closed before message: code=4001 reason=Unauthorized: invalid token
+    at WebSocket.<anonymous> (/home/max/git/kanix/api/src/notification-dispatch.integration.test.ts:132:14)
+    at Object.onceWrapper (node:events:634:26)
+    at WebSocket.emit (node:events:519:28)
+    at WebSocket.emitClose (/home/max/git/kanix/api/node_modules/.pnpm/ws@8.20.0/node_modules/ws/lib/websocket.js:273:10)
+    at Socket.socketOnClose (/home/max/git/kanix/api/node_modules/.pnpm/ws@8.20.0/node_modules/ws/lib/websocket.js:1346:15)
+    at Socket.emit (node:events:519:28)
+    at TCP.<anonymous> (node:net:346:12)

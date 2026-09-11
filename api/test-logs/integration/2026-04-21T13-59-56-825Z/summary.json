@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-04-21T13:59:56.825Z",
+  "duration_ms": 4,
+  "type": "integration",
+  "pass": 0,
+  "fail": 0,
+  "skip": 0,
+  "total": 0,
+  "command": "vitest run -- --reporter=verbose public-catalog.integration.test",
+  "failures": [],
+  "results": []
+}

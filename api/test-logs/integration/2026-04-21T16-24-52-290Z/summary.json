@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-04-21T16:24:52.290Z",
+  "duration_ms": 1,
+  "type": "integration",
+  "pass": 0,
+  "fail": 0,
+  "skip": 0,
+  "total": 0,
+  "command": "vitest run -- --reporter=verbose catalog/variant-class.integration.test.ts",
+  "failures": [],
+  "results": []
+}

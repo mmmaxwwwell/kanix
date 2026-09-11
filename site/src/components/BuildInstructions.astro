@@ -1,0 +1,125 @@
+---
+/**
+ * "How it's built" — the on-page assembly guide for a BioThane product. Driven
+ * by the same computed model as the schematic and the downloadable build sheets
+ * (`site/src/lib/strap/instructions.ts`), so cut length, jig list, steps, and
+ * hardware never drift from the geometry.
+ *
+ * Multi-length products show the first variant's steps (the jig pattern is the
+ * same across lengths; only the cut length scales). Each jig with a shipped
+ * fixture STL links a download under `/models/`.
+ */
+import { getProductStrapSpecs } from "../lib/strap/specs";
+import { buildStrap } from "../lib/strap/model";
+import { buildInstructions } from "../lib/strap/instructions";
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+
+const specs = getProductStrapSpecs(slug);
+const spec = specs?.variants[0];
+const instructions = spec ? buildInstructions(spec, buildStrap(spec)) : undefined;
+const multi = (specs?.variants.length ?? 0) > 1;
+---
+
+{
+  instructions && (
+    <section
+      class="bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-5 sm:px-6 sm:py-7 mb-10"
+      aria-labelledby="build-heading"
+    >
+      <h2 id="build-heading" class="text-sm font-semibold text-neutral-400 uppercase tracking-wider mb-1">
+        How it's built
+      </h2>
+      <p class="text-neutral-400 text-sm mb-5">
+        {instructions.measurement}
+        {multi && " Cut length shown is for the shortest size; longer sizes scale up."}
+      </p>
+
+      {/* Jigs to print */}
+      <div class="mb-6">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-2">
+          Print the jig{instructions.jigs.length > 1 ? "s" : ""}
+        </h3>
+        <ul class="space-y-1.5">
+          {instructions.jigs.map((j) => (
+            <li class="text-sm text-neutral-300 flex items-center gap-2 flex-wrap">
+              <span class="font-medium text-neutral-200">{j.label}</span>
+              <span class="text-neutral-500">
+                — {j.kind === "buckle" ? "one 4-hole square" : `two 4-hole squares ${(j.insetIn * 2.54).toFixed(1)} cm apart`}
+              </span>
+              {j.stl && (
+                <a
+                  href={`/models/${j.stl}`}
+                  download
+                  class="text-amber-500 hover:text-amber-400 underline underline-offset-2 text-xs"
+                >
+                  Download STL
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Hole positions — the parametric template (every punch row + spacing) */}
+      <div class="mb-6">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-2">
+          Hole positions
+        </h3>
+        <p class="text-xs text-neutral-500 mb-2">
+          {instructions.holeMap.rows.length} rows · {instructions.holeMap.holeDiameterMm} mm
+          holes · {instructions.holeMap.squareRowPitchMm.toFixed(1)} mm between the two rows
+          of each square. Distances from the near (handle / origin) end.
+        </p>
+        <div class="overflow-x-auto">
+          <table class="text-sm text-neutral-300 w-full max-w-md">
+            <thead>
+              <tr class="text-xs uppercase tracking-wider text-neutral-500 text-left">
+                <th class="font-medium py-1 pr-4">Row</th>
+                <th class="font-medium py-1 pr-4">From end</th>
+                <th class="font-medium py-1">Lateral pitch</th>
+              </tr>
+            </thead>
+            <tbody>
+              {instructions.holeMap.rows.map((r, i) => (
+                <tr class="border-t border-neutral-800">
+                  <td class="py-1 pr-4 text-neutral-400">{i + 1}</td>
+                  <td class="py-1 pr-4 tabular-nums">{r.fromEndMm.toFixed(1)} mm</td>
+                  <td class="py-1 tabular-nums">{r.lateralPitchMm.toFixed(1)} mm</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Steps */}
+      <ol class="space-y-3 mb-6">
+        {instructions.steps.map((step, i) => (
+          <li class="flex gap-3">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-amber-500/15 text-amber-500 text-xs font-bold flex items-center justify-center">
+              {i + 1}
+            </span>
+            <div>
+              <p class="text-sm font-medium text-neutral-200">{step.title}</p>
+              <p class="text-sm text-neutral-400 leading-relaxed">{step.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      {/* Hardware */}
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-2">Hardware</h3>
+        <ul class="text-sm text-neutral-300 list-disc list-inside space-y-0.5">
+          {instructions.hardware.map((h) => (
+            <li>{h}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

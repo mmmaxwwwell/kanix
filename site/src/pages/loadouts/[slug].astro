@@ -3,7 +3,6 @@ import Base from "../../layouts/Base.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import BeltLayoutPanel from "../../components/BeltLayoutPanel.astro";
-import EditorIsland from "../../components/editor/EditorIsland";
 import { loadouts, resolveLoadout, summarizeLoadoutPrintList, collectLoadoutProducts, totalLoadoutScrews } from "../../data/loadouts";
 import { loadoutToBelt } from "../../lib/editor/loadout-bridge";
 
@@ -66,7 +65,7 @@ const tagColStyle = `min-width: ${tagColRem.toFixed(2)}rem`;
   <main id="main" class="pt-20 pb-16 px-4 sm:px-6">
     <div class="max-w-5xl mx-auto">
       <a
-        href={`${baseUrl}#loadouts`}
+        href={`${baseUrl}lines/belt-system/#loadouts`}
         class="text-sm text-neutral-500 hover:text-white transition-colors mb-4 inline-block"
       >
         &larr; Back to all Kanix™ Belts
@@ -79,11 +78,14 @@ const tagColStyle = `min-width: ${tagColRem.toFixed(2)}rem`;
       {/* ── Belt layout (top-down) ──────────────────────────────── */}
       {/* FR-650: Static SSG render — always functional even without JS (FR-653) */}
       <BeltLayoutPanel belt={bridgedBelt} modules={bridgedModules} displayMap={displayMap} />
-      {/* FR-651: Editor island hydrates in place over the static panel.
-          Uses client:idle for normal pages. The island hides the static
-          panel on hydration, producing no layout shift. Without a client:*
-          directive this would be embed mode (FR-652). */}
-      <EditorIsland client:idle belt={bridgedBelt} modules={bridgedModules} />
+      {/* Interactive EditorIsland used to hydrate over the static panel
+          (FR-651), but the interactive editor's CSS was never authored, so
+          hydration replaced this clean static view with an unstyled overlay
+          (bare checkboxes + slot dots scattered across the page). The editor
+          is only useful on /belt-editor/ where you can save changes; loadout
+          pages are read-only previews, so hydration on this page has no
+          user-facing purpose beyond visual regression. Restore this when the
+          editor gets its CSS pass. */}
 
       {/* ── Recommended belt ─────────────────────────────────────── */}
       {loadout.beltProduct ? (

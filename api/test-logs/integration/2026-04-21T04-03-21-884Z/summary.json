@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-04-21T04:03:21.883Z",
+  "duration_ms": 13,
+  "type": "integration",
+  "pass": 0,
+  "fail": 0,
+  "skip": 0,
+  "total": 0,
+  "command": "vitest run -- src/auth/github-link.integration.test.ts",
+  "failures": [],
+  "results": []
+}

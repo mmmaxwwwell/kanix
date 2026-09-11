@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-04-28T01:25:50.645Z",
+  "duration_ms": 2,
+  "type": "integration",
+  "pass": 1,
+  "fail": 0,
+  "skip": 0,
+  "total": 1,
+  "command": "vitest run",
+  "failures": [],
+  "results": [
+    {
+      "name": "synthetic",
+      "file": "../../../../../tmp/synthetic.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    }
+  ]
+}

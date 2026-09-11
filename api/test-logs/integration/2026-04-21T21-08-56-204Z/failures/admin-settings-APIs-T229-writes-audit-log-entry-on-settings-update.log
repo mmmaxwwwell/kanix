@@ -1,0 +1,12 @@
+Test: admin settings APIs (T229) > writes audit log entry on settings update
+File: src/admin-settings.integration.test.ts
+Duration: 215ms
+ASSERTION FAILURE
+  Message:  expected 'FedEx' to be 'TestCarrier_1776805706842' // Object.is equality
+  Expected: TestCarrier_1776805706842
+  Actual:   FedEx
+STACK TRACE
+AssertionError: expected 'FedEx' to be 'TestCarrier_1776805706842' // Object.is equality
+    at /home/max/git/kanix/api/src/admin-settings.integration.test.ts:314:38
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20

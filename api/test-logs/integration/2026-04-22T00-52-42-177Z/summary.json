@@ -1,0 +1,103 @@
+{
+  "timestamp": "2026-04-22T00:52:42.177Z",
+  "duration_ms": 2897,
+  "type": "integration",
+  "pass": 0,
+  "fail": 0,
+  "skip": 15,
+  "total": 15,
+  "command": "vitest",
+  "failures": [],
+  "results": [
+    {
+      "name": "WebSocket server with auth (T072) > rejects unauthenticated WebSocket connections",
+      "file": "src/websocket.integration.test.ts",
+      "status": "skipped",
+      "duration_ms": 0
+    },
+    {
+      "name": "WebSocket server with auth (T072) > rejects WebSocket with invalid token",
+      "file": "src/websocket.integration.test.ts",
+      "status": "skipped",
+      "duration_ms": 0
+    },
+    {
+      "name": "WebSocket server with auth (T072) > rejects WebSocket with invalid cart token",
+      "file": "src/websocket.integration.test.ts",
+      "status": "skipped",
+      "duration_ms": 0
+    },
+    {
+      "name": "WebSocket server with auth (T072) > admin connects and receives welcome with wildcard channels",
+      "file": "src/websocket.integration.test.ts",
+      "status": "skipped",
+      "duration_ms": 0
+    },
+    {
+      "name": "WebSocket server with auth (T072) > admin receives published events",
+      "file": "src/websocket.integration.test.ts",
+      "status": "skipped",
+      "duration_ms": 0
+    },
+    {
+      "name": "WebSocket server with auth (T072) > customer connects and receives welcome with customer channel",
+      "file": "src/websocket.integration.test.ts",
+      "status": "skipped",
+      "duration_ms": 0
+    },
+    {
+      "name": "WebSocket server with auth (T072) > guest connects with valid cart token and receives cart events",
+      "file": "src/websocket.integration.test.ts",
+      "status": "skipped",
+      "duration_ms": 0
+    },
+    {
+      "name": "WebSocket server with auth (T072) > guest does not receive events for other entities",
+      "file": "src/websocket.integration.test.ts",
+      "status": "skipped",
+      "duration_ms": 0
+    },
+    {
+      "name": "WebSocket server with auth (T072) > message format matches IC-008 contract",
+      "file": "src/websocket.integration.test.ts",
+      "status": "skipped",
+      "duration_ms": 0
+    },
+    {
+      "name": "WebSocket server with auth (T072) > connection is removed from manager on close",
+      "file": "src/websocket.integration.test.ts",
+      "status": "skipped",
+      "duration_ms": 0
+    },
+    {
+      "name": "WebSocket server with auth (T072) > sequence IDs are monotonically increasing",
+      "file": "src/websocket.integration.test.ts",
+      "status": "skipped",
+      "duration_ms": 0
+    },
+    {
+      "name": "WebSocket server with auth (T072) > replays missed messages on reconnect with lastSequenceId",
+      "file": "src/websocket.integration.test.ts",
+      "status": "skipped",
+      "duration_ms": 0
+    },
+    {
+      "name": "WebSocket server with auth (T072) > does not replay messages already received (sequenceId <= lastSequenceId)",
+      "file": "src/websocket.integration.test.ts",
+      "status": "skipped",
+      "duration_ms": 0
+    },
+    {
+      "name": "WebSocket server with auth (T072) > buffers messages and they are available in the buffer",
+      "file": "src/websocket.integration.test.ts",
+      "status": "skipped",
+      "duration_ms": 0
+    },
+    {
+      "name": "WebSocket server with auth (T072) > guest reconnects and receives missed cart events",
+      "file": "src/websocket.integration.test.ts",
+      "status": "skipped",
+      "duration_ms": 0
+    }
+  ]
+}

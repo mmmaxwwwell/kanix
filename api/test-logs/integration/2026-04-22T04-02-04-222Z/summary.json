@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-04-22T04:02:04.222Z",
+  "duration_ms": 0,
+  "type": "integration",
+  "pass": 0,
+  "fail": 0,
+  "skip": 0,
+  "total": 0,
+  "command": "vitest run -- --reporter=verbose api/src/flows/low-stock-alert.integration.test.ts",
+  "failures": [],
+  "results": []
+}

@@ -1,0 +1,12 @@
+Test: warranty claim flow (T270, mirrors T104b/FR-055) > step 3: customer submits warranty claim → ticket with category=warranty_claim
+File: src/flows/warranty-claim.integration.test.ts
+Duration: 50ms
+ASSERTION FAILURE
+  Message:  expected 500 to be 200 // Object.is equality
+  Expected: 200
+  Actual:   500
+STACK TRACE
+AssertionError: expected 500 to be 200 // Object.is equality
+    at /home/max/git/kanix/api/src/flows/warranty-claim.integration.test.ts:561:24
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20

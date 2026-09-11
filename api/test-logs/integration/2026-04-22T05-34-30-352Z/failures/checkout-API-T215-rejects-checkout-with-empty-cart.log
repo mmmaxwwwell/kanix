@@ -1,0 +1,12 @@
+Test: checkout API (T215) > rejects checkout with empty cart
+File: src/checkout.integration.test.ts
+Duration: 128ms
+ASSERTION FAILURE
+  Message:  expected 'ERR_MISSING_POLICY' to be 'ERR_CART_EMPTY' // Object.is equality
+  Expected: ERR_CART_EMPTY
+  Actual:   ERR_MISSING_POLICY
+STACK TRACE
+AssertionError: expected 'ERR_MISSING_POLICY' to be 'ERR_CART_EMPTY' // Object.is equality
+    at /home/max/git/kanix/api/src/checkout.integration.test.ts:329:40
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20

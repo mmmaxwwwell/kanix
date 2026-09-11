@@ -1,0 +1,46 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import BespokeProductDetail from "../../components/BespokeProductDetail.astro";
+import { bespokeProducts, bespokeProductsForLine } from "../../data/bespoke";
+import { getLine } from "../../data/lines";
+
+// Only products that belong to a *multi*-product line get a standalone
+// `/gear/<slug>/` page (today: the four Leashes products). For a single-product
+// line the line IS the product — its detail renders inline on `/lines/<slug>/`,
+// so we don't emit a redundant gear page (and nothing links to one).
+export function getStaticPaths() {
+  return bespokeProducts
+    .filter((p) => bespokeProductsForLine(p.lineSlug).length > 1)
+    .map((product) => ({
+      params: { slug: product.slug },
+      props: product,
+    }));
+}
+
+const product = Astro.props;
+const baseUrl = import.meta.env.BASE_URL;
+const line = getLine(product.lineSlug);
+---
+
+<Base title={`${product.name} | Kanix™`} description={product.tagline}>
+  <Header activePath={`lines/${product.lineSlug}`} />
+
+  <main id="main" class="pt-28 pb-16 px-6">
+    <div class="max-w-3xl mx-auto">
+      {line && (
+        <a
+          href={`${baseUrl}lines/${line.slug}/`}
+          class="text-sm text-neutral-500 hover:text-white transition-colors mb-6 inline-block"
+        >
+          &larr; {line.name}
+        </a>
+      )}
+
+      <BespokeProductDetail product={product} />
+    </div>
+  </main>
+
+  <Footer />
+</Base>

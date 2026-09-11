@@ -233,14 +233,14 @@ export const SlotSchema = v.variant('kind', [
 ]);
 
 // -- Belt --
-// Invariant: width === 38 or width === 52
+// Invariant: width > 0 (parametric belt height in mm; formerly restricted to 38 | 52).
 
 export const BeltSchema = v.object({
   slug: str1KB(),
   name: str1KB(),
   tagline: v.optional(str1KB()),
   description: v.optional(str1KB()),
-  width: v.union([v.literal(38), v.literal(52)]),
+  width: v.pipe(v.number(), v.minValue(1)),
   beltProducts: v.optional(v.array(ProductSchema)),
   slots: v.array(SlotSchema),
   updatedAt: v.optional(str1KB()),

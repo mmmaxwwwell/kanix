@@ -1,0 +1,1213 @@
+{
+  "timestamp": "2026-05-22T07:08:39.588Z",
+  "duration_ms": 4111,
+  "type": "integration",
+  "pass": 200,
+  "fail": 0,
+  "skip": 0,
+  "total": 200,
+  "command": "vitest run",
+  "failures": [],
+  "results": [
+    {
+      "name": "parseEnvFile > parses key=value pairs",
+      "file": "src/config.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "parseEnvFile > ignores comments and blank lines",
+      "file": "src/config.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "parseEnvFile > strips surrounding quotes",
+      "file": "src/config.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "parseEnvFile > handles values with equals signs",
+      "file": "src/config.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "loadConfig > loads valid config from env vars",
+      "file": "src/config.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "loadConfig > STRIPE_TAX_ENABLED=true enables tax",
+      "file": "src/config.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "loadConfig > uses defaults when env vars are not set",
+      "file": "src/config.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "loadConfig > loads non-secret values from .env file",
+      "file": "src/config.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "loadConfig > .env file values are used when env var is not set",
+      "file": "src/config.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "loadConfig > ignores secret keys from .env file",
+      "file": "src/config.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "loadConfig > calls exitFn(1) when required values are missing",
+      "file": "src/config.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "loadConfig > calls exitFn(1) for invalid PORT type",
+      "file": "src/config.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "loadConfig > calls exitFn(1) for invalid LOG_LEVEL",
+      "file": "src/config.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "loadConfig > calls exitFn(1) for invalid STRIPE_TAX_ENABLED",
+      "file": "src/config.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "loadConfig > logs all missing keys at once (fail-fast)",
+      "file": "src/config.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "redactValue (sensitive value redaction) > shows 'present' for sensitive keys with values",
+      "file": "src/config.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "redactValue (sensitive value redaction) > shows 'missing' for sensitive keys without values",
+      "file": "src/config.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "redactValue (sensitive value redaction) > shows actual value for non-sensitive keys",
+      "file": "src/config.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "redactValue (sensitive value redaction) > shows 'missing' for non-sensitive keys without values",
+      "file": "src/config.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "config logging redaction > never logs actual secret values",
+      "file": "src/config.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "dispute.status state machine (T064) > allows opened → evidence_gathering",
+      "file": "src/dispute-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "dispute.status state machine (T064) > allows opened → accepted",
+      "file": "src/dispute-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "dispute.status state machine (T064) > allows evidence_gathering → ready_to_submit",
+      "file": "src/dispute-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "dispute.status state machine (T064) > allows ready_to_submit → submitted",
+      "file": "src/dispute-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "dispute.status state machine (T064) > allows submitted → won",
+      "file": "src/dispute-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "dispute.status state machine (T064) > allows submitted → lost",
+      "file": "src/dispute-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "dispute.status state machine (T064) > allows won → closed",
+      "file": "src/dispute-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "dispute.status state machine (T064) > allows lost → closed",
+      "file": "src/dispute-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "dispute.status state machine (T064) > allows accepted → closed",
+      "file": "src/dispute-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "dispute.status state machine (T064) > rejects every invalid dispute transition",
+      "file": "src/dispute-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "dispute.status state machine (T064) > rejects self-transitions",
+      "file": "src/dispute-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "dispute.status state machine (T064) > terminal state (closed) has no outgoing transitions",
+      "file": "src/dispute-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "dispute.status state machine (T064) > opened can go to evidence_gathering or accepted (two paths)",
+      "file": "src/dispute-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "dispute.status state machine (T064) > submitted can resolve to won or lost",
+      "file": "src/dispute-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "dispute.status state machine (T064) > won, lost, accepted all lead to closed",
+      "file": "src/dispute-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "dispute.status state machine (T064) > rejects unknown from value",
+      "file": "src/dispute-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "dispute.status state machine (T064) > rejects unknown to value",
+      "file": "src/dispute-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "global error handler > returns 400 for ValidationError with correct error code",
+      "file": "src/error-handler.test.ts",
+      "status": "passed",
+      "duration_ms": 72
+    },
+    {
+      "name": "global error handler > returns 404 for NotFoundError with correct error code",
+      "file": "src/error-handler.test.ts",
+      "status": "passed",
+      "duration_ms": 7
+    },
+    {
+      "name": "global error handler > returns 409 for ConflictError with correct error code",
+      "file": "src/error-handler.test.ts",
+      "status": "passed",
+      "duration_ms": 4
+    },
+    {
+      "name": "global error handler > returns 500 for InternalError and hides internal message",
+      "file": "src/error-handler.test.ts",
+      "status": "passed",
+      "duration_ms": 4
+    },
+    {
+      "name": "global error handler > returns 500 for unknown errors with generic message (no stack leak)",
+      "file": "src/error-handler.test.ts",
+      "status": "passed",
+      "duration_ms": 4
+    },
+    {
+      "name": "AppError base class > stores errorCode, httpStatus, userFacing, and message",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "AppError base class > defaults userFacing to false",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > ValidationError > has httpStatus 400",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > ValidationError > has default errorCode ERR_VALIDATION_FAILED",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > ValidationError > has userFacing=true",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > ValidationError > has name=ValidationError",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > ValidationError > is instanceof AppError and Error",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > AuthenticationError > has httpStatus 401",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > AuthenticationError > has default errorCode ERR_AUTHENTICATION_FAILED",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > AuthenticationError > has userFacing=true",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > AuthenticationError > has name=AuthenticationError",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > AuthenticationError > is instanceof AppError and Error",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > AuthorizationError > has httpStatus 403",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > AuthorizationError > has default errorCode ERR_AUTHORIZATION_FAILED",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > AuthorizationError > has userFacing=true",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > AuthorizationError > has name=AuthorizationError",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > AuthorizationError > is instanceof AppError and Error",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > NotFoundError > has httpStatus 404",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > NotFoundError > has default errorCode ERR_NOT_FOUND",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > NotFoundError > has userFacing=true",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > NotFoundError > has name=NotFoundError",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > NotFoundError > is instanceof AppError and Error",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > ConflictError > has httpStatus 409",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > ConflictError > has default errorCode ERR_CONFLICT",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > ConflictError > has userFacing=true",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > ConflictError > has name=ConflictError",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > ConflictError > is instanceof AppError and Error",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > RateLimitError > has httpStatus 429",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > RateLimitError > has default errorCode ERR_RATE_LIMIT_EXCEEDED",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > RateLimitError > has userFacing=true",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > RateLimitError > has name=RateLimitError",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > RateLimitError > is instanceof AppError and Error",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > InternalError > has httpStatus 500",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > InternalError > has default errorCode ERR_INTERNAL",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > InternalError > has userFacing=false",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > InternalError > has name=InternalError",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > InternalError > is instanceof AppError and Error",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > ExternalServiceError > has httpStatus 502",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > ExternalServiceError > has default errorCode ERR_EXTERNAL_SERVICE",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > ExternalServiceError > has userFacing=false",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > ExternalServiceError > has name=ExternalServiceError",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Error subclasses > ExternalServiceError > is instanceof AppError and Error",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Custom error codes > ValidationError accepts custom errorCode",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Custom error codes > NotFoundError accepts custom errorCode",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Custom error codes > ConflictError accepts custom errorCode",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Custom error codes > AuthenticationError accepts custom errorCode",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Custom error codes > AuthorizationError accepts custom errorCode",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Custom error codes > ExternalServiceError accepts custom errorCode",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Custom error codes > RateLimitError accepts custom errorCode",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "Custom error codes > InternalError accepts custom errorCode",
+      "file": "src/errors.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "logger > createLogger > outputs structured JSON with timestamp, level, and message",
+      "file": "src/logger.test.ts",
+      "status": "passed",
+      "duration_ms": 6
+    },
+    {
+      "name": "logger > createLogger > respects the configured log level",
+      "file": "src/logger.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "logger > JSON output format > produces JSON with all required fields: timestamp, level, message, module, correlationId",
+      "file": "src/logger.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "logger > generateCorrelationId > returns a valid UUID",
+      "file": "src/logger.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "logger > generateCorrelationId > returns unique values",
+      "file": "src/logger.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "logger > withCorrelationId > creates a child logger with correlationId",
+      "file": "src/logger.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "logger > withCorrelationId > generates a correlationId when none is provided",
+      "file": "src/logger.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "logger > level mapping > maps DEBUG to pino numeric level 20",
+      "file": "src/logger.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "logger > level mapping > maps INFO to pino numeric level 30",
+      "file": "src/logger.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "logger > level mapping > maps WARN to pino numeric level 40",
+      "file": "src/logger.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "logger > level mapping > maps ERROR to pino numeric level 50",
+      "file": "src/logger.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "logger > level mapping > maps FATAL to pino numeric level 60",
+      "file": "src/logger.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.status state machine > allows draft → pending_payment",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "order.status state machine > allows pending_payment → confirmed",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.status state machine > allows pending_payment → canceled",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.status state machine > allows confirmed → completed",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.status state machine > allows confirmed → canceled",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.status state machine > allows completed → closed",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.status state machine > rejects every invalid status transition",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "order.status state machine > rejects self-transitions",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.status state machine > terminal states (canceled, closed) have no outgoing transitions",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "order.payment_status state machine > allows unpaid → processing",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.payment_status state machine > allows processing → paid",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.payment_status state machine > allows processing → failed",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.payment_status state machine > allows paid → partially_refunded",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.payment_status state machine > allows paid → refunded",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.payment_status state machine > allows paid → disputed",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.payment_status state machine > allows partially_refunded → refunded",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.payment_status state machine > allows disputed → paid",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.payment_status state machine > allows disputed → refunded",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.payment_status state machine > rejects every invalid payment_status transition",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.payment_status state machine > terminal states (refunded, failed) have no outgoing transitions",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.fulfillment_status state machine > allows unfulfilled → queued",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.fulfillment_status state machine > allows unfulfilled → canceled",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.fulfillment_status state machine > allows queued → picking",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.fulfillment_status state machine > allows queued → partially_fulfilled",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.fulfillment_status state machine > allows queued → canceled",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.fulfillment_status state machine > allows picking → packing",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.fulfillment_status state machine > allows picking → partially_fulfilled",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.fulfillment_status state machine > allows picking → canceled",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.fulfillment_status state machine > allows packing → ready_to_ship",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.fulfillment_status state machine > allows packing → partially_fulfilled",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.fulfillment_status state machine > allows packing → canceled",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.fulfillment_status state machine > allows ready_to_ship → fulfilled",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.fulfillment_status state machine > allows ready_to_ship → partially_fulfilled",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.fulfillment_status state machine > allows partially_fulfilled → fulfilled",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.fulfillment_status state machine > rejects every invalid fulfillment_status transition",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "order.fulfillment_status state machine > terminal states (fulfilled, canceled) have no outgoing transitions",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.shipping_status state machine > allows not_shipped → label_pending",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.shipping_status state machine > allows not_shipped → canceled",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.shipping_status state machine > allows label_pending → label_purchased",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.shipping_status state machine > allows label_pending → canceled",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.shipping_status state machine > allows label_purchased → shipped",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.shipping_status state machine > allows label_purchased → canceled",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.shipping_status state machine > allows shipped → in_transit",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.shipping_status state machine > allows in_transit → out_for_delivery",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.shipping_status state machine > allows in_transit → delivery_exception",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.shipping_status state machine > allows out_for_delivery → delivered",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.shipping_status state machine > allows out_for_delivery → delivery_exception",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.shipping_status state machine > allows delivered → returned",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.shipping_status state machine > allows delivery_exception → returned",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "order.shipping_status state machine > rejects every invalid shipping_status transition",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "order.shipping_status state machine > terminal states (returned, canceled) have no outgoing transitions",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "isValidOrderTransition edge cases > rejects unknown status type values",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "isValidOrderTransition edge cases > rejects unknown from value",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "isValidOrderTransition edge cases > rejects unknown to value",
+      "file": "src/order-state-machine.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "security middleware > CORS > allows requests from allowed origins",
+      "file": "src/security.test.ts",
+      "status": "passed",
+      "duration_ms": 71
+    },
+    {
+      "name": "security middleware > CORS > rejects requests from non-allowed origins with 403",
+      "file": "src/security.test.ts",
+      "status": "passed",
+      "duration_ms": 6
+    },
+    {
+      "name": "security middleware > CORS > handles preflight OPTIONS requests for allowed origins",
+      "file": "src/security.test.ts",
+      "status": "passed",
+      "duration_ms": 3
+    },
+    {
+      "name": "security middleware > CORS > rejects preflight OPTIONS from non-allowed origins with 403",
+      "file": "src/security.test.ts",
+      "status": "passed",
+      "duration_ms": 3
+    },
+    {
+      "name": "security middleware > CORS > does not use wildcard for Access-Control-Allow-Origin",
+      "file": "src/security.test.ts",
+      "status": "passed",
+      "duration_ms": 4
+    },
+    {
+      "name": "security middleware > CORS > allows requests with no Origin header (same-origin / non-browser)",
+      "file": "src/security.test.ts",
+      "status": "passed",
+      "duration_ms": 3
+    },
+    {
+      "name": "security middleware > CORS > supports multiple allowed origins",
+      "file": "src/security.test.ts",
+      "status": "passed",
+      "duration_ms": 4
+    },
+    {
+      "name": "security middleware > rate limiting > includes rate limit headers on every response",
+      "file": "src/security.test.ts",
+      "status": "passed",
+      "duration_ms": 4
+    },
+    {
+      "name": "security middleware > rate limiting > decrements remaining count on each request",
+      "file": "src/security.test.ts",
+      "status": "passed",
+      "duration_ms": 6
+    },
+    {
+      "name": "security middleware > rate limiting > returns 429 with Retry-After when limit is exceeded",
+      "file": "src/security.test.ts",
+      "status": "passed",
+      "duration_ms": 3
+    },
+    {
+      "name": "security middleware > security headers > includes Strict-Transport-Security header",
+      "file": "src/security.test.ts",
+      "status": "passed",
+      "duration_ms": 5
+    },
+    {
+      "name": "security middleware > security headers > includes Content-Security-Policy header",
+      "file": "src/security.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    },
+    {
+      "name": "security middleware > security headers > includes X-Content-Type-Options: nosniff",
+      "file": "src/security.test.ts",
+      "status": "passed",
+      "duration_ms": 3
+    },
+    {
+      "name": "security middleware > security headers > includes X-Frame-Options: DENY",
+      "file": "src/security.test.ts",
+      "status": "passed",
+      "duration_ms": 3
+    },
+    {
+      "name": "security middleware > security headers > includes Referrer-Policy: strict-origin-when-cross-origin",
+      "file": "src/security.test.ts",
+      "status": "passed",
+      "duration_ms": 3
+    },
+    {
+      "name": "security middleware > security headers > includes all security headers on every response",
+      "file": "src/security.test.ts",
+      "status": "passed",
+      "duration_ms": 3
+    },
+    {
+      "name": "server > GET /health > returns 200 with health status",
+      "file": "src/server.test.ts",
+      "status": "passed",
+      "duration_ms": 70
+    },
+    {
+      "name": "server > GET /health > reports ready: true when server is marked ready",
+      "file": "src/server.test.ts",
+      "status": "passed",
+      "duration_ms": 6
+    },
+    {
+      "name": "server > GET /health > reports ready: false when server is not marked ready",
+      "file": "src/server.test.ts",
+      "status": "passed",
+      "duration_ms": 4
+    },
+    {
+      "name": "server > GET /ready > returns 503 when not ready (no DB)",
+      "file": "src/server.test.ts",
+      "status": "passed",
+      "duration_ms": 3
+    },
+    {
+      "name": "server > GET /ready > returns 503 with database down when marked ready but no DB connection",
+      "file": "src/server.test.ts",
+      "status": "passed",
+      "duration_ms": 3
+    },
+    {
+      "name": "server > GET /ready > returns 200 when marked ready and DB is connected",
+      "file": "src/server.test.ts",
+      "status": "passed",
+      "duration_ms": 81
+    },
+    {
+      "name": "server > GET /ready > returns 503 with supertokens down when SuperTokens is unreachable",
+      "file": "src/server.test.ts",
+      "status": "passed",
+      "duration_ms": 47
+    },
+    {
+      "name": "server > server boot > boots on configured PORT",
+      "file": "src/server.test.ts",
+      "status": "passed",
+      "duration_ms": 6
+    },
+    {
+      "name": "shutdown > shutdown sequence > logs 'Shutdown initiated' and 'Shutdown complete' and exits 0",
+      "file": "src/shutdown.test.ts",
+      "status": "passed",
+      "duration_ms": 4
+    },
+    {
+      "name": "shutdown > shutdown sequence > executes hooks in reverse registration order",
+      "file": "src/shutdown.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "shutdown > shutdown sequence > logs each hook name during shutdown",
+      "file": "src/shutdown.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "shutdown > shutdown sequence > continues executing hooks even if one fails",
+      "file": "src/shutdown.test.ts",
+      "status": "passed",
+      "duration_ms": 4
+    },
+    {
+      "name": "shutdown > shutdown sequence > is idempotent — calling shutdown twice only runs once",
+      "file": "src/shutdown.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "shutdown > signal handling > triggers shutdown on SIGTERM",
+      "file": "src/shutdown.test.ts",
+      "status": "passed",
+      "duration_ms": 50
+    },
+    {
+      "name": "shutdown > signal handling > triggers shutdown on SIGINT",
+      "file": "src/shutdown.test.ts",
+      "status": "passed",
+      "duration_ms": 51
+    },
+    {
+      "name": "shutdown > timeout > force exits with code 1 after timeout",
+      "file": "src/shutdown.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    },
+    {
+      "name": "shutdown > isShuttingDown > returns true after shutdown is initiated",
+      "file": "src/shutdown.test.ts",
+      "status": "passed",
+      "duration_ms": 0
+    },
+    {
+      "name": "shutdown > full shutdown sequence logging > verifies the complete sequence: initiated → hooks (reverse) → complete → exit 0",
+      "file": "src/shutdown.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "smoke test: server boots and responds > starts server, /health returns 200, /ready returns 503, SIGTERM shuts down cleanly",
+      "file": "src/smoke.test.ts",
+      "status": "passed",
+      "duration_ms": 397
+    },
+    {
+      "name": "SpecKitReporter > should be loadable as a module",
+      "file": "src/test-reporter.test.ts",
+      "status": "passed",
+      "duration_ms": 4
+    },
+    {
+      "name": "SpecKitReporter > should implement required Reporter methods",
+      "file": "src/test-reporter.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "SpecKitReporter > should produce the canonical summary.json schema on onFinished",
+      "file": "src/test-reporter.test.ts",
+      "status": "passed",
+      "duration_ms": 3
+    },
+    {
+      "name": "JSON schema validation plugin > accepts a valid request body",
+      "file": "src/validation.test.ts",
+      "status": "passed",
+      "duration_ms": 95
+    },
+    {
+      "name": "JSON schema validation plugin > rejects missing required field with 400 and structured error",
+      "file": "src/validation.test.ts",
+      "status": "passed",
+      "duration_ms": 13
+    },
+    {
+      "name": "JSON schema validation plugin > rejects wrong type with 400 and structured error",
+      "file": "src/validation.test.ts",
+      "status": "passed",
+      "duration_ms": 12
+    },
+    {
+      "name": "JSON schema validation plugin > strips extra fields from request body",
+      "file": "src/validation.test.ts",
+      "status": "passed",
+      "duration_ms": 11
+    }
+  ]
+}

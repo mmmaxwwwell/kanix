@@ -1,0 +1,104 @@
+{
+  "timestamp": "2026-04-22T02:31:14.932Z",
+  "duration_ms": 3820,
+  "type": "integration",
+  "pass": 8,
+  "fail": 3,
+  "skip": 0,
+  "total": 11,
+  "command": "vitest",
+  "failures": [
+    "dispute lifecycle flow (T264, mirrors T100/SC-005) > step 3: fulfill and ship the order to completion",
+    "dispute lifecycle flow (T264, mirrors T100/SC-005) > step 5: charge.dispute.created webhook opens dispute and sets payment_status to disputed",
+    "dispute lifecycle flow (T264, mirrors T100/SC-005) > step 9: charge.dispute.closed (won) → dispute closed, payment_status restored to paid"
+  ],
+  "results": [
+    {
+      "name": "dispute lifecycle flow (T264, mirrors T100/SC-005) > step 1: signup, verify email, and login to get authenticated session",
+      "file": "src/flows/dispute-lifecycle.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 494
+    },
+    {
+      "name": "dispute lifecycle flow (T264, mirrors T100/SC-005) > step 2: add item to cart, checkout, and pay",
+      "file": "src/flows/dispute-lifecycle.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 237
+    },
+    {
+      "name": "dispute lifecycle flow (T264, mirrors T100/SC-005) > step 3: fulfill and ship the order to completion",
+      "file": "src/flows/dispute-lifecycle.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 89,
+      "failure_log": "test-logs/integration/2026-04-22T02-31-14-932Z/failures/dispute-lifecycle-flow-T264-mirrors-T100-SC-005-step-3-fulfill-and-ship-the-order-to-completion.log",
+      "error": {
+        "message": "expected false to be true // Object.is equality",
+        "expected": "true",
+        "actual": "false",
+        "stack": "AssertionError: expected false to be true // Object.is equality\n    at /home/max/git/kanix/api/src/flows/dispute-lifecycle.integration.test.ts:704:50\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "dispute lifecycle flow (T264, mirrors T100/SC-005) > step 4: seed evidence records for auto-collection readiness",
+      "file": "src/flows/dispute-lifecycle.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 8
+    },
+    {
+      "name": "dispute lifecycle flow (T264, mirrors T100/SC-005) > step 5: charge.dispute.created webhook opens dispute and sets payment_status to disputed",
+      "file": "src/flows/dispute-lifecycle.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 34,
+      "failure_log": "test-logs/integration/2026-04-22T02-31-14-932Z/failures/dispute-lifecycle-flow-T264-mirrors-T100-SC-005-step-5-charge.dispute.created-webhook-opens-dispute-and-sets-payment_status-to-disputed.log",
+      "error": {
+        "message": "expected 'confirmed' to be 'completed' // Object.is equality",
+        "expected": "completed",
+        "actual": "confirmed",
+        "stack": "AssertionError: expected 'confirmed' to be 'completed' // Object.is equality\n    at /home/max/git/kanix/api/src/flows/dispute-lifecycle.integration.test.ts:860:30\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "dispute lifecycle flow (T264, mirrors T100/SC-005) > step 6: admin checks evidence readiness — all types present",
+      "file": "src/flows/dispute-lifecycle.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    },
+    {
+      "name": "dispute lifecycle flow (T264, mirrors T100/SC-005) > step 7: generate evidence bundle for the dispute",
+      "file": "src/flows/dispute-lifecycle.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 13
+    },
+    {
+      "name": "dispute lifecycle flow (T264, mirrors T100/SC-005) > step 8: admin submits evidence bundle to Stripe via API",
+      "file": "src/flows/dispute-lifecycle.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 30
+    },
+    {
+      "name": "dispute lifecycle flow (T264, mirrors T100/SC-005) > step 9: charge.dispute.closed (won) → dispute closed, payment_status restored to paid",
+      "file": "src/flows/dispute-lifecycle.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 30,
+      "failure_log": "test-logs/integration/2026-04-22T02-31-14-932Z/failures/dispute-lifecycle-flow-T264-mirrors-T100-SC-005-step-9-charge.dispute.closed-won-dispute-closed-payment_status-restored-to-paid.log",
+      "error": {
+        "message": "expected 'confirmed' to be 'completed' // Object.is equality",
+        "expected": "completed",
+        "actual": "confirmed",
+        "stack": "AssertionError: expected 'confirmed' to be 'completed' // Object.is equality\n    at /home/max/git/kanix/api/src/flows/dispute-lifecycle.integration.test.ts:1010:30\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "dispute lifecycle flow (T264, mirrors T100/SC-005) > step 10: order status history reflects full dispute lifecycle",
+      "file": "src/flows/dispute-lifecycle.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 5
+    },
+    {
+      "name": "dispute lifecycle flow (T264, mirrors T100/SC-005) > step 11: evidence bundle + dispute records are consistent in final state",
+      "file": "src/flows/dispute-lifecycle.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 6
+    }
+  ]
+}

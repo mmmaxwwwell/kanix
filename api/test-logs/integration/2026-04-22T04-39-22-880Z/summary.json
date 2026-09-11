@@ -1,0 +1,91 @@
+{
+  "timestamp": "2026-04-22T04:39:22.880Z",
+  "duration_ms": 2582,
+  "type": "integration",
+  "pass": 13,
+  "fail": 0,
+  "skip": 0,
+  "total": 13,
+  "command": "vitest",
+  "failures": [],
+  "results": [
+    {
+      "name": "admin settings APIs (T229) > returns default shipping settings when none configured",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 16
+    },
+    {
+      "name": "admin settings APIs (T229) > requires authentication for GET shipping settings",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "admin settings APIs (T229) > requires SETTINGS_MANAGE capability for GET shipping settings",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 5
+    },
+    {
+      "name": "admin settings APIs (T229) > updates shipping settings and persists changes",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 24
+    },
+    {
+      "name": "admin settings APIs (T229) > updates service levels while retaining other changes",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 8
+    },
+    {
+      "name": "admin settings APIs (T229) > fires settings.changed domain event on PATCH",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 13
+    },
+    {
+      "name": "admin settings APIs (T229) > writes audit log entry on settings update",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 314
+    },
+    {
+      "name": "admin settings APIs (T229) > rejects PATCH from admin without SETTINGS_MANAGE capability",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 22
+    },
+    {
+      "name": "admin settings APIs (T229) > strips unknown properties from PATCH body (removeAdditional)",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 24
+    },
+    {
+      "name": "admin settings APIs (T229) > returns 404 for non-existent settings key path",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "admin settings APIs (T229) > returns 404 for PATCH to non-existent settings key path",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "admin settings APIs (T229) > rejects PATCH with wrong value types with 400",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "admin settings APIs (T229) > rejects PATCH with object where string expected",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    }
+  ]
+}

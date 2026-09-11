@@ -1,0 +1,100 @@
+{
+  "timestamp": "2026-04-22T04:38:33.369Z",
+  "duration_ms": 2608,
+  "type": "integration",
+  "pass": 12,
+  "fail": 1,
+  "skip": 0,
+  "total": 13,
+  "command": "vitest",
+  "failures": [
+    "admin settings APIs (T229) > writes audit log entry on settings update"
+  ],
+  "results": [
+    {
+      "name": "admin settings APIs (T229) > returns default shipping settings when none configured",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 20
+    },
+    {
+      "name": "admin settings APIs (T229) > requires authentication for GET shipping settings",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    },
+    {
+      "name": "admin settings APIs (T229) > requires SETTINGS_MANAGE capability for GET shipping settings",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 7
+    },
+    {
+      "name": "admin settings APIs (T229) > updates shipping settings and persists changes",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 28
+    },
+    {
+      "name": "admin settings APIs (T229) > updates service levels while retaining other changes",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 10
+    },
+    {
+      "name": "admin settings APIs (T229) > fires settings.changed domain event on PATCH",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 9
+    },
+    {
+      "name": "admin settings APIs (T229) > writes audit log entry on settings update",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "failed",
+      "duration_ms": 225,
+      "failure_log": "test-logs/integration/2026-04-22T04-38-33-369Z/failures/admin-settings-APIs-T229-writes-audit-log-entry-on-settings-update.log",
+      "error": {
+        "message": "expected 'FedEx' to be 'TestCarrier_1776832713065' // Object.is equality",
+        "expected": "TestCarrier_1776832713065",
+        "actual": "FedEx",
+        "stack": "AssertionError: expected 'FedEx' to be 'TestCarrier_1776832713065' // Object.is equality\n    at /home/max/git/kanix/api/src/admin-settings.integration.test.ts:314:38\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      }
+    },
+    {
+      "name": "admin settings APIs (T229) > rejects PATCH from admin without SETTINGS_MANAGE capability",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 13
+    },
+    {
+      "name": "admin settings APIs (T229) > strips unknown properties from PATCH body (removeAdditional)",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 17
+    },
+    {
+      "name": "admin settings APIs (T229) > returns 404 for non-existent settings key path",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "admin settings APIs (T229) > returns 404 for PATCH to non-existent settings key path",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    },
+    {
+      "name": "admin settings APIs (T229) > rejects PATCH with wrong value types with 400",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 2
+    },
+    {
+      "name": "admin settings APIs (T229) > rejects PATCH with object where string expected",
+      "file": "src/admin-settings.integration.test.ts",
+      "status": "passed",
+      "duration_ms": 1
+    }
+  ]
+}

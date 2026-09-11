@@ -1,0 +1,13 @@
+Test: Database integration > connection lifecycle > raw sql template tag executes queries
+File: src/db/db.integration.test.ts
+Duration: 61ms
+ASSERTION FAILURE
+  Message:  
+STACK TRACE
+AggregateError: 
+    at internalConnectMultiple (node:net:1134:18)
+    at afterConnectMultiple (node:net:1715:7)
+    at cachedError (file:///home/max/git/kanix/api/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/src/query.js:170:23)
+    at new Query (file:///home/max/git/kanix/api/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/src/query.js:36:24)
+    at Object.sql (file:///home/max/git/kanix/api/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/src/index.js:112:11)
+    at /home/max/git/kanix/api/src/db/db.integration.test.ts:27:31

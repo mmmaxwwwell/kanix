@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { margin: 0; }
+  html, body {
+    width: 3.6in;
+    height: 2.1in;
+    overflow: hidden;
+  }
+  body {
+    font-family: system-ui, sans-serif;
+    background: #000;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.1in;
+  }
+  /* Logo lockup matches the website header (Header.astro): amber icon +
+     amber "K" + white "ANIX" + ™, font-extrabold with tight tracking. */
+  .lockup {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.12in;
+  }
+  .icon {
+    height: 0.62in;
+    width: auto;
+    /* Recolors the black logo to --kanix-amber (#f59e0b). Same filter the
+       site uses in global.css .logo-amber. */
+    filter: brightness(0) saturate(100%) invert(60%) sepia(89%)
+      saturate(2614%) hue-rotate(7deg) brightness(102%) contrast(98%);
+  }
+  .brand {
+    /* font-extrabold tracking-tight, like the header span */
+    font-size: 40pt;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .brand .k { color: #f59e0b; }   /* text-amber-500 */
+  .brand sup {
+    font-size: 0.42em;
+    vertical-align: super;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+  <div class="lockup">
+    <img class="icon" src="../assets/logo-black.png" alt="">
+    <span class="brand"><span class="k">K</span>ANIX<sup>&trade;</sup></span>
+  </div>
+</body>
+</html>

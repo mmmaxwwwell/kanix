@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-04-30T04:20:56.173Z",
+  "duration_ms": 40037,
+  "type": "integration",
+  "pass": 0,
+  "fail": 0,
+  "skip": 0,
+  "total": 0,
+  "command": "vitest run --config vitest.integration.config.ts -- src/flows/websocket-realtime.integration.test.ts",
+  "failures": [],
+  "results": []
+}

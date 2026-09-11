@@ -1,0 +1,12 @@
+Test: customer address CRUD API (T045) > returns 404 when deleting non-existent address
+File: src/customer-address.integration.test.ts
+Duration: 55ms
+ASSERTION FAILURE
+  Message:  expected 500 to be 404 // Object.is equality
+  Expected: 404
+  Actual:   500
+STACK TRACE
+AssertionError: expected 500 to be 404 // Object.is equality
+    at /home/max/git/kanix/api/src/customer-address.integration.test.ts:347:24
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20

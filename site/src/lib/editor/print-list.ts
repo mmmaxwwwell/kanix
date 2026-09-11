@@ -51,8 +51,10 @@ function collectModuleRows(
     }
   }
 
-  // Mount STL
-  add(module.mount.stlFile, module.mount.name);
+  // Mount STL (mountless modules like the heel-lead print no plate)
+  if (module.mount) {
+    add(module.mount.stlFile, module.mount.name);
+  }
 
   // Attachment body STLs
   for (const placement of module.attachments) {

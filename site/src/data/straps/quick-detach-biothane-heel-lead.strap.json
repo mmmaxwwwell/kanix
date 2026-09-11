@@ -1,0 +1,298 @@
+{
+  "slug": "quick-detach-biothane-heel-lead",
+  "exampleSize": false,
+  "variants": [
+    {
+      "slug": "quick-detach-biothane-heel-lead",
+      "variant": "leash",
+      "widthMm": 24.8,
+      "cutLengthMm": 885.9999999999999,
+      "finishedLengthMm": 609.5999999999999,
+      "tipToTipMm": 609.5999999999999,
+      "holes": [
+        {
+          "x": 6.6,
+          "y": -5.8,
+          "feature": "buckleFold"
+        },
+        {
+          "x": 6.6,
+          "y": 5.8,
+          "feature": "buckleFold"
+        },
+        {
+          "x": 18.2,
+          "y": -5.8,
+          "feature": "buckleFold"
+        },
+        {
+          "x": 18.2,
+          "y": 5.8,
+          "feature": "buckleFold"
+        },
+        {
+          "x": 108.19999999999999,
+          "y": -5.8,
+          "feature": "buckleFold"
+        },
+        {
+          "x": 108.19999999999999,
+          "y": 5.8,
+          "feature": "buckleFold"
+        },
+        {
+          "x": 119.79999999999998,
+          "y": -5.8,
+          "feature": "buckleFold"
+        },
+        {
+          "x": 119.79999999999998,
+          "y": 5.8,
+          "feature": "buckleFold"
+        },
+        {
+          "x": 617.1999999999998,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 617.1999999999998,
+          "y": 5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 628.7999999999998,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 628.7999999999998,
+          "y": 5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 540.9999999999999,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 540.9999999999999,
+          "y": 5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 552.5999999999999,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 552.5999999999999,
+          "y": 5.8,
+          "feature": "endLoop"
+        }
+      ],
+      "hardware": [
+        {
+          "type": "cobraBuckle",
+          "x": 50.8,
+          "label": "Cobra buckle (male)"
+        },
+        {
+          "type": "swivelCarabiner",
+          "x": 597.2999999999998,
+          "label": "Swivel carabiner"
+        }
+      ],
+      "assembly": {
+        "id": "assembled",
+        "segments": [
+          {
+            "kind": "straight",
+            "lengthMm": 6.599999999999994
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 50.31681469282041
+          },
+          {
+            "kind": "arc",
+            "radiusMm": 4,
+            "sweepDeg": 180
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 50.31681469282041
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 421.19999999999993
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 37.61681469282039
+          },
+          {
+            "kind": "arc",
+            "radiusMm": 4,
+            "sweepDeg": 180
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 37.61681469282039
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 6.600000000000023
+          }
+        ],
+        "widthMm": 24.8,
+        "caption": "Assembled",
+        "markers": [
+          {
+            "type": "cobraBuckle",
+            "sMm": 63.19999999999999,
+            "label": "Cobra buckle (male)"
+          },
+          {
+            "type": "swivelCarabiner",
+            "sMm": 584.8999999999999,
+            "label": "Swivel carabiner"
+          }
+        ]
+      },
+      "counts": {
+        "chicagoScrews": 8,
+        "swivelCarabiners": 1,
+        "orings": 0,
+        "cobraBuckles": 1,
+        "quickReleaseBuckles": 0,
+        "doubleRings": 0
+      }
+    },
+    {
+      "slug": "quick-detach-biothane-heel-lead",
+      "variant": "belt-loop",
+      "widthMm": 24.8,
+      "cutLengthMm": 487.25,
+      "finishedLengthMm": 228.6,
+      "tipToTipMm": 253.4,
+      "holes": [
+        {
+          "x": 6.6,
+          "y": -5.8,
+          "feature": "buckleCapture"
+        },
+        {
+          "x": 6.6,
+          "y": 5.8,
+          "feature": "buckleCapture"
+        },
+        {
+          "x": 57.4,
+          "y": -5.8,
+          "feature": "buckleCapture"
+        },
+        {
+          "x": 57.4,
+          "y": 5.8,
+          "feature": "buckleCapture"
+        },
+        {
+          "x": 6.6,
+          "y": -5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 6.6,
+          "y": 5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 18.2,
+          "y": -5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 18.2,
+          "y": 5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 120.89999999999999,
+          "y": -5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 120.89999999999999,
+          "y": 5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 132.5,
+          "y": -5.8,
+          "feature": "handleLoop"
+        },
+        {
+          "x": 132.5,
+          "y": 5.8,
+          "feature": "handleLoop"
+        }
+      ],
+      "hardware": [
+        {
+          "type": "cobraBuckle",
+          "x": 32,
+          "label": "Cobra buckle (female)"
+        },
+        {
+          "type": "loopFold",
+          "x": 57.15,
+          "label": "Handle loop"
+        }
+      ],
+      "assembly": {
+        "id": "assembled",
+        "segments": [
+          {
+            "kind": "straight",
+            "lengthMm": 6.599999999999994
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 56.66681469282042
+          },
+          {
+            "kind": "arc",
+            "radiusMm": 4,
+            "sweepDeg": 180
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 56.66681469282042
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 6.599999999999994
+          }
+        ],
+        "widthMm": 24.8,
+        "caption": "Assembled",
+        "markers": [
+          {
+            "type": "loopFold",
+            "sMm": 69.55,
+            "label": "Handle loop"
+          }
+        ]
+      },
+      "counts": {
+        "chicagoScrews": 6,
+        "swivelCarabiners": 0,
+        "orings": 0,
+        "cobraBuckles": 0,
+        "quickReleaseBuckles": 0,
+        "doubleRings": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+Test: fulfillment → shipping status propagation (T060) > transitions fulfillment_status → fulfilled when all lines are shipped
+File: src/fulfillment-propagation.integration.test.ts
+Duration: 48ms
+ASSERTION FAILURE
+  Message:  Failed query: insert into "order_line" ("id", "order_id", "variant_id", "sku_snapshot", "title_snapshot", "option_values_snapshot_json", "quantity", "unit_price_minor", "total_minor") values (default, $1, $2, $3, $4, default, $5, $6, $7) returning "id", "order_id", "variant_id", "sku_snapshot", "title_snapshot", "option_values_snapshot_json", "quantity", "unit_price_minor", "total_minor"
+params: 95981215-8705-4aac-9c45-d171440b986d,00000000-0000-0000-0000-000000000001,KNX-T060-1,Test Item 1,2,2500,5000
+STACK TRACE
+Error: Failed query: insert into "order_line" ("id", "order_id", "variant_id", "sku_snapshot", "title_snapshot", "option_values_snapshot_json", "quantity", "unit_price_minor", "total_minor") values (default, $1, $2, $3, $4, default, $5, $6, $7) returning "id", "order_id", "variant_id", "sku_snapshot", "title_snapshot", "option_values_snapshot_json", "quantity", "unit_price_minor", "total_minor"
+params: 95981215-8705-4aac-9c45-d171440b986d,00000000-0000-0000-0000-000000000001,KNX-T060-1,Test Item 1,2,2500,5000
+    at PostgresJsPreparedQuery.queryWithCache (file:///home/max/git/kanix/api/node_modules/.pnpm/drizzle-orm@0.45.2_postgres@3.4.9/node_modules/src/pg-core/session.ts:73:11)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/drizzle-orm@0.45.2_postgres@3.4.9/node_modules/src/postgres-js/session.ts:58:17
+    at createTestOrder (/home/max/git/kanix/api/src/fulfillment-propagation.integration.test.ts:87:22)
+    at /home/max/git/kanix/api/src/fulfillment-propagation.integration.test.ts:156:34
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20

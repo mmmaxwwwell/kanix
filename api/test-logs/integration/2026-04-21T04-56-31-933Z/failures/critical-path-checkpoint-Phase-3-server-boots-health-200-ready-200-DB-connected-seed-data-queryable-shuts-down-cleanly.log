@@ -1,0 +1,12 @@
+Test: critical path checkpoint (Phase 3) > server boots → /health 200 → /ready 200 (DB connected) → seed data queryable → shuts down cleanly
+File: src/critical-path.integration.test.ts
+Duration: 9ms
+ASSERTION FAILURE
+  Message:  SuperTokens is not reachable at http://localhost:3567 (fetch failed). Start services with `process-compose up` before running integration tests.
+STACK TRACE
+Error: SuperTokens is not reachable at http://localhost:3567 (fetch failed). Start services with `process-compose up` before running integration tests.
+    at assertSuperTokensUp (/home/max/git/kanix/api/src/test-helpers.ts:31:11)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at createTestServer (/home/max/git/kanix/api/src/test-server.ts:89:3)
+    at /home/max/git/kanix/api/src/critical-path.integration.test.ts:803:11
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20

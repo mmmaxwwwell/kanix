@@ -1,0 +1,12 @@
+Test: admin inventory balance + adjustment API (T040) > should filter balances by variant_id
+File: src/admin-inventory.integration.test.ts
+Duration: 116ms
+ASSERTION FAILURE
+  Message:  expected undefined to be '98d92a87-c880-4b94-bd9d-fa4f683278e1' // Object.is equality
+  Expected: 98d92a87-c880-4b94-bd9d-fa4f683278e1
+  Actual:   undefined
+STACK TRACE
+AssertionError: expected undefined to be '98d92a87-c880-4b94-bd9d-fa4f683278e1' // Object.is equality
+    at /home/max/git/kanix/api/src/admin-inventory.integration.test.ts:292:41
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20

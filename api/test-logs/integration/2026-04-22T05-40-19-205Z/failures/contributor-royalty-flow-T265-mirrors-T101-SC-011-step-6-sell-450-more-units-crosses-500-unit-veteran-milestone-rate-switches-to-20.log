@@ -1,0 +1,13 @@
+Test: contributor royalty flow (T265, mirrors T101/SC-011) > step 6: sell 450 more units — crosses 500-unit veteran milestone, rate switches to 20%
+File: src/flows/contributor-royalty.integration.test.ts
+Duration: 8795ms
+ASSERTION FAILURE
+  Message:  expected 500 to be 201 // Object.is equality
+  Expected: 201
+  Actual:   500
+STACK TRACE
+AssertionError: expected 500 to be 201 // Object.is equality
+    at createCompletedOrder (/home/max/git/kanix/api/src/flows/contributor-royalty.integration.test.ts:258:30)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at /home/max/git/kanix/api/src/flows/contributor-royalty.integration.test.ts:683:22
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20

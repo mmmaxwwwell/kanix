@@ -1,0 +1,6 @@
+node_modules/
+# Cost analyses are generated artifacts. In REAL mode they contain secret
+# costs, so the whole output dir is ignored — never commit generated costs.
+output/
+# Added by code-review-graph
+.code-review-graph/

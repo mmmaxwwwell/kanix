@@ -43,6 +43,153 @@ When the user asks to add, edit, or reorder a loadout:
 Do not edit `loadouts.ts` directly without also updating `loadouts.md` —
 the next regeneration will silently undo the change.
 
+## Product lines (the site's organizing spine)
+
+The site is organized around **three top-level product lines**. Lines are
+the *primary* IA — the homepage leads with them, nav points to them, and
+every product belongs to exactly one line. "Bespoke" is an *attribute* of
+a product, not a line of its own.
+
+| # | Line | Slug | Kind | Members |
+|---|------|------|------|---------|
+| 1 | **Belt System** | `belt-system` | Printed / open-source | The 3D-printed plates, modules ([attachments.ts](site/src/data/attachments.ts)), loadouts ([loadouts.md](loadouts.md)), and the belt editor |
+| 2 | **Leashes** | `leashes` | BioThane | Traffic Handle (~1 ft), 2/4/6 ft leashes, and the quick-detach hands-free heel lead (also surfaced as a belt module) |
+| 3 | **Collars** | `collars` | BioThane (made to measure) | Made-to-measure flat collar, martingale collar, and e-collar receiver strap |
+
+There is **no `family` or classification field** on a line — each line just
+carries the qualities it has. The two broad groupings, for description only:
+
+- **Printed / open-source** (Belt System only) — downloadable STLs under
+  CC-BY-NC-ND, "print it yourself." All existing module/loadout/editor
+  framing stays exactly as-is.
+- **BioThane** (Leashes and Collars) — physical goods Kanix makes and sells,
+  **no open-source framing**. Among these, *bespoke* (made to measure) is an
+  attribute of the Collars line's products only; the Leashes line's products
+  ship at stock sizes. Keep the BioThane lines visually and structurally
+  distinct from the printed Belt System so the two don't blur together.
+
+### Data model
+
+- **Spine — authoring source:** [lines.md](lines.md) at the repo root
+  defines the six lines and what belongs to each.
+- **Spine — site data:** [site/src/data/lines.ts](site/src/data/lines.ts)
+  is the typed single source of truth for the lines; everything references
+  it.
+- **Bespoke product detail — authoring source:**
+  [collars-leashes.md](collars-leashes.md) at the repo root.
+- **Bespoke product detail — site data:**
+  [site/src/data/bespoke.ts](site/src/data/bespoke.ts).
+- **Pages:** `/lines/` overview, `/lines/<slug>/` per line, and bespoke
+  product pages under `/gear/<slug>/`. The Belt System line's overview
+  links to the existing modules / loadouts / belt-editor surfaces.
+
+When editing the taxonomy: update `lines.md` → `lines.ts`. When editing a
+bespoke product: update `collars-leashes.md` → `bespoke.ts`. Then run
+`cd site && npm run build`.
+
+### Bespoke shared spec (lines 2–6)
+
+- **Material:** BioThane, sourced from **buckleguy.com**.
+- **Collars & straps** ship with a **quick-release buckle** and are
+  **adjustable a couple inches tighter** than nominal neck size.
+- **Leashes & heel leads** terminate in a **swivel carabiner**
+  ([1305TN-D, black](https://www.alibaba.com/product-detail/Swivel-carabiner-1305TN-D-in-black_1600450676860.html))
+  **engraved with the Kanix wordmark/logo** (same engrave the
+  [packaging/carabiner/](packaging/carabiner/) generator produces) and are
+  assembled with **8 Chicago screws**
+  ([B0FMKHYHX8](https://www.amazon.com/dp/B0FMKHYHX8)).
+- The existing **Quick-Detach BioThane Heel Lead**
+  (`quick-detach-biothane-heel-lead` in attachments.ts) is the Heel Leads
+  line. It is **two parts joined by a cobra quick-release connector**: a 2 ft
+  leash (carabiner at the collar, **cobra male** at the belt end —
+  `scad/leash_jig_2ft_cobra_end.scad`) and a 9" **belt loop** (**cobra
+  female** — `scad/leash_jig_belt_loop_9in.scad`). The belt loop is the part
+  that loops onto the belt, so the **belt loop** is what's referenced as a
+  belt *module*. The cobra is one purchased buckle split across the two
+  parts. The strap spec models it as two variants (`leash` + `belt-loop`).
+
+### Fabrication output (the bespoke engine)
+
+Every bespoke line is eventually a **made-to-measure generator**, not just
+a product page. The flow:
+
+1. Customer enters **measurements** (e.g. neck size, leash length,
+   receiver dimensions).
+2. The generator outputs the **shop artifacts** needed to build that exact
+   unit: **cut length(s)** of BioThane and a **hole template** (Chicago
+   screw / hardware hole positions) for every piece.
+
+This mirrors the [packaging/](packaging/) generators (one directory per
+asset, each emitting fabrication-ready artifacts). Treat each bespoke
+line's generator as a sibling concern: measurements in → cut list + hole
+template out. The MVP pages do **not** implement the generator yet — they
+capture the intent and the spec; the generator is a later increment. When
+the generator lands, document it in [collars-leashes.md](collars-leashes.md)
+and link it from the line's page.
+
+### Parts catalog, cost analysis & AI sourcing
+
+Parts, BOMs, and costing live under [`parts/`](parts/) at the repo root
+(sibling to `packaging/`), each a self-contained node package
+(`package.json` + `flake.nix`). There is **one shared catalog**, not a
+package per line:
+
+- **[`parts/parts-catalog/`](parts/parts-catalog/)** (public) — every part
+  Kanix buys and builds with, as a **tree**. **Leaves** (`parts.js`) are
+  purchased items — each rivet half, each Chicago-screw side, the NFC tag, a
+  foot of BioThane by width, every carabiner/buckle, M5 hardware, filament —
+  and carry an `id`, `unit` (each/foot/gram), `source`, `supplier`, an example
+  listing, and an **example price**. **Assemblies** (`assemblies.js`) are things
+  Kanix *builds* — products, variants, subassemblies, and composite hardware —
+  and carry **no price of their own**: cost is `Σ(qty × component cost)`,
+  resolved recursively by `tree.js`. Part `id`s match the `bespokeParts` catalog
+  in `bespoke.ts`.
+- **[`parts/cost-analysis/`](parts/cost-analysis/)** (generator) — consumes the
+  catalog (`npm run generate` → `./output/`), validates the tree, rolls cost up
+  from the leaves, and emits costed trees (JSON + readable report). Same input →
+  artifact pattern as `packaging/`. Emits the repo's proof artifact
+  (`output/run-summary.json`) and fails on an invalid tree or zero analyses.
+  Computed costs are **generated, never hand-maintained**.
+- **[`parts/sourcing-ai/`](parts/sourcing-ai/)** (ingest) — turns purchase
+  records (PDF/image/text), supplier listing URLs, and free-form notes into
+  **real landed costs** via Claude, and writes them to the private package.
+  Only purchase records set a real cost, because only they carry freight.
+
+**Why a tree, not a flat BOM.** A flat product→parts list forces two lies: an
+assembled Chicago screw has to be hand-summed from its two halves (and rots
+when a half's price changes), and the heel lead's **shared** cobra buckle has
+to be zeroed out on one of its two pieces to avoid double-counting (making that
+piece's standalone cost wrong). In the tree, `chicago-screw` is an assembly of
+its halves, and the cobra hangs off the heel-lead *product* node above the two
+pieces that share it — counted once, with neither piece lying.
+
+**Secrecy contract — real costs are NEVER in this repo.** Every catalog part
+carries only an **example price** (safe to publish; the public calculator uses
+it). Our **real** costs, suppliers/SKUs, MOQs, lead times, and ordering notes
+live in a **separate private package** keyed by the same part `id`s, checked out
+at `parts/parts-costs-private/` (git-ignored at the repo root) and wired in as
+an **optional dependency** of `parts/cost-analysis` — so a public `npm install`
+(no repo access) still succeeds and runs in **EXAMPLE mode**, while an install
+with access runs in **REAL mode**. REAL-mode output is git-ignored. Full
+contract: [`parts/cost-analysis/PRIVATE-COSTS.md`](parts/cost-analysis/PRIVATE-COSTS.md).
+
+**Landed cost, not sticker price.** `parts/sourcing-ai` allocates order-level
+shipping/tax/fees across a purchase's lines (pro-rata by value, or by quantity
+for bulk-dominated orders) and divides down to a true per-unit cost. That math
+is **code, not prompt** ([`landed.js`](parts/sourcing-ai/landed.js), pure and
+tested to reconcile to the cent) — the model reads documents, it never does our
+money math. Part matching is **deterministic first** (id and recorded aliases),
+with one batched model call only for novel supplier wording; proposed part ids
+are checked against the catalog and rejected if unknown, and low-confidence rows
+are **held for review, never stored**. Writing is opt-in (`--write`).
+
+When adding a part: add a **leaf** to `parts.js` (stable `id`, never renamed)
+or an **assembly** to `assemblies.js` (components only, never a price),
+reference it from the relevant parent(s), put the **real** cost in the private
+package (not the catalog), and re-run the generator. "Bespoke" stays a *product
+attribute* only — do not use it as a directory or package name; parts, costing,
+and sourcing live under `parts/`.
+
 ## No silent skips. Ever.
 
 A gate that returns exit 0 with `executed: 0` is a **failure**, not a
@@ -108,6 +255,10 @@ per-job logs at `test-logs/ci-local/<job>.log`:
 - Patrol Flutter tests — need an Android emulator; use
   `scripts/e2e-launch-{admin,customer}.sh` manually.
 
+To **demo** an app (not test it), use `nix run .#demo -- <admin|customer>`
+— it brings up the full stack and launches the app in Chrome. See
+[RUNBOOK.md](RUNBOOK.md#demo-the-apps).
+
 **Useful flags**:
 
 ```bash
@@ -143,6 +294,10 @@ rule. See [specs/belt-editor/silent-failure-audit.md](specs/belt-editor/silent-f
 for the full audit and classification of every existing wrapper.
 
 ## Quick Start
+
+> **Just want to see an app running?** `nix run .#demo -- customer` (or
+> `admin`) brings up the whole stack and opens it in Chrome. Full details and
+> troubleshooting: [RUNBOOK.md](RUNBOOK.md).
 
 ```bash
 # 1. Enter the Nix dev shell (provides Node 22, pnpm, Flutter, PostgreSQL, etc.)
@@ -392,3 +547,55 @@ code-review-graph visualize --format svg -o /tmp/g.svg
 **Full reference**: `.claude/skills/spec-kit/reference/code-review-graph.md`
 (in the agent-framework checkout). Read it for MCP tool schemas, custom
 exclude dirs, CI integration, and upgrade procedures.
+
+## MCP debug servers — `mcp-browser` and `mcp-android`
+
+The devshell provides two [nix-mcp-debugkit](https://github.com/mmmaxwwwell/nix-mcp-debugkit)
+servers on PATH, wired into [.mcp.json](.mcp.json). These let the agent
+interact with running apps directly — take screenshots, click UI elements,
+read the accessibility tree — rather than inferring from stack traces or
+handing the wheel back to the user.
+
+**Launch requirement**: Claude Code must be started from inside `nix
+develop`, or the `mcp-*` binaries won't be on PATH and the tools won't
+appear. If you don't see `mcp__mcp-browser__*` tools in your session,
+exit and re-launch from `nix develop`.
+
+### `mcp-browser` (Playwright + Chromium)
+
+Use it for **any Astro/site work**: belt editor UI, `/loadouts/*` pages,
+`/lines/*` pages, hydration bugs, or verifying a change actually renders.
+The root [CLAUDE.md](CLAUDE.md) system instructions say frontend changes
+must be tested in a browser before reporting done — this is the tool.
+
+- Preflight: `mcp-browser --check` (verifies `PLAYWRIGHT_BROWSERS_PATH`
+  and that Chromium launches).
+- Dev server: `cd site && npm run dev` (Astro on `:4321`).
+- Token efficiency: `MCP_PREFER_SNAPSHOT=1` and
+  `MCP_BROWSER_NO_AUTO_SCREENSHOT=1` are set in `.mcp.json`. Screenshots
+  are opt-in per call. Don't request one unless you actually need pixels.
+
+### `mcp-android` (ADB + emulator)
+
+Use it for **admin/customer Flutter app work**. Interactive debugging is
+distinct from the Patrol E2E suite (`scripts/e2e-launch-{admin,customer}.sh`,
+run via `scripts/ci-local.sh --with e2e`) — Patrol is for automated
+regression, `mcp-android` is for iterative UI development.
+
+- Preflight: `mcp-android --check` (verifies `adb` and reports connected
+  devices).
+- Start emulator first: `start-emulator` (or `start-emulator --no-wait`).
+  Without a running emulator, every `mcp-android` call fails.
+- App selection: `.mcp.json` pins `ANDROID_BUILD_ROOT=admin`. Change it
+  to `customer` when working on the customer app (both apps can't be
+  driven simultaneously through one MCP session).
+- Token efficiency: `MCP_PREFER_SNAPSHOT=1` and
+  `MCP_ANDROID_DEFAULT_NO_VISION=1` are set in `.mcp.json`.
+
+### When NOT to use these
+
+- Automated test suites — use Playwright/Patrol, not the debug servers.
+- Read-only questions like "what does this component render?" — read the
+  source; don't spin up a browser.
+- iOS work — `mcp-ios` exists in nix-mcp-debugkit but is macOS-only and
+  not wired here.

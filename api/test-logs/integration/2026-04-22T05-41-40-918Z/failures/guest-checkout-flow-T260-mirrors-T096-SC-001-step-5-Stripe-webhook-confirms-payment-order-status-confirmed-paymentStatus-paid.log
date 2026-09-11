@@ -1,0 +1,14 @@
+Test: guest checkout flow (T260, mirrors T096/SC-001) > step 5: Stripe webhook confirms payment → order status=confirmed, paymentStatus=paid
+File: src/flows/guest-checkout.integration.test.ts
+Duration: 10ms
+ASSERTION FAILURE
+  Message:  Failed query: select "id", "order_number", "customer_id", "email", "status", "payment_status", "fulfillment_status", "shipping_status", "currency", "subtotal_minor", "tax_minor", "shipping_minor", "discount_minor", "total_minor", "billing_address_snapshot_json", "shipping_address_snapshot_json", "placed_at", "created_at", "updated_at" from "order" where "order"."id" = $1
+params: 
+STACK TRACE
+Error: Failed query: select "id", "order_number", "customer_id", "email", "status", "payment_status", "fulfillment_status", "shipping_status", "currency", "subtotal_minor", "tax_minor", "shipping_minor", "discount_minor", "total_minor", "billing_address_snapshot_json", "shipping_address_snapshot_json", "placed_at", "created_at", "updated_at" from "order" where "order"."id" = $1
+params: 
+    at PostgresJsPreparedQuery.queryWithCache (file:///home/max/git/kanix/api/node_modules/.pnpm/drizzle-orm@0.45.2_postgres@3.4.9/node_modules/src/pg-core/session.ts:73:11)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/drizzle-orm@0.45.2_postgres@3.4.9/node_modules/src/postgres-js/session.ts:58:17
+    at /home/max/git/kanix/api/src/flows/guest-checkout.integration.test.ts:459:30
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20

@@ -1,0 +1,567 @@
+{
+  "slug": "cross-body-leash",
+  "exampleSize": false,
+  "variants": [
+    {
+      "slug": "cross-body-leash",
+      "variant": "6ft",
+      "widthMm": 24.8,
+      "cutLengthMm": 2003.9999999999998,
+      "finishedLengthMm": 1828.8,
+      "tipToTipMm": 1828.8,
+      "holes": [
+        {
+          "x": 6.6,
+          "y": -5.8,
+          "feature": "nearEndLoop"
+        },
+        {
+          "x": 6.6,
+          "y": 5.8,
+          "feature": "nearEndLoop"
+        },
+        {
+          "x": 18.2,
+          "y": -5.8,
+          "feature": "nearEndLoop"
+        },
+        {
+          "x": 18.2,
+          "y": 5.8,
+          "feature": "nearEndLoop"
+        },
+        {
+          "x": 82.79999999999998,
+          "y": -5.8,
+          "feature": "nearEndLoop"
+        },
+        {
+          "x": 82.79999999999998,
+          "y": 5.8,
+          "feature": "nearEndLoop"
+        },
+        {
+          "x": 94.39999999999998,
+          "y": -5.8,
+          "feature": "nearEndLoop"
+        },
+        {
+          "x": 94.39999999999998,
+          "y": 5.8,
+          "feature": "nearEndLoop"
+        },
+        {
+          "x": 1760.6000000000001,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 1760.6000000000001,
+          "y": 5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 1772.2,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 1772.2,
+          "y": 5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 1684.4,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 1684.4,
+          "y": 5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 1696,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 1696,
+          "y": 5.8,
+          "feature": "endLoop"
+        }
+      ],
+      "hardware": [
+        {
+          "type": "swivelCarabiner",
+          "x": 38.099999999999994,
+          "label": "Swivel carabiner"
+        },
+        {
+          "type": "swivelCarabiner",
+          "x": 1740.7,
+          "label": "Swivel carabiner"
+        },
+        {
+          "type": "oring",
+          "x": 533.64,
+          "label": "1\" O-ring"
+        },
+        {
+          "type": "oring",
+          "x": 604.792,
+          "label": "1\" O-ring"
+        },
+        {
+          "type": "oring",
+          "x": 1174.008,
+          "label": "1\" O-ring"
+        },
+        {
+          "type": "oring",
+          "x": 1245.1599999999999,
+          "label": "1\" O-ring"
+        }
+      ],
+      "assembly": {
+        "id": "assembled",
+        "segments": [
+          {
+            "kind": "straight",
+            "lengthMm": 6.599999999999994
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 37.616814692820405
+          },
+          {
+            "kind": "arc",
+            "radiusMm": 4,
+            "sweepDeg": 180
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 37.616814692820405
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 1590
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 37.61681469282039
+          },
+          {
+            "kind": "arc",
+            "radiusMm": 4,
+            "sweepDeg": 180
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 37.61681469282039
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 6.600000000000136
+          }
+        ],
+        "widthMm": 24.8,
+        "caption": "Assembled",
+        "markers": [
+          {
+            "type": "swivelCarabiner",
+            "sMm": 50.499999999999986,
+            "label": "Swivel carabiner"
+          },
+          {
+            "type": "swivelCarabiner",
+            "sMm": 1728.3,
+            "label": "Swivel carabiner"
+          }
+        ]
+      },
+      "counts": {
+        "chicagoScrews": 8,
+        "swivelCarabiners": 2,
+        "orings": 4,
+        "cobraBuckles": 0,
+        "quickReleaseBuckles": 0,
+        "doubleRings": 0
+      }
+    },
+    {
+      "slug": "cross-body-leash",
+      "variant": "8ft",
+      "widthMm": 24.8,
+      "cutLengthMm": 2613.5999999999995,
+      "finishedLengthMm": 2438.3999999999996,
+      "tipToTipMm": 2438.3999999999996,
+      "holes": [
+        {
+          "x": 6.6,
+          "y": -5.8,
+          "feature": "nearEndLoop"
+        },
+        {
+          "x": 6.6,
+          "y": 5.8,
+          "feature": "nearEndLoop"
+        },
+        {
+          "x": 18.2,
+          "y": -5.8,
+          "feature": "nearEndLoop"
+        },
+        {
+          "x": 18.2,
+          "y": 5.8,
+          "feature": "nearEndLoop"
+        },
+        {
+          "x": 82.79999999999998,
+          "y": -5.8,
+          "feature": "nearEndLoop"
+        },
+        {
+          "x": 82.79999999999998,
+          "y": 5.8,
+          "feature": "nearEndLoop"
+        },
+        {
+          "x": 94.39999999999998,
+          "y": -5.8,
+          "feature": "nearEndLoop"
+        },
+        {
+          "x": 94.39999999999998,
+          "y": 5.8,
+          "feature": "nearEndLoop"
+        },
+        {
+          "x": 2370.2,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 2370.2,
+          "y": 5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 2381.7999999999997,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 2381.7999999999997,
+          "y": 5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 2293.9999999999995,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 2293.9999999999995,
+          "y": 5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 2305.5999999999995,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 2305.5999999999995,
+          "y": 5.8,
+          "feature": "endLoop"
+        }
+      ],
+      "hardware": [
+        {
+          "type": "swivelCarabiner",
+          "x": 38.099999999999994,
+          "label": "Swivel carabiner"
+        },
+        {
+          "type": "swivelCarabiner",
+          "x": 2350.2999999999997,
+          "label": "Swivel carabiner"
+        },
+        {
+          "type": "oring",
+          "x": 716.5199999999999,
+          "label": "1\" O-ring"
+        },
+        {
+          "type": "oring",
+          "x": 812.0559999999999,
+          "label": "1\" O-ring"
+        },
+        {
+          "type": "oring",
+          "x": 1576.3439999999998,
+          "label": "1\" O-ring"
+        },
+        {
+          "type": "oring",
+          "x": 1671.8799999999997,
+          "label": "1\" O-ring"
+        }
+      ],
+      "assembly": {
+        "id": "assembled",
+        "segments": [
+          {
+            "kind": "straight",
+            "lengthMm": 6.599999999999994
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 37.616814692820405
+          },
+          {
+            "kind": "arc",
+            "radiusMm": 4,
+            "sweepDeg": 180
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 37.616814692820405
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 2199.5999999999995
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 37.616814692820505
+          },
+          {
+            "kind": "arc",
+            "radiusMm": 4,
+            "sweepDeg": 180
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 37.616814692820505
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 6.600000000000364
+          }
+        ],
+        "widthMm": 24.8,
+        "caption": "Assembled",
+        "markers": [
+          {
+            "type": "swivelCarabiner",
+            "sMm": 50.499999999999986,
+            "label": "Swivel carabiner"
+          },
+          {
+            "type": "swivelCarabiner",
+            "sMm": 2337.8999999999996,
+            "label": "Swivel carabiner"
+          }
+        ]
+      },
+      "counts": {
+        "chicagoScrews": 8,
+        "swivelCarabiners": 2,
+        "orings": 4,
+        "cobraBuckles": 0,
+        "quickReleaseBuckles": 0,
+        "doubleRings": 0
+      }
+    },
+    {
+      "slug": "cross-body-leash",
+      "variant": "10ft",
+      "widthMm": 24.8,
+      "cutLengthMm": 3223.2,
+      "finishedLengthMm": 3048,
+      "tipToTipMm": 3048,
+      "holes": [
+        {
+          "x": 6.6,
+          "y": -5.8,
+          "feature": "nearEndLoop"
+        },
+        {
+          "x": 6.6,
+          "y": 5.8,
+          "feature": "nearEndLoop"
+        },
+        {
+          "x": 18.2,
+          "y": -5.8,
+          "feature": "nearEndLoop"
+        },
+        {
+          "x": 18.2,
+          "y": 5.8,
+          "feature": "nearEndLoop"
+        },
+        {
+          "x": 82.79999999999998,
+          "y": -5.8,
+          "feature": "nearEndLoop"
+        },
+        {
+          "x": 82.79999999999998,
+          "y": 5.8,
+          "feature": "nearEndLoop"
+        },
+        {
+          "x": 94.39999999999998,
+          "y": -5.8,
+          "feature": "nearEndLoop"
+        },
+        {
+          "x": 94.39999999999998,
+          "y": 5.8,
+          "feature": "nearEndLoop"
+        },
+        {
+          "x": 2979.8,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 2979.8,
+          "y": 5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 2991.4,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 2991.4,
+          "y": 5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 2903.6,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 2903.6,
+          "y": 5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 2915.2,
+          "y": -5.8,
+          "feature": "endLoop"
+        },
+        {
+          "x": 2915.2,
+          "y": 5.8,
+          "feature": "endLoop"
+        }
+      ],
+      "hardware": [
+        {
+          "type": "swivelCarabiner",
+          "x": 38.099999999999994,
+          "label": "Swivel carabiner"
+        },
+        {
+          "type": "swivelCarabiner",
+          "x": 2959.9,
+          "label": "Swivel carabiner"
+        },
+        {
+          "type": "oring",
+          "x": 899.4,
+          "label": "1\" O-ring"
+        },
+        {
+          "type": "oring",
+          "x": 1019.32,
+          "label": "1\" O-ring"
+        },
+        {
+          "type": "oring",
+          "x": 1978.68,
+          "label": "1\" O-ring"
+        },
+        {
+          "type": "oring",
+          "x": 2098.6,
+          "label": "1\" O-ring"
+        }
+      ],
+      "assembly": {
+        "id": "assembled",
+        "segments": [
+          {
+            "kind": "straight",
+            "lengthMm": 6.599999999999994
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 37.616814692820405
+          },
+          {
+            "kind": "arc",
+            "radiusMm": 4,
+            "sweepDeg": 180
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 37.616814692820405
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 2809.2
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 37.616814692820505
+          },
+          {
+            "kind": "arc",
+            "radiusMm": 4,
+            "sweepDeg": 180
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 37.616814692820505
+          },
+          {
+            "kind": "straight",
+            "lengthMm": 6.600000000000364
+          }
+        ],
+        "widthMm": 24.8,
+        "caption": "Assembled",
+        "markers": [
+          {
+            "type": "swivelCarabiner",
+            "sMm": 50.499999999999986,
+            "label": "Swivel carabiner"
+          },
+          {
+            "type": "swivelCarabiner",
+            "sMm": 2947.5,
+            "label": "Swivel carabiner"
+          }
+        ]
+      },
+      "counts": {
+        "chicagoScrews": 8,
+        "swivelCarabiners": 2,
+        "orings": 4,
+        "cobraBuckles": 0,
+        "quickReleaseBuckles": 0,
+        "doubleRings": 0
+      }
+    }
+  ]
+}

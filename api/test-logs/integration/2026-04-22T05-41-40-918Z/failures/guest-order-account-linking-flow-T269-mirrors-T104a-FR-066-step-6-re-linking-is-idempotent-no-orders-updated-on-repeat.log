@@ -1,0 +1,14 @@
+Test: guest-order → account linking flow (T269, mirrors T104a/FR-066) > step 6: re-linking is idempotent (no orders updated on repeat)
+File: src/flows/guest-order-link.integration.test.ts
+Duration: 2ms
+ASSERTION FAILURE
+  Message:  Failed query: select "customer_id" from "order" where "order"."id" = $1
+params: 
+STACK TRACE
+Error: Failed query: select "customer_id" from "order" where "order"."id" = $1
+params: 
+    at PostgresJsPreparedQuery.queryWithCache (file:///home/max/git/kanix/api/node_modules/.pnpm/drizzle-orm@0.45.2_postgres@3.4.9/node_modules/src/pg-core/session.ts:73:11)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/drizzle-orm@0.45.2_postgres@3.4.9/node_modules/src/postgres-js/session.ts:58:17
+    at /home/max/git/kanix/api/src/flows/guest-order-link.integration.test.ts:490:23
+    at file:///home/max/git/kanix/api/node_modules/.pnpm/@vitest+runner@3.2.4/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
